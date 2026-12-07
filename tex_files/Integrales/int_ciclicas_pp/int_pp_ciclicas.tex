@@ -1,0 +1,694 @@
+% ============================================================
+%  GUÍA DE ESTUDIO Y EJERCICIOS — INTEGRACIÓN POR PARTES (I.P.P.)
+%  Curso: Matemáticas II — Unidad III: Métodos de Integración
+%  Autor: Ing. Gabriel Astudillo
+%
+%  CONTENIDO
+%    §1 Fundamentos de la Integración por Partes y Regla ILATE
+%    §2 Los Cuatro Tipos de I.P.P. (11 ejemplos resueltos paso a paso)
+%         · 2.1 I.P.P. Simples
+%         · 2.2 I.P.P. Iteradas
+%         · 2.3 Método Tabular
+%         · 2.4 I.P.P. Cíclicas (Recurrentes)
+%    §3 60 Ejercicios Propuestos Progresivos en 5 Bloques (1–60)
+%    §4 Formulario Resumen de I.P.P.
+%    Clave de Respuestas (dentro de \ifmwclaves ... \fi)
+%
+%  Compilar desde la raíz del repo:
+%    .\compile_all.ps1 int_pp_ciclicas
+% ============================================================
+
+\documentclass[12pt, letterpaper]{article}
+
+% ── Paquetes y encabezado ────────────────────────────────────
+\usepackage{mathwizards-guia}
+\mwguia{Integración por Partes (I.P.P.)}{Ing. Gabriel Astudillo $\cdot$ Matemáticas II}
+
+% ── Comandos propios de esta guía ────────────────────────────
+\providecommand{\sen}{\operatorname{sen}}
+\providecommand{\arcsen}{\operatorname{arcsen}}
+\providecommand{\arccos}{\operatorname{arccos}}
+\providecommand{\arctan}{\operatorname{arctan}}
+\newcommand{\dx}{\,dx}
+\newcommand{\du}{\,du}
+\newcommand{\dv}{\,dv}
+\newcommand{\dz}{\,dz}
+\newcommand{\dt}{\,dt}
+\newcommand{\CC}{\,+\,C}
+\setlength{\emergencystretch}{2em}
+
+% ============================================================
+%  MACROS DE DIBUJO (TikZ)
+% ============================================================
+
+% ── Diagrama visual de la Regla ILATE ────────────────────────
+\newcommand{\mwdiagramailate}{%
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}]
+  \node[draw=mwprimario, fill=mwprimario!14, rounded corners=5pt,
+        minimum width=2.55cm, minimum height=1.55cm, align=center] (I) at (0,0)
+    {{\large\nxheav\color{mwprimario} I}\\[2pt]\textbf{Inversas}\\{\scriptsize $\sen^{-1}x,\;\tan^{-1}x$}};
+  \node[draw=mwrojonaranja, fill=mwrojonaranja!12, rounded corners=5pt,
+        minimum width=2.55cm, minimum height=1.55cm, align=center] (L) at (2.85,0)
+    {{\large\nxheav\color{mwrojonaranja} L}\\[2pt]\textbf{Logarítmicas}\\{\scriptsize $\ln x,\;\log_a x$}};
+  \node[draw=mwnaranja, fill=mwnaranja!12, rounded corners=5pt,
+        minimum width=2.55cm, minimum height=1.55cm, align=center] (A) at (5.70,0)
+    {{\large\nxheav\color{mwnaranja} A}\\[2pt]\textbf{Algebraicas}\\{\scriptsize $x^n,\;P(x),\;\sqrt{x}$}};
+  \node[draw=mwvioleta, fill=mwvioleta!12, rounded corners=5pt,
+        minimum width=2.55cm, minimum height=1.55cm, align=center] (T) at (8.55,0)
+    {{\large\nxheav\color{mwvioleta} T}\\[2pt]\textbf{Trigonométricas}\\{\scriptsize $\sen x,\;\cos x,\;\sec^2 x$}};
+  \node[draw=mwmagenta, fill=mwmagenta!12, rounded corners=5pt,
+        minimum width=2.55cm, minimum height=1.55cm, align=center] (E) at (11.40,0)
+    {{\large\nxheav\color{mwmagenta} E}\\[2pt]\textbf{Exponenciales}\\{\scriptsize $e^x,\;e^{ax},\;a^x$}};
+
+  \draw[<->, very thick, mwgrisoscuro] (-1.25,-1.28) -- (12.65,-1.28);
+  \node[anchor=west, font=\small\bfseries, color=mwprimario] at (-1.25,-1.65)
+    {$\longleftarrow$ Prioridad para elegir $u$ (derivar)};
+  \node[anchor=east, font=\small\bfseries, color=mwmagenta] at (12.65,-1.65)
+    {Prioridad para elegir $dv$ (integrar) $\longrightarrow$};
+\end{tikzpicture}}
+
+% ── Diagrama del Método Tabular para \int x^3 \sen x dx ──────
+\newcommand{\mwtabularejemplo}{%
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\normalsize}]
+  % Encabezados
+  \node[font=\small\bfseries, color=mwgrisoscuro] at (0, 0.75) {Signo};
+  \node[font=\small\bfseries, color=mwprimario]   at (2.2, 0.75) {$u$ (Derivar)};
+  \node[font=\small\bfseries, color=mwmagenta]    at (6.2, 0.75) {$dv$ (Integrar)};
+  \draw[mwprimario, thick] (-0.8, 0.42) -- (7.6, 0.42);
+
+  % Columna Signos
+  \node[color=mwprimario, font=\bfseries] (s1) at (0,  0.0) {$+$};
+  \node[color=mwnaranja,  font=\bfseries] (s2) at (0, -0.8) {$-$};
+  \node[color=mwprimario, font=\bfseries] (s3) at (0, -1.6) {$+$};
+  \node[color=mwnaranja,  font=\bfseries] (s4) at (0, -2.4) {$-$};
+
+  % Columna u (derivadas)
+  \node (u1) at (2.2,  0.0) {$x^3$};
+  \node (u2) at (2.2, -0.8) {$3x^2$};
+  \node (u3) at (2.2, -1.6) {$6x$};
+  \node (u4) at (2.2, -2.4) {$6$};
+  \node[color=mwgris] (u5) at (2.2, -3.2) {$0$};
+
+  % Columna dv (integrales)
+  \node (v1) at (6.2,  0.0) {$\sen x$};
+  \node (v2) at (6.2, -0.8) {$-\cos x$};
+  \node (v3) at (6.2, -1.6) {$-\sen x$};
+  \node (v4) at (6.2, -2.4) {$\cos x$};
+  \node (v5) at (6.2, -3.2) {$\sen x$};
+
+  % Flechas diagonales
+  \draw[->, thick, mwprimario] (u1.east) -- (v2.west);
+  \draw[->, thick, mwnaranja]  (u2.east) -- (v3.west);
+  \draw[->, thick, mwprimario] (u3.east) -- (v4.west);
+  \draw[->, thick, mwnaranja]  (u4.east) -- (v5.west);
+\end{tikzpicture}}
+
+\begin{document}
+% ============================================================
+
+\mwportada{Integración por Partes}{Guía Teórico-Práctica Completa}{De las integrales simples a las iteradas, el método tabular y las integrales cíclicas}
+
+\vspace{4pt}
+\begin{cuadroinfo}
+  \small
+  \textbf{Presentación.} La \textbf{Integración por Partes (I.P.P.)} es uno de los métodos fundamentales del cálculo integral y constituye la contraparte de la regla del producto de la derivación. Esta guía aborda el método en su totalidad, desde la elección ordenada de variables con la regla \textbf{ILATE} hasta las técnicas avanzadas de iteración, el método tabular y las integrales cíclicas.
+  \\[4pt]
+  \textbf{Estructura de la guía:}
+  \begin{itemize}[leftmargin=1.3em, nosep, topsep=2pt]
+    \item \textbf{Sección 1 — Fundamentos e ILATE:} deducción de la fórmula general, criterios de aplicación y esquema de trabajo.
+    \item \textbf{Sección 2 — Los Cuatro Tipos de I.P.P.:} teoría y \textbf{11 ejemplos resueltos paso a paso} (simples, iteradas, método tabular y cíclicas).
+    \item \textbf{Sección 3 — Práctica Progresiva:} \textbf{60 ejercicios propuestos} organizados en 5 bloques de dificultad creciente.
+    \item \textbf{Sección 4 y Clave:} formulario resumen y clave de respuestas completa para autoevaluación.
+  \end{itemize}
+  \vspace{3pt}
+  \noindent\textbf{Nivel de dificultad:}\hspace{0.6em}%
+  \facil{}\hspace{0.4em}Básico / Directo\hspace{0.85em}%
+  \medio{}\hspace{0.4em}Intermedio\hspace{0.85em}%
+  \dificil{}\hspace{0.4em}Desafiante\hspace{0.85em}%
+  \muyDificil{}\hspace{0.4em}Integrador
+\end{cuadroinfo}
+
+\vspace{6pt}
+
+% ============================================================
+\section{Fundamentos de la Integración por Partes}
+% ============================================================
+
+\subsection{Definición y deducción de la fórmula general}
+
+La integración por partes se deduce directamente de la \textbf{regla del producto de la derivación}. Sean $u = f(x)$ y $v = g(x)$ dos funciones diferenciables; entonces:
+\[
+  \frac{d}{dx}\big[u\cdot v\big] = u\cdot\frac{dv}{dx} + v\cdot\frac{du}{dx}.
+\]
+Expresado en forma diferencial: $d(u\cdot v) = u\dv + v\du$. Al integrar ambos miembros respecto a $x$ y despejar el término $\int u\dv$, se obtiene la fórmula general del método:
+
+\begin{cuadroteoria}[nobreak=true]
+  \centering
+  \textbf{Fórmula General de la Integración por Partes (I.P.P.)}\\[4pt]
+  {\Large $\displaystyle \int u\dv = u\cdot v - \int v\du$}
+\end{cuadroteoria}
+
+El objetivo de esta transformación es sustituir la integral original $\int u\dv$ por una segunda integral $\int v\du$ que resulte \textbf{más sencilla} de evaluar (directa, por sustitución o reducible).
+
+\subsection{\textquestiondown Cuándo utilizar la Integración por Partes?}
+
+El método es la herramienta indicada cuando el integrando no responde a un cambio de variable inmediato y presenta alguna de las siguientes estructuras:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt]
+  \item \textbf{Producto de dos funciones de distinta naturaleza} (algebraicas con trascendentes, o dos trascendentes):
+    \begin{itemize}[leftmargin=1.2em, nosep]
+      \item Algebraica con trigonométrica: $\displaystyle\int x\sen x\dx$, \; $\displaystyle\int x\cos x\dx$.
+      \item Algebraica con exponencial: $\displaystyle\int x e^x\dx$, \; $\displaystyle\int x^2 e^{-3x}\dx$.
+      \item Algebraica con logarítmica: $\displaystyle\int x\ln x\dx$, \; $\displaystyle\int x^2 \ln x\dx$.
+      \item Exponencial con trigonométrica: $\displaystyle\int e^x\sen x\dx$, \; $\displaystyle\int e^{2x}\cos(3x)\dx$.
+    \end{itemize}
+  \item \textbf{Funciones trascendentes «solas»} cuya derivada es algebraica (se interpreta el integrando multiplicado por $1$, tomando $dv = \dx$):
+    \begin{itemize}[leftmargin=1.2em, nosep]
+      \item Logaritmos: $\displaystyle\int \ln x\dx$, \; $\displaystyle\int (\ln x)^2\dx$.
+      \item Trigonométricas inversas: $\displaystyle\int \tan^{-1} x\dx$, \; $\displaystyle\int \sen^{-1} x\dx$.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Selección de $u$ y $dv$: la Regla ILATE}
+
+Para aplicar correctamente la fórmula, debemos dividir el integrando en dos factores: uno que será \textbf{derivado} ($u$) y otro que será \textbf{integrado} ($dv$, que siempre incluye el diferencial $\dx$). La regla mnemotécnica \textbf{ILATE} establece un orden de prioridad de izquierda a derecha para elegir $u$:
+
+\begin{center}
+  \mwdiagramailate
+\end{center}
+
+\begin{cuadropasos}[nobreak=true]
+  \small
+  \textbf{Esquema ordenado de trabajo para toda I.P.P.:}
+  \begin{enumerate}[leftmargin=1.4em, itemsep=1.5pt, topsep=2pt]
+    \item \textbf{Identificar} las funciones del integrando y asignar $u$ y $dv$ siguiendo \textbf{ILATE}.
+    \item \textbf{Construir la caja de cálculo} con dos columnas:
+      \begin{center}
+        \begin{tabular}{p{5.5cm} p{5.5cm}}
+          \textbf{Derivar:} & \textbf{Integrar:} \\
+          $u = \text{(función elegida)}$ & $\displaystyle\int dv = \int (\text{resto del integrando})$ \\
+          $du = u'\dx$ & $v = \text{(primitiva sin constante)}$
+        \end{tabular}
+      \end{center}
+    \item \textbf{Aplicar la fórmula} $\int u\dv = u\cdot v - \int v\du$ y simplificar algebraicamente el nuevo integrando antes de integrar.
+    \item \textbf{Evaluar la segunda integral} (por reglas básicas, sustitución o una nueva I.P.P.) y añadir la constante de integración $+C$.
+  \end{enumerate}
+\end{cuadropasos}
+
+\begin{cuadroadvertencia}[nobreak=true]
+  \small
+  \textbf{Aclaraciones importantes sobre ILATE:}
+  \begin{itemize}[leftmargin=1.3em, nosep, topsep=2pt]
+    \item \textbf{Notación de inversas:} $\tan^{-1} x \equiv \arctan x$ y $\sen^{-1} x \equiv \arcsen x$ denotan funciones trigonométricas inversas (nunca recíprocos como $\frac{1}{\tan x}$).
+    \item \textbf{Criterio de fondo:} ILATE es una guía práctica muy eficaz, pero el principio verdadero es elegir $dv$ de modo que \emph{sepamos integrarlo} y $u$ de modo que $u'$ simplifique el integrando. Por ejemplo, en $\int x^3 e^{x^2}\dx$, conviene separar $u = x^2$ y $dv = x e^{x^2}\dx$ (o sustituir $w = x^2$ primero).
+  \end{itemize}
+\end{cuadroadvertencia}
+
+% ============================================================
+\section{Los Cuatro Tipos de Integración por Partes}
+% ============================================================
+
+Según la estructura del integrando y el comportamiento de la segunda integral, los problemas de integración por partes se clasifican en cuatro grandes categorías:
+\begin{enumerate}[leftmargin=1.6em, nosep, topsep=3pt]
+  \item \textbf{I.P.P. Simples} (una única aplicación del método).
+  \item \textbf{I.P.P. Iteradas} (dos o más aplicaciones sucesivas hasta reducir el integrando).
+  \item \textbf{Método Tabular} (atajo sistemático para productos polinomio $\times$ seno, coseno o exponencial).
+  \item \textbf{I.P.P. Cíclicas} (la integral original reaparece tras dos pasos y se despeja algebraicamente).
+\end{enumerate}
+
+% ------------------------------------------------------------
+\subsection{I.P.P. Simples}
+% ------------------------------------------------------------
+
+Ocurren cuando una sola aplicación de la fórmula transforma la integral original en una integral elemental o resoluble mediante un cambio de variable sencillo.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 1 (Algebraica $\times$ Trigonométrica):} Evaluar $\displaystyle\int x\sen x\dx$.
+  \\[4pt]
+  Por \textbf{ILATE}, $x$ es Algebraica (\textbf{A}) y $\sen x$ es Trigonométrica (\textbf{T}); luego $u = x$ y $dv = \sen x\dx$.
+  \[
+    \begin{array}{l@{\qquad\qquad}l}
+      \textbf{Derivar:} & \textbf{Integrar:} \\
+      u = x & \displaystyle\int dv = \int \sen x\dx \\
+      du = \dx & v = -\cos x
+    \end{array}
+  \]
+  Aplicamos la fórmula $\int u\dv = u\cdot v - \int v\du$:
+  \[
+    \int x\sen x\dx = x(-\cos x) - \int (-\cos x)\dx = -x\cos x + \underbrace{\int \cos x\dx}_{\text{regla básica}} = -x\cos x + \sen x \CC.
+  \]
+\end{cuadrosolucion}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 2 (Logaritmo solo):} Evaluar $\displaystyle\int \ln x\dx$.
+  \\[4pt]
+  Aunque la función aparezca sola, la escribimos como $\int (\ln x)\cdot 1\dx$. Tomamos $u = \ln x$ y $dv = \dx$:
+  \[
+    \begin{array}{l@{\qquad\qquad}l}
+      u = \ln x \implies du = \dfrac{1}{x}\dx & \displaystyle\int dv = \int \dx \implies v = x
+    \end{array}
+  \]
+  Sustituyendo en la fórmula:
+  \[
+    \int \ln x\dx = x\ln x - \int \cancel{x}\cdot\frac{1}{\cancel{x}}\dx = x\ln x - \int \dx = x\ln x - x \CC.
+  \]
+\end{cuadrosolucion}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 3 (Trigonométrica inversa sola + sustitución):} Evaluar $\displaystyle\int \tan^{-1} x\dx$.
+  \\[4pt]
+  Al aparecer sola, asignamos $u = \tan^{-1} x$ y $dv = \dx$:
+  \[
+    \begin{array}{l@{\qquad\qquad}l}
+      u = \tan^{-1} x \implies du = \dfrac{1}{1+x^2}\dx & \displaystyle\int dv = \int \dx \implies v = x
+    \end{array}
+  \]
+  Entonces:
+  \[
+    \int \tan^{-1} x\dx = x\tan^{-1} x - \int \frac{x}{1+x^2}\dx.
+  \]
+  Para la segunda integral hacemos el cambio de variable $z = 1+x^2 \implies dz = 2x\dx \implies x\dx = \frac{1}{2}\dz$:
+  \[
+    \int \frac{x}{1+x^2}\dx = \frac{1}{2}\int \frac{\dz}{z} = \frac{1}{2}\ln|z| = \frac{1}{2}\ln(1+x^2).
+  \]
+  En consecuencia:
+  \[
+    \int \tan^{-1} x\dx = x\tan^{-1} x - \frac{1}{2}\ln(1+x^2) \CC.
+  \]
+\end{cuadrosolucion}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 4 (Algebraica $\times$ Logarítmica):} Evaluar $\displaystyle\int x\ln x\dx$.
+  \\[4pt]
+  Según \textbf{ILATE}, \textbf{L} precede a \textbf{A}, por lo que $u = \ln x$ y $dv = x\dx$:
+  \[
+    u = \ln x \implies du = \frac{1}{x}\dx, \qquad dv = x\dx \implies v = \frac{x^2}{2}.
+  \]
+  Aplicando la fórmula:
+  \[
+    \int x\ln x\dx = \frac{x^2}{2}\ln x - \int \frac{x^2}{2}\cdot\frac{1}{x}\dx = \frac{x^2}{2}\ln x - \frac{1}{2}\int x\dx = \frac{x^2}{2}\ln x - \frac{x^2}{4} \CC.
+  \]
+\end{cuadrosolucion}
+
+% ------------------------------------------------------------
+\subsection{I.P.P. Iteradas}
+% ------------------------------------------------------------
+
+En muchas integrales, la primera aplicación de I.P.P. reduce el grado de un polinomio o el exponente de un logaritmo, pero produce una nueva integral que también requiere I.P.P. En ese caso se aplica el método de forma sucesiva, manteniendo cuidado especial con los signos y paréntesis.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 5 (Potencia de logaritmo):} Evaluar $\displaystyle\int (\ln x)^2\dx$.
+  \\[4pt]
+  \textbf{Primera I.P.P.:} Elegimos $u = (\ln x)^2$ y $dv = \dx$.
+  \[
+    u = (\ln x)^2 \implies du = \frac{2\ln x}{x}\dx, \qquad dv = \dx \implies v = x.
+  \]
+  Sustituimos:
+  \[
+    \int (\ln x)^2\dx = x(\ln x)^2 - \int \cancel{x}\cdot\frac{2\ln x}{\cancel{x}}\dx = x(\ln x)^2 - 2\underbrace{\int \ln x\dx}_{\text{2da I.P.P.}}.
+  \]
+  \textbf{Segunda I.P.P.:} Por el Ejemplo 2 sabemos que $\int \ln x\dx = x\ln x - x$. Reemplazamos con paréntesis:
+  \[
+    \int (\ln x)^2\dx = x(\ln x)^2 - 2\big(x\ln x - x\big) \CC = x(\ln x)^2 - 2x\ln x + 2x \CC.
+  \]
+\end{cuadrosolucion}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 6 (Polinomio cuadrático $\times$ Exponencial):} Evaluar $\displaystyle\int x^2 e^{3x}\dx$.
+  \\[4pt]
+  \textbf{Primera I.P.P.:} $u = x^2 \implies du = 2x\dx$; \; $dv = e^{3x}\dx \implies v = \frac{1}{3}e^{3x}$.
+  \[
+    \int x^2 e^{3x}\dx = \frac{x^2}{3}e^{3x} - \frac{2}{3}\int x e^{3x}\dx.
+  \]
+  \textbf{Segunda I.P.P.} sobre $\int x e^{3x}\dx$: $u = x \implies du = \dx$; \; $dv = e^{3x}\dx \implies v = \frac{1}{3}e^{3x}$.
+  \[
+    \int x e^{3x}\dx = \frac{x}{3}e^{3x} - \frac{1}{3}\int e^{3x}\dx = \frac{x}{3}e^{3x} - \frac{1}{9}e^{3x}.
+  \]
+  Reemplazando en la expresión principal:
+  \[
+    \int x^2 e^{3x}\dx = \frac{x^2}{3}e^{3x} - \frac{2}{3}\left(\frac{x}{3}e^{3x} - \frac{1}{9}e^{3x}\right) \CC = e^{3x}\left(\frac{x^2}{3} - \frac{2x}{9} + \frac{2}{27}\right) \CC.
+  \]
+\end{cuadrosolucion}
+
+% ------------------------------------------------------------
+\subsection{Método Tabular}
+% ------------------------------------------------------------
+
+Cuando el integrando es el producto de un polinomio $P(x)$ (cuyas derivadas sucesivas llegan a $0$) por una función fácil de integrar repetidamente, el \textbf{método tabular} condensa todas las iteraciones de I.P.P. en una sola tabla y evita errores de paréntesis.
+
+\begin{cuadroteoria}[nobreak=true]
+  \small
+  \textbf{Tres situaciones clásicas donde aplica el Método Tabular:}
+  \[
+    \int P(x)\sen(ax)\dx, \qquad \int P(x)\cos(ax)\dx, \qquad \int P(x)e^{ax}\dx
+  \]
+  \textbf{Procedimiento:}
+  \begin{enumerate}[leftmargin=1.4em, nosep, topsep=2pt]
+    \item En la columna de $u$ se escribe $P(x)$ y se \textbf{deriva sucesivamente hasta llegar a $0$}.
+    \item En la columna de $dv$ se escribe el otro factor y se \textbf{integra el mismo número de veces}.
+    \item Se asignan \textbf{signos alternos} comenzando por $+$ ($+,\,-,\,+,\,-,\,\dots$) y se multiplican en diagonal cada término de $u$ con el término de la fila siguiente en $dv$.
+  \end{enumerate}
+\end{cuadroteoria}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 7 (Método tabular con seno):} Evaluar $\displaystyle\int x^3 \sen x\dx$.
+  \\[6pt]
+  \begin{center}
+    \mwtabularejemplo
+  \end{center}
+  Multiplicando siguiendo cada flecha diagonal con su signo correspondiente:
+  \begin{align*}
+    \int x^3 \sen x\dx &= (+)(x^3)(-\cos x) + (-)(3x^2)(-\sen x) + (+)(6x)(\cos x) + (-)(6)(\sen x) \CC \\
+                       &= -x^3\cos x + 3x^2\sen x + 6x\cos x - 6\sen x \CC.
+  \end{align*}
+\end{cuadrosolucion}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 8 (Polinomio completo con exponencial):} Evaluar $\displaystyle\int (x^2 - 2x + 3)e^{2x}\dx$.
+  \\[4pt]
+  \begin{center}
+    \begin{tabular}{@{}ccc@{}}
+      \toprule
+      \textbf{Signo} & \textbf{$u$ (Derivar)} & \textbf{$dv$ (Integrar)} \\
+      \midrule
+      $+$ & $x^2 - 2x + 3$ & $e^{2x}$ \\
+      $-$ & $2x - 2$       & $\frac{1}{2}e^{2x}$ \\
+      $+$ & $2$            & $\frac{1}{4}e^{2x}$ \\
+          & $0$            & $\frac{1}{8}e^{2x}$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  Multiplicando en diagonal:
+  \begin{align*}
+    \int (x^2 - 2x + 3)e^{2x}\dx &= (x^2 - 2x + 3)\frac{e^{2x}}{2} - (2x - 2)\frac{e^{2x}}{4} + 2\cdot\frac{e^{2x}}{8} \CC \\
+    &= e^{2x}\left(\frac{x^2}{2} - x + \frac{3}{2} - \frac{x}{2} + \frac{1}{2} + \frac{1}{4}\right) \CC \\
+    &= e^{2x}\left(\frac{x^2}{2} - \frac{3x}{2} + \frac{9}{4}\right) \CC.
+  \end{align*}
+\end{cuadrosolucion}
+
+% ------------------------------------------------------------
+\subsection{I.P.P. Cíclicas (Recurrentes)}
+% ------------------------------------------------------------
+
+En ciertos integrandos ninguna de las dos funciones desaparece al derivarse (por ejemplo, $e^{ax}\sen(bx)$, $e^{ax}\cos(bx)$, $\sen(\ln x)$ o potencias impares de secante). Al aplicar I.P.P. \textbf{dos veces consecutivas}, reaparece un múltiplo de la integral original $I$. En lugar de seguir integrando indefinidamente, tratamos a $I$ como una incógnita y la \textbf{despejamos algebraicamente}.
+
+\begin{cuadroadvertencia}[nobreak=true]
+  \small
+  \textbf{Regla de oro en integrales cíclicas:} en la segunda aplicación de I.P.P., \textbf{mantén el mismo tipo de función} para $u$ y $dv$ que en la primera. Si inviertes la elección (por ejemplo, pasas de $u = \sen x$ en el paso 1 a $u = e^x$ en el paso 2), desharás el trabajo anterior y llegarás a la identidad trivial $I = I$.
+\end{cuadroadvertencia}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 9 (Cíclica fundamental):} Evaluar $\displaystyle I = \int e^x \sen x\dx$.
+  \\[4pt]
+  \textbf{Primera I.P.P.} (tomando $u$ trigonométrica y $dv$ exponencial):
+  \[
+    u = \sen x \implies du = \cos x\dx, \qquad dv = e^x\dx \implies v = e^x.
+  \]
+  \[
+    I = e^x \sen x - \int e^x \cos x\dx.
+  \]
+  \textbf{Segunda I.P.P.} (manteniendo $u$ trigonométrica y $dv$ exponencial):
+  \[
+    u = \cos x \implies du = -\sen x\dx, \qquad dv = e^x\dx \implies v = e^x.
+  \]
+  \[
+    \int e^x \cos x\dx = e^x \cos x - \int e^x(-\sen x)\dx = e^x \cos x + I.
+  \]
+  Sustituimos este resultado en $I$:
+  \[
+    I = e^x \sen x - \big(e^x \cos x + I\big) = e^x \sen x - e^x \cos x - I.
+  \]
+  Despejamos $I$ sumando $I$ en ambos miembros y añadiendo la constante al final:
+  \[
+    2I = e^x(\sen x - \cos x) \implies I = \frac{e^x}{2}(\sen x - \cos x) \CC.
+  \]
+\end{cuadrosolucion}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 10 (Cíclica con coeficientes $a$ y $b$):} Evaluar $\displaystyle I = \int e^{2x} \cos(3x)\dx$.
+  \\[4pt]
+  \textbf{Primera I.P.P.:} $u = \cos(3x) \implies du = -3\sen(3x)\dx$; \; $dv = e^{2x}\dx \implies v = \frac{1}{2}e^{2x}$.
+  \[
+    I = \frac{1}{2}e^{2x}\cos(3x) + \frac{3}{2}\int e^{2x}\sen(3x)\dx.
+  \]
+  \textbf{Segunda I.P.P.:} $u = \sen(3x) \implies du = 3\cos(3x)\dx$; \; $dv = e^{2x}\dx \implies v = \frac{1}{2}e^{2x}$.
+  \[
+    \int e^{2x}\sen(3x)\dx = \frac{1}{2}e^{2x}\sen(3x) - \frac{3}{2}\int e^{2x}\cos(3x)\dx = \frac{1}{2}e^{2x}\sen(3x) - \frac{3}{2}I.
+  \]
+  Sustituimos en $I$:
+  \[
+    I = \frac{1}{2}e^{2x}\cos(3x) + \frac{3}{4}e^{2x}\sen(3x) - \frac{9}{4}I.
+  \]
+  Agrupamos los términos con $I$:
+  \[
+    I + \frac{9}{4}I = \frac{13}{4}I = \frac{e^{2x}}{4}\big(2\cos(3x) + 3\sen(3x)\big) \implies I = \frac{e^{2x}}{13}\big(2\cos(3x) + 3\sen(3x)\big) \CC.
+  \]
+\end{cuadrosolucion}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 11 (Cíclica trigonométrica):} Evaluar $\displaystyle I = \int \sec^3 x\dx$.
+  \\[4pt]
+  Factorizamos el integrando como $\sec x\cdot\sec^2 x$ para que $dv$ tenga integral inmediata:
+  \[
+    u = \sec x \implies du = \sec x\tan x\dx, \qquad dv = \sec^2 x\dx \implies v = \tan x.
+  \]
+  Aplicamos I.P.P. y usamos la identidad pitagórica $\tan^2 x = \sec^2 x - 1$:
+  \begin{align*}
+    I &= \sec x\tan x - \int \sec x\tan^2 x\dx \\
+      &= \sec x\tan x - \int \sec x(\sec^2 x - 1)\dx \\
+      &= \sec x\tan x - \underbrace{\int \sec^3 x\dx}_{I} + \int \sec x\dx.
+  \end{align*}
+  Como $\int \sec x\dx = \ln|\sec x + \tan x|$, despejamos $I$:
+  \[
+    2I = \sec x\tan x + \ln|\sec x + \tan x| \implies \int \sec^3 x\dx = \frac{1}{2}\sec x\tan x + \frac{1}{2}\ln|\sec x + \tan x| \CC.
+  \]
+\end{cuadrosolucion}
+
+% ============================================================
+\newpage
+\section{Ejercicios Propuestos Progresivos}
+% ============================================================
+
+Resuelve cada integral indefinida identificando primero el tipo de I.P.P. más conveniente y verificando tu resultado al derivar o contrastar con la clave.
+
+% ------------------------------------------------------------
+\subsection*{Bloque A — I.P.P. Simples \facil{}}
+% ------------------------------------------------------------
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, itemsep=5pt]
+  \item $\displaystyle\int x e^x \dx$
+  \item $\displaystyle\int x e^{-x} \dx$
+  \item $\displaystyle\int x \cos x \dx$
+  \item $\displaystyle\int x \sen(2x) \dx$
+  \item $\displaystyle\int x e^{3x} \dx$
+  \item $\displaystyle\int (2x + 1)e^x \dx$
+  \item $\displaystyle\int (3x - 2)\cos(3x) \dx$
+  \item $\displaystyle\int x \sec^2 x \dx$
+  \item $\displaystyle\int x^2 \ln x \dx$
+  \item $\displaystyle\int \sqrt{x}\,\ln x \dx$
+  \item $\displaystyle\int \frac{\ln x}{x^2} \dx$
+  \item $\displaystyle\int \ln(2x) \dx$
+  \item $\displaystyle\int \sen^{-1} x \dx$
+  \item $\displaystyle\int \cos^{-1} x \dx$
+\end{enumerate}
+\end{multicols}
+
+% ------------------------------------------------------------
+\subsection*{Bloque B — I.P.P. Iteradas \medio{}}
+% ------------------------------------------------------------
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, start=15, itemsep=5pt]
+  \item $\displaystyle\int x^2 e^x \dx$
+  \item $\displaystyle\int x^2 e^{-2x} \dx$
+  \item $\displaystyle\int x^2 \sen x \dx$
+  \item $\displaystyle\int x^2 \cos(2x) \dx$
+  \item $\displaystyle\int (x^2 + 3x)e^x \dx$
+  \item $\displaystyle\int (x^2 - 1)\cos x \dx$
+  \item $\displaystyle\int x (\ln x)^2 \dx$
+  \item $\displaystyle\int (\ln x)^3 \dx$
+  \item $\displaystyle\int x^2 (\ln x)^2 \dx$
+  \item $\displaystyle\int \ln(x^2 + 1) \dx$
+  \item $\displaystyle\int x \tan^{-1} x \dx$
+  \item $\displaystyle\int x \sen^{-1} x \dx$
+\end{enumerate}
+\end{multicols}
+
+% ------------------------------------------------------------
+\subsection*{Bloque C — Método Tabular \medio{}}
+% ------------------------------------------------------------
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, start=27, itemsep=5pt]
+  \item $\displaystyle\int x^3 e^x \dx$
+  \item $\displaystyle\int x^3 e^{-x} \dx$
+  \item $\displaystyle\int x^3 \cos x \dx$
+  \item $\displaystyle\int x^3 \sen(2x) \dx$
+  \item $\displaystyle\int x^4 e^{-x} \dx$
+  \item $\displaystyle\int x^4 \sen x \dx$
+  \item $\displaystyle\int x^4 \cos x \dx$
+  \item $\displaystyle\int (x^3 - 2x^2 + 1)e^x \dx$
+  \item $\displaystyle\int (x^3 + 3x)\cos(2x) \dx$
+  \item $\displaystyle\int (2x^3 - x)\sen(3x) \dx$
+  \item $\displaystyle\int x^3 e^{x/2} \dx$
+  \item $\displaystyle\int (x^2 - 4x + 5)e^{-3x} \dx$
+\end{enumerate}
+\end{multicols}
+
+% ------------------------------------------------------------
+\subsection*{Bloque D — I.P.P. Cíclicas \dificil{}}
+% ------------------------------------------------------------
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, start=39, itemsep=5pt]
+  \item $\displaystyle\int e^x \cos x \dx$
+  \item $\displaystyle\int e^{-x} \sen x \dx$
+  \item $\displaystyle\int e^{-x} \cos x \dx$
+  \item $\displaystyle\int e^{3x} \sen(2x) \dx$
+  \item $\displaystyle\int e^{2x} \sen(4x) \dx$
+  \item $\displaystyle\int e^{-2x} \cos(3x) \dx$
+  \item $\displaystyle\int e^{x/2} \sen(2x) \dx$
+  \item $\displaystyle\int 2^x \cos x \dx$
+  \item $\displaystyle\int \sen(\ln x) \dx$
+  \item $\displaystyle\int \cos(\ln x) \dx$
+  \item $\displaystyle\int \csc^3 x \dx$
+  \item $\displaystyle\int \sec^3(2x) \dx$
+\end{enumerate}
+\end{multicols}
+
+% ------------------------------------------------------------
+\subsection*{Bloque E — Combinados, Sustitución Previa e Integradores \muyDificil{}}
+% ------------------------------------------------------------
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, start=51, itemsep=5pt]
+  \item $\displaystyle\int x^3 e^{x^2} \dx$
+  \item $\displaystyle\int x^3 \cos(x^2) \dx$
+  \item $\displaystyle\int x^5 e^{x^3} \dx$
+  \item $\displaystyle\int e^{\sqrt{x}} \dx$
+  \item $\displaystyle\int \sen(\sqrt{x}) \dx$
+  \item $\displaystyle\int \frac{x e^x}{(x+1)^2} \dx$
+  \item $\displaystyle\int \frac{\ln(\ln x)}{x} \dx$
+  \item $\displaystyle\int x^2 \tan^{-1} x \dx$
+  \item $\displaystyle\int \frac{x \sen^{-1} x}{\sqrt{1 - x^2}} \dx$
+  \item $\displaystyle\int \cos(2x)\ln(\sen x) \dx$
+\end{enumerate}
+\end{multicols}
+
+% ============================================================
+\section{Formulario Resumen de I.P.P.}
+% ============================================================
+
+\begin{cuadroteoria}[nobreak=true]
+  \small
+  \begin{tabular}{@{}p{4.3cm} p{10.6cm}@{}}
+    \textbf{Fórmula general} & $\displaystyle\int u\dv = u\cdot v - \int v\du$ \\[6pt]
+    \textbf{Prioridad para $u$} & \textbf{I}nversas $\;\to\;$ \textbf{L}ogarítmicas $\;\to\;$ \textbf{A}lgebraicas $\;\to\;$ \textbf{T}rigonométricas $\;\to\;$ \textbf{E}xponenciales \\[6pt]
+    \textbf{Método tabular} & Válido para $\displaystyle\int P(x)\sen(ax)\dx$, \; $\displaystyle\int P(x)\cos(ax)\dx$, \; $\displaystyle\int P(x)e^{ax}\dx$ \\[8pt]
+    \textbf{Cíclicas (verificación)} & $\displaystyle\int e^{ax}\sen(bx)\dx = \frac{e^{ax}}{a^2 + b^2}\big(a\sen(bx) - b\cos(bx)\big) \CC$ \\[10pt]
+    & $\displaystyle\int e^{ax}\cos(bx)\dx = \frac{e^{ax}}{a^2 + b^2}\big(a\cos(bx) + b\sen(bx)\big) \CC$
+  \end{tabular}
+\end{cuadroteoria}
+
+% ============================================================
+%  CLAVE DE RESPUESTAS
+% ============================================================
+\ifmwclaves
+\newpage
+\section*{Clave de Respuestas}
+\addcontentsline{toc}{section}{Clave de Respuestas}
+
+\subsubsection*{Bloque A — I.P.P. Simples (1 al 14)}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, itemsep=2pt]
+  \small
+  \item $e^x(x - 1) \CC$
+  \item $-e^{-x}(x + 1) \CC$
+  \item $x\sen x + \cos x \CC$
+  \item $-\dfrac{x}{2}\cos(2x) + \dfrac{1}{4}\sen(2x) \CC$
+  \item $e^{3x}\left(\dfrac{x}{3} - \dfrac{1}{9}\right) \CC$
+  \item $e^x(2x - 1) \CC$
+  \item $\dfrac{3x - 2}{3}\sen(3x) + \dfrac{1}{3}\cos(3x) \CC$
+  \item $x\tan x + \ln|\cos x| \CC$ \quad \emph{(equiv. $x\tan x - \ln|\sec x| \CC$)}
+  \item $\dfrac{x^3}{3}\ln x - \dfrac{x^3}{9} \CC$
+  \item $\dfrac{2}{3}x^{3/2}\ln x - \dfrac{4}{9}x^{3/2} \CC$
+  \item $-\dfrac{\ln x + 1}{x} \CC$
+  \item $x\ln(2x) - x \CC$
+  \item $x\sen^{-1} x + \sqrt{1 - x^2} \CC$
+  \item $x\cos^{-1} x - \sqrt{1 - x^2} \CC$
+\end{enumerate}
+
+\subsubsection*{Bloque B — I.P.P. Iteradas (15 al 26)}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, start=15, itemsep=2pt]
+  \small
+  \item $e^x(x^2 - 2x + 2) \CC$
+  \item $-e^{-2x}\left(\dfrac{x^2}{2} + \dfrac{x}{2} + \dfrac{1}{4}\right) \CC$
+  \item $(2 - x^2)\cos x + 2x\sen x \CC$
+  \item $\dfrac{x^2}{2}\sen(2x) + \dfrac{x}{2}\cos(2x) - \dfrac{1}{4}\sen(2x) \CC$
+  \item $e^x(x^2 + x - 1) \CC$
+  \item $(x^2 - 3)\sen x + 2x\cos x \CC$
+  \item $\dfrac{x^2}{2}(\ln x)^2 - \dfrac{x^2}{2}\ln x + \dfrac{x^2}{4} \CC$
+  \item $x(\ln x)^3 - 3x(\ln x)^2 + 6x\ln x - 6x \CC$
+  \item $\dfrac{x^3}{3}(\ln x)^2 - \dfrac{2x^3}{9}\ln x + \dfrac{2x^3}{27} \CC$
+  \item $x\ln(x^2 + 1) - 2x + 2\tan^{-1} x \CC$
+  \item $\dfrac{x^2 + 1}{2}\tan^{-1} x - \dfrac{x}{2} \CC$
+  \item $\dfrac{2x^2 - 1}{4}\sen^{-1} x + \dfrac{x\sqrt{1 - x^2}}{4} \CC$
+\end{enumerate}
+
+\subsubsection*{Bloque C — Método Tabular (27 al 38)}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, start=27, itemsep=2pt]
+  \small
+  \item $e^x(x^3 - 3x^2 + 6x - 6) \CC$
+  \item $-e^{-x}(x^3 + 3x^2 + 6x + 6) \CC$
+  \item $(x^3 - 6x)\sen x + (3x^2 - 6)\cos x \CC$
+  \item $\left(-\dfrac{x^3}{2} + \dfrac{3x}{4}\right)\cos(2x) + \left(\dfrac{3x^2}{4} - \dfrac{3}{8}\right)\sen(2x) \CC$
+  \item $-e^{-x}(x^4 + 4x^3 + 12x^2 + 24x + 24) \CC$
+  \item $(-x^4 + 12x^2 - 24)\cos x + (4x^3 - 24x)\sen x \CC$
+  \item $(x^4 - 12x^2 + 24)\sen x + (4x^3 - 24x)\cos x \CC$
+  \item $e^x(x^3 - 5x^2 + 10x - 9) \CC$
+  \item $\left(\dfrac{x^3}{2} + \dfrac{3x}{4}\right)\sen(2x) + \left(\dfrac{3x^2}{4} + \dfrac{3}{8}\right)\cos(2x) \CC$
+  \item $\left(-\dfrac{2x^3}{3} + \dfrac{7x}{9}\right)\cos(3x) + \left(\dfrac{2x^2}{3} - \dfrac{7}{27}\right)\sen(3x) \CC$
+  \item $e^{x/2}(2x^3 - 12x^2 + 48x - 96) \CC$
+  \item $-e^{-3x}\left(\dfrac{x^2}{3} - \dfrac{10x}{9} + \dfrac{35}{27}\right) \CC$
+\end{enumerate}
+
+\subsubsection*{Bloque D — I.P.P. Cíclicas (39 al 50)}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, start=39, itemsep=2pt]
+  \small
+  \item $\dfrac{e^x}{2}(\cos x + \sen x) \CC$
+  \item $-\dfrac{e^{-x}}{2}(\sen x + \cos x) \CC$
+  \item $\dfrac{e^{-x}}{2}(\sen x - \cos x) \CC$
+  \item $\dfrac{e^{3x}}{13}\big(3\sen(2x) - 2\cos(2x)\big) \CC$
+  \item $\dfrac{e^{2x}}{10}\big(\sen(4x) - 2\cos(4x)\big) \CC$
+  \item $\dfrac{e^{-2x}}{13}\big(3\sen(3x) - 2\cos(3x)\big) \CC$
+  \item $\dfrac{2e^{x/2}}{17}\big(\sen(2x) - 4\cos(2x)\big) \CC$
+  \item $\dfrac{2^x}{1 + (\ln 2)^2}\big((\ln 2)\cos x + \sen x\big) \CC$
+  \item $\dfrac{x}{2}\big(\sen(\ln x) - \cos(\ln x)\big) \CC$
+  \item $\dfrac{x}{2}\big(\cos(\ln x) + \sen(\ln x)\big) \CC$
+  \item $-\dfrac{1}{2}\csc x\cot x + \dfrac{1}{2}\ln|\csc x - \cot x| \CC$
+  \item $\dfrac{1}{4}\sec(2x)\tan(2x) + \dfrac{1}{4}\ln|\sec(2x) + \tan(2x)| \CC$
+\end{enumerate}
+
+\subsubsection*{Bloque E — Combinados, Sustitución Previa e Integradores (51 al 60)}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, start=51, itemsep=2pt]
+  \small
+  \item $\dfrac{1}{2}(x^2 - 1)e^{x^2} \CC$ \quad \emph{(sustitución $w = x^2$)}
+  \item $\dfrac{1}{2}x^2\sen(x^2) + \dfrac{1}{2}\cos(x^2) \CC$ \quad \emph{(sustitución $w = x^2$)}
+  \item $\dfrac{1}{3}(x^3 - 1)e^{x^3} \CC$ \quad \emph{(sustitución $w = x^3$)}
+  \item $2(\sqrt{x} - 1)e^{\sqrt{x}} \CC$ \quad \emph{(sustitución $w = \sqrt{x}$)}
+  \item $2\sen(\sqrt{x}) - 2\sqrt{x}\cos(\sqrt{x}) \CC$ \quad \emph{(sustitución $w = \sqrt{x}$)}
+  \item $\dfrac{e^x}{x + 1} \CC$ \quad \emph{($u = xe^x$, $dv = (x+1)^{-2}\dx$)}
+  \item $(\ln x)\ln(\ln x) - \ln x \CC$ \quad \emph{(sustitución $w = \ln x$)}
+  \item $\dfrac{x^3}{3}\tan^{-1} x - \dfrac{x^2}{6} + \dfrac{1}{6}\ln(1 + x^2) \CC$
+  \item $-\sqrt{1 - x^2}\sen^{-1} x + x \CC$ \quad \emph{($u = \sen^{-1} x$, $dv = \frac{x}{\sqrt{1-x^2}}\dx$)}
+  \item $\dfrac{1}{2}\sen(2x)\ln(\sen x) - \dfrac{x}{2} - \dfrac{1}{4}\sen(2x) \CC$ \quad \emph{($u = \ln(\sen x)$, $dv = \cos(2x)\dx$)}
+\end{enumerate}
+
+\fi
+% ============================================================
+\end{document}

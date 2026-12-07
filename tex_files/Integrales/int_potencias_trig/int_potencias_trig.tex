@@ -1,0 +1,574 @@
+% ============================================================
+%  GUÍA DE ESTUDIO Y EJERCICIOS — POTENCIAS TRIGONOMÉTRICAS
+%  Curso: Matemáticas II — Unidad III: Métodos de Integración
+%  Autor: Ing. Gabriel Astudillo
+%
+%  CONTENIDO
+%    §1 Identidades Fundamentales y Mapa de Decisión
+%    §2 Estrategias por Casos y 11 Ejemplos Resueltos Paso a Paso
+%         · 2.1 Potencias de Seno y Coseno (caso impar y caso par)
+%         · 2.2 Potencias de Tangente y Secante
+%         · 2.3 Potencias de Cotangente y Cosecante
+%         · 2.4 Productos de Ángulos Distintos y Exponentes Especiales
+%    §3 60 Ejercicios Propuestos Progresivos en 5 Bloques (1–60)
+%    §4 Tabla Resumen de Estrategias
+%    Clave de Respuestas (dentro de \ifmwclaves ... \fi)
+%
+%  Compilar desde la raíz del repo:
+%    .\compile_all.ps1 int_potencias_trig
+% ============================================================
+
+\documentclass[12pt, letterpaper]{article}
+
+% ── Paquetes y encabezado ────────────────────────────────────
+\usepackage{mathwizards-guia}
+\mwguia{Potencias Trigonométricas}{Ing. Gabriel Astudillo $\cdot$ Matemáticas II}
+
+% ── Comandos propios de esta guía ────────────────────────────
+\providecommand{\sen}{\operatorname{sen}}
+\newcommand{\dx}{\,dx}
+\newcommand{\du}{\,du}
+\newcommand{\dv}{\,dv}
+\newcommand{\dt}{\,dt}
+\newcommand{\CC}{\,+\,C}
+\setlength{\emergencystretch}{2em}
+
+% ============================================================
+%  MACROS DE DIBUJO (TikZ)
+% ============================================================
+
+% ── Mapa de decisión rápida para potencias trigonométricas ───
+\newcommand{\mwmapatrig}{%
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\scriptsize, align=center}]
+  \node[draw=mwprimario, fill=mwprimario!14, rounded corners=5pt,
+        inner sep=5pt, text width=3.4cm] (root) at (0,0)
+    {\textbf{¿Qué familia aparece?}};
+
+  \node[draw=mwnaranja, fill=mwnaranja!12, rounded corners=5pt,
+        inner sep=5pt, text width=3.5cm] (sc) at (-4.8,-2.25)
+    {\textbf{$\sen^m x \cos^n x$}\\[2pt]
+     $\bullet$ Alguno impar $\to$ aislar 1 factor\\
+     $\bullet$ Ambos pares $\to$ ángulo doble};
+
+  \node[draw=mwvioleta, fill=mwvioleta!12, rounded corners=5pt,
+        inner sep=5pt, text width=3.9cm] (ts) at (0,-2.25)
+    {\textbf{$\tan^m x \sec^n x$ \; / \; $\cot^m x \csc^n x$}\\[2pt]
+     $\bullet$ $\sec$/$\csc$ par $\to$ aislar $\sec^2 x$ (ó $\csc^2 x$)\\
+     $\bullet$ $\tan$/$\cot$ impar $\to$ aislar $\sec x\tan x$\\
+     $\bullet$ $\sec$/$\csc$ impar solo $\to$ I.P.P. cíclica};
+
+  \node[draw=mwmagenta, fill=mwmagenta!12, rounded corners=5pt,
+        inner sep=5pt, text width=3.5cm] (ang) at (4.8,-2.25)
+    {\textbf{Ángulos distintos / otros}\\[2pt]
+     $\bullet$ $\sen(mx)\cos(nx)$ $\to$ producto a suma\\
+     $\bullet$ Cocientes/raíces $\to$ pasar a $\sen/\cos$};
+
+  \draw[->, thick, mwnaranja] (root.south west) -- (sc.north);
+  \draw[->, thick, mwvioleta] (root.south)      -- (ts.north);
+  \draw[->, thick, mwmagenta] (root.south east) -- (ang.north);
+\end{tikzpicture}}
+
+\begin{document}
+% ============================================================
+
+\mwportada{Potencias Trigonométricas}{Guía Teórico-Práctica Completa}{Identidades, estrategias por paridad y 60 ejercicios progresivos con respuestas}
+
+\vspace{4pt}
+\begin{cuadroinfo}
+  \small
+  \textbf{Presentación.} La integración de \textbf{potencias y productos trigonométricos} combina el manejo estratégico de identidades trigonométricas con el cambio de variable (y, en casos puntuales, la integración por partes). El secreto para dominar este tema no consiste en memorizar fórmulas aisladas, sino en reconocer la \textbf{paridad de los exponentes} para aislar el diferencial adecuado.
+  \\[4pt]
+  \textbf{Estructura de la guía:}
+  \begin{itemize}[leftmargin=1.3em, nosep, topsep=2pt]
+    \item \textbf{Sección 1 — Identidades y Mapa de Decisión:} herramientas trigonométricas indispensables y esquema general de selección.
+    \item \textbf{Sección 2 — Estrategias por Casos:} desarrollo teórico y \textbf{11 ejemplos resueltos paso a paso} que abarcan seno/coseno, tangente/secante, cotangente/cosecante, ángulos distintos y exponentes fraccionarios.
+    \item \textbf{Sección 3 — Práctica Progresiva:} \textbf{60 ejercicios propuestos} organizados en 5 bloques de dificultad creciente.
+    \item \textbf{Sección 4 y Clave:} tabla resumen de estrategias y clave de respuestas completa.
+  \end{itemize}
+  \vspace{3pt}
+  \noindent\textbf{Nivel de dificultad:}\hspace{0.6em}%
+  \facil{}\hspace{0.4em}Básico / Directo\hspace{0.85em}%
+  \medio{}\hspace{0.4em}Intermedio\hspace{0.85em}%
+  \dificil{}\hspace{0.4em}Desafiante\hspace{0.85em}%
+  \muyDificil{}\hspace{0.4em}Integrador
+\end{cuadroinfo}
+
+\vspace{6pt}
+
+% ============================================================
+\section{Identidades Fundamentales y Mapa de Decisión}
+% ============================================================
+
+Antes de atacar cualquier potencia trigonométrica, conviene tener a la mano las identidades que permiten transformar el integrando en un polinomio respecto a una sola función trigonométrica:
+
+\begin{cuadroteoria}[nobreak=true]
+  \small
+  \textbf{Identidades indispensables para integrar potencias trigonométricas:}
+  \begin{enumerate}[leftmargin=1.4em, itemsep=3pt, topsep=3pt]
+    \item \textbf{Identidades Pitagóricas:}
+      \[
+        \sen^2 x + \cos^2 x = 1, \qquad 1 + \tan^2 x = \sec^2 x, \qquad 1 + \cot^2 x = \csc^2 x.
+      \]
+    \item \textbf{Reducción de potencia (Ángulo Doble / Ángulo Medio):}
+      \[
+        \sen^2 x = \frac{1 - \cos(2x)}{2}, \qquad \cos^2 x = \frac{1 + \cos(2x)}{2}, \qquad \sen x\cos x = \frac{1}{2}\sen(2x).
+      \]
+    \item \textbf{Productos a Sumas (para argumentos distintos $A$ y $B$):}
+      \begin{align*}
+        \sen A \cos B &= \frac{1}{2}\big[\sen(A - B) + \sen(A + B)\big], \\
+        \sen A \sen B &= \frac{1}{2}\big[\cos(A - B) - \cos(A + B)\big], \\
+        \cos A \cos B &= \frac{1}{2}\big[\cos(A - B) + \cos(A + B)\big].
+      \end{align*}
+  \end{enumerate}
+\end{cuadroteoria}
+
+\begin{cuadroinfo}
+  \small
+  \textbf{Recordatorio de integrales trigonométricas elementales:}
+  \begin{multicols}{2}
+  \begin{itemize}[leftmargin=1.2em, nosep]
+    \item $\displaystyle\int \tan x\dx = \ln|\sec x| \CC = -\ln|\cos x| \CC$
+    \item $\displaystyle\int \cot x\dx = \ln|\sen x| \CC$
+    \item $\displaystyle\int \sec x\dx = \ln|\sec x + \tan x| \CC$
+    \item $\displaystyle\int \csc x\dx = \ln|\csc x - \cot x| \CC$
+    \item $\displaystyle\int \sec^2 x\dx = \tan x \CC$
+    \item $\displaystyle\int \csc^2 x\dx = -\cot x \CC$
+    \item $\displaystyle\int \sec x\tan x\dx = \sec x \CC$
+    \item $\displaystyle\int \csc x\cot x\dx = -\csc x \CC$
+  \end{itemize}
+  \end{multicols}
+\end{cuadroinfo}
+
+\begin{center}
+  \mwmapatrig
+\end{center}
+
+% ============================================================
+\section{Estrategias por Casos y Ejemplos Resueltos}
+% ============================================================
+
+% ------------------------------------------------------------
+\subsection{Potencias de Seno y Coseno: $\displaystyle\int \sen^m x \cos^n x\dx$}
+% ------------------------------------------------------------
+
+\begin{cuadropasos}[nobreak=true]
+  \small
+  \textbf{Caso 1 — Al menos un exponente es impar positivo:}
+  \begin{itemize}[leftmargin=1.3em, nosep, topsep=2pt]
+    \item \textbf{Si $m = 2k+1$ es impar:} separa un factor $\sen x\dx$, expresa el resto $\sen^{2k} x = (1 - \cos^2 x)^k$ y sustituye $u = \cos x \implies du = -\sen x\dx$.
+    \item \textbf{Si $n = 2k+1$ es impar:} separa un factor $\cos x\dx$, expresa el resto $\cos^{2k} x = (1 - \sen^2 x)^k$ y sustituye $u = \sen x \implies du = \cos x\dx$.
+    \item \emph{Consejo:} si ambos son impares, separa del factor que tenga el \textbf{exponente menor} para desarrollar menos potencias del binomio.
+  \end{itemize}
+  \vspace{4pt}
+  \textbf{Caso 2 — Ambos exponentes $m$ y $n$ son pares no negativos:}
+  \begin{itemize}[leftmargin=1.3em, nosep, topsep=2pt]
+    \item Aplica las fórmulas de reducción de potencia $\sen^2 x = \frac{1-\cos(2x)}{2}$, $\cos^2 x = \frac{1+\cos(2x)}{2}$ y, cuando ambos coincidan en exponente, $\sen x\cos x = \frac{1}{2}\sen(2x)$. Repite el proceso si vuelven a aparecer potencias pares.
+  \end{itemize}
+\end{cuadropasos}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 1 (Potencia impar aislada):} Evaluar $\displaystyle\int \sen^3 x\dx$.
+  \\[4pt]
+  Aislamos un factor $\sen x\dx$ y convertimos $\sen^2 x = 1 - \cos^2 x$:
+  \[
+    \int \sen^3 x\dx = \int \sen^2 x \cdot \sen x\dx = \int (1 - \cos^2 x)\sen x\dx.
+  \]
+  Sustituimos $u = \cos x \implies du = -\sen x\dx \implies \sen x\dx = -du$:
+  \[
+    \int (1 - u^2)(-du) = \int (u^2 - 1)\du = \frac{u^3}{3} - u \CC = \frac{1}{3}\cos^3 x - \cos x \CC.
+  \]
+\end{cuadrosolucion}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 2 (Producto con un exponente impar):} Evaluar $\displaystyle\int \sen^4 x \cos^3 x\dx$.
+  \\[4pt]
+  Como el exponente de $\cos x$ es impar ($n=3$), aislamos $\cos x\dx$ y usamos $\cos^2 x = 1 - \sen^2 x$:
+  \[
+    \int \sen^4 x \cos^2 x \cdot \cos x\dx = \int \sen^4 x (1 - \sen^2 x)\cos x\dx.
+  \]
+  Hacemos $u = \sen x \implies du = \cos x\dx$:
+  \[
+    \int u^4(1 - u^2)\du = \int (u^4 - u^6)\du = \frac{u^5}{5} - \frac{u^7}{7} \CC = \frac{1}{5}\sen^5 x - \frac{1}{7}\sen^7 x \CC.
+  \]
+\end{cuadrosolucion}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 3 (Potencia par de grado 4):} Evaluar $\displaystyle\int \sen^4 x\dx$.
+  \\[4pt]
+  Reescribimos $\sen^4 x = (\sen^2 x)^2$ y aplicamos la reducción de potencia:
+  \begin{align*}
+    \int \sen^4 x\dx &= \int \left(\frac{1 - \cos(2x)}{2}\right)^2\dx = \frac{1}{4}\int \big(1 - 2\cos(2x) + \cos^2(2x)\big)\dx.
+  \end{align*}
+  Para el término $\cos^2(2x)$ volvemos a reducir la potencia: $\cos^2(2x) = \frac{1 + \cos(4x)}{2}$:
+  \begin{align*}
+    \int \sen^4 x\dx &= \frac{1}{4}\int \left(1 - 2\cos(2x) + \frac{1}{2} + \frac{1}{2}\cos(4x)\right)\dx \\
+                     &= \frac{1}{4}\int \left(\frac{3}{2} - 2\cos(2x) + \frac{1}{2}\cos(4x)\right)\dx \\
+                     &= \frac{3}{8}x - \frac{1}{4}\sen(2x) + \frac{1}{32}\sen(4x) \CC.
+  \end{align*}
+\end{cuadrosolucion}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 4 (Ambos exponentes pares iguales):} Evaluar $\displaystyle\int \sen^2 x \cos^2 x\dx$.
+  \\[4pt]
+  Aprovechamos $\sen x\cos x = \frac{1}{2}\sen(2x)$ para acortar el álgebra:
+  \begin{align*}
+    \int (\sen x\cos x)^2\dx &= \int \left(\frac{1}{2}\sen(2x)\right)^2\dx = \frac{1}{4}\int \sen^2(2x)\dx \\
+                             &= \frac{1}{4}\int \frac{1 - \cos(4x)}{2}\dx = \frac{1}{8}\left(x - \frac{1}{4}\sen(4x)\right) \CC \\
+                             &= \frac{1}{8}x - \frac{1}{32}\sen(4x) \CC.
+  \end{align*}
+\end{cuadrosolucion}
+
+% ------------------------------------------------------------
+\subsection{Potencias de Tangente y Secante: $\displaystyle\int \tan^m x \sec^n x\dx$}
+% ------------------------------------------------------------
+
+\begin{cuadropasos}[nobreak=true]
+  \small
+  \begin{itemize}[leftmargin=1.3em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Caso 1 — Exponente de $\sec x$ par positivo ($n = 2k$):} aislar $\sec^2 x\dx$, convertir el resto con $\sec^2 x = 1 + \tan^2 x$ y sustituir $u = \tan x \implies du = \sec^2 x\dx$.
+    \item \textbf{Caso 2 — Exponente de $\tan x$ impar positivo ($m = 2k+1$, $n \ge 1$):} aislar $\sec x\tan x\dx$, convertir el resto con $\tan^2 x = \sec^2 x - 1$ y sustituir $u = \sec x \implies du = \sec x\tan x\dx$.
+    \item \textbf{Caso 3 — Solo potencias de tangente ($n = 0$):} separar $\tan^2 x = \sec^2 x - 1$ para reducir el exponente de dos en dos.
+    \item \textbf{Caso 4 — $\tan x$ par y $\sec x$ impar:} expresar toda la tangente en términos de secante usando $\tan^2 x = \sec^2 x - 1$; quedarán potencias impares de secante que se resuelven por \textbf{I.P.P. cíclica}.
+  \end{itemize}
+\end{cuadropasos}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 5 (Secante con exponente par):} Evaluar $\displaystyle\int \tan^3 x \sec^4 x\dx$.
+  \\[4pt]
+  Aislamos $\sec^2 x\dx$ y convertimos el otro $\sec^2 x$ en $1 + \tan^2 x$:
+  \[
+    \int \tan^3 x \sec^2 x \cdot \sec^2 x\dx = \int \tan^3 x (1 + \tan^2 x)\sec^2 x\dx.
+  \]
+  Sustituimos $u = \tan x \implies du = \sec^2 x\dx$:
+  \[
+    \int (u^3 + u^5)\du = \frac{u^4}{4} + \frac{u^6}{6} \CC = \frac{1}{4}\tan^4 x + \frac{1}{6}\tan^6 x \CC.
+  \]
+\end{cuadrosolucion}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 6 (Tangente impar con secante impar):} Evaluar $\displaystyle\int \tan^3 x \sec^3 x\dx$.
+  \\[4pt]
+  Como $n = 3$ no es par pero $m = 3$ es impar, aislamos $\sec x\tan x\dx$ y usamos $\tan^2 x = \sec^2 x - 1$:
+  \[
+    \int \tan^2 x \sec^2 x \cdot (\sec x\tan x\dx) = \int (\sec^2 x - 1)\sec^2 x \cdot \sec x\tan x\dx.
+  \]
+  Sustituimos $u = \sec x \implies du = \sec x\tan x\dx$:
+  \[
+    \int (u^4 - u^2)\du = \frac{u^5}{5} - \frac{u^3}{3} \CC = \frac{1}{5}\sec^5 x - \frac{1}{3}\sec^3 x \CC.
+  \]
+\end{cuadrosolucion}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 7 (Potencia pura de tangente):} Evaluar $\displaystyle\int \tan^4 x\dx$.
+  \\[4pt]
+  Separamos un factor $\tan^2 x = \sec^2 x - 1$:
+  \begin{align*}
+    \int \tan^4 x\dx &= \int \tan^2 x (\sec^2 x - 1)\dx = \int \tan^2 x\sec^2 x\dx - \int \tan^2 x\dx \\
+                     &= \frac{1}{3}\tan^3 x - \int (\sec^2 x - 1)\dx = \frac{1}{3}\tan^3 x - \tan x + x \CC.
+  \end{align*}
+\end{cuadrosolucion}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 8 (Tangente par y secante impar — conexión con I.P.P. cíclica):} Evaluar $\displaystyle\int \tan^2 x \sec x\dx$.
+  \\[4pt]
+  Sustituimos $\tan^2 x = \sec^2 x - 1$:
+  \[
+    \int \tan^2 x \sec x\dx = \int (\sec^2 x - 1)\sec x\dx = \int \sec^3 x\dx - \int \sec x\dx.
+  \]
+  Recordando que $\int \sec^3 x\dx = \frac{1}{2}\sec x\tan x + \frac{1}{2}\ln|\sec x + \tan x|$ (por I.P.P. cíclica):
+  \begin{align*}
+    \int \tan^2 x \sec x\dx &= \frac{1}{2}\sec x\tan x + \frac{1}{2}\ln|\sec x + \tan x| - \ln|\sec x + \tan x| \CC \\
+                            &= \frac{1}{2}\sec x\tan x - \frac{1}{2}\ln|\sec x + \tan x| \CC.
+  \end{align*}
+\end{cuadrosolucion}
+
+% ------------------------------------------------------------
+\subsection{Potencias de Cotangente y Cosecante: $\displaystyle\int \cot^m x \csc^n x\dx$}
+% ------------------------------------------------------------
+
+El procedimiento es completamente análogo al de tangente y secante, usando $1 + \cot^2 x = \csc^2 x$ y teniendo presente el \textbf{signo negativo} en los diferenciales:
+\[
+  u = \cot x \implies du = -\csc^2 x\dx, \qquad u = \csc x \implies du = -\csc x\cot x\dx.
+\]
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 9 (Cosecante par):} Evaluar $\displaystyle\int \cot^2 x \csc^4 x\dx$.
+  \\[4pt]
+  Aislamos $\csc^2 x\dx$ y convertimos el otro factor $\csc^2 x = 1 + \cot^2 x$:
+  \[
+    \int \cot^2 x (1 + \cot^2 x)\csc^2 x\dx.
+  \]
+  Con $u = \cot x \implies du = -\csc^2 x\dx$:
+  \[
+    -\int (u^2 + u^4)\du = -\frac{u^3}{3} - \frac{u^5}{5} \CC = -\frac{1}{3}\cot^3 x - \frac{1}{5}\cot^5 x \CC.
+  \]
+\end{cuadrosolucion}
+
+% ------------------------------------------------------------
+\subsection{Productos de Ángulos Distintos y Exponentes Especiales}
+% ------------------------------------------------------------
+
+Cuando las funciones trigonométricas tienen \textbf{argumentos distintos} ($\sen(mx)\cos(nx)$, etc.), se aplican las identidades de producto a suma para convertir el producto en una suma de integrales elementales. Cuando aparecen \textbf{cocientes o radicales}, suele convenir pasar todo a $\sen x$ y $\cos x$ y buscar la potencia impar que provea el diferencial.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 10 (Ángulos distintos):} Evaluar $\displaystyle\int \sen(5x)\cos(2x)\dx$.
+  \\[4pt]
+  Aplicamos $\sen A\cos B = \frac{1}{2}\big[\sen(A-B) + \sen(A+B)\big]$ con $A = 5x$ y $B = 2x$:
+  \begin{align*}
+    \int \sen(5x)\cos(2x)\dx &= \frac{1}{2}\int \big[\sen(3x) + \sen(7x)\big]\dx = -\frac{1}{6}\cos(3x) - \frac{1}{14}\cos(7x) \CC.
+  \end{align*}
+\end{cuadrosolucion}
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \textbf{Ejemplo 11 (Cociente con radical):} Evaluar $\displaystyle\int \frac{\cos^3 x}{\sqrt{\sen x}}\dx$.
+  \\[4pt]
+  El exponente de $\cos x$ es impar ($3$), así que aislamos $\cos x\dx$ y reescribimos $\cos^2 x = 1 - \sen^2 x$:
+  \[
+    \int \frac{(1 - \sen^2 x)\cos x}{\sen^{1/2} x}\dx.
+  \]
+  Con $u = \sen x \implies du = \cos x\dx$:
+  \[
+    \int \big(u^{-1/2} - u^{3/2}\big)\du = 2u^{1/2} - \frac{2}{5}u^{5/2} \CC = 2\sqrt{\sen x} - \frac{2}{5}\sen^{5/2} x \CC.
+  \]
+\end{cuadrosolucion}
+
+% ============================================================
+\newpage
+\section{Ejercicios Propuestos Progresivos}
+% ============================================================
+
+Resuelve cada integral indefinida eligiendo la estrategia adecuada según la familia trigonométrica y la paridad de sus exponentes.
+
+% ------------------------------------------------------------
+\subsection*{Bloque A — Seno y Coseno: Caso Impar \facil{}}
+% ------------------------------------------------------------
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, itemsep=5pt]
+  \item $\displaystyle\int \cos^3 x \dx$
+  \item $\displaystyle\int \sen^3(2x) \dx$
+  \item $\displaystyle\int \cos^3(3x) \dx$
+  \item $\displaystyle\int \sen^5 x \dx$
+  \item $\displaystyle\int \cos^5 x \dx$
+  \item $\displaystyle\int \sen^2 x \cos^3 x \dx$
+  \item $\displaystyle\int \sen^3 x \cos^2 x \dx$
+  \item $\displaystyle\int \sen^3 x \cos^4 x \dx$
+  \item $\displaystyle\int \sen^5 x \cos^2 x \dx$
+  \item $\displaystyle\int \sen^3 x \cos^3 x \dx$
+  \item $\displaystyle\int \sen^2(4x)\cos^3(4x) \dx$
+  \item $\displaystyle\int \sen^3(x/2)\cos^2(x/2) \dx$
+\end{enumerate}
+\end{multicols}
+
+% ------------------------------------------------------------
+\subsection*{Bloque B — Seno y Coseno: Caso Par \medio{}}
+% ------------------------------------------------------------
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, start=13, itemsep=5pt]
+  \item $\displaystyle\int \sen^2 x \dx$
+  \item $\displaystyle\int \cos^2 x \dx$
+  \item $\displaystyle\int \sen^2(3x) \dx$
+  \item $\displaystyle\int \cos^2(5x) \dx$
+  \item $\displaystyle\int \cos^4 x \dx$
+  \item $\displaystyle\int \sen^4(2x) \dx$
+  \item $\displaystyle\int \cos^4(3x) \dx$
+  \item $\displaystyle\int \sen^2(2x)\cos^2(2x) \dx$
+  \item $\displaystyle\int \sen^4 x \cos^2 x \dx$
+  \item $\displaystyle\int \sen^2 x \cos^4 x \dx$
+  \item $\displaystyle\int \sen^6 x \dx$
+  \item $\displaystyle\int \cos^6 x \dx$
+\end{enumerate}
+\end{multicols}
+
+% ------------------------------------------------------------
+\newpage
+\subsection*{Bloque C — Tangente y Secante \medio{}}
+% ------------------------------------------------------------
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, start=25, itemsep=5pt]
+  \item $\displaystyle\int \tan^2 x \dx$
+  \item $\displaystyle\int \tan^3 x \dx$
+  \item $\displaystyle\int \tan^5 x \dx$
+  \item $\displaystyle\int \sec^4 x \dx$
+  \item $\displaystyle\int \sec^6 x \dx$
+  \item $\displaystyle\int \tan^2 x \sec^4 x \dx$
+  \item $\displaystyle\int \tan^4 x \sec^2 x \dx$
+  \item $\displaystyle\int \tan^5 x \sec^4 x \dx$
+  \item $\displaystyle\int \tan^3 x \sec x \dx$
+  \item $\displaystyle\int \tan^5 x \sec x \dx$
+  \item $\displaystyle\int \tan^3 x \sec^5 x \dx$
+  \item $\displaystyle\int \tan^2(3x)\sec^4(3x) \dx$
+  \item $\displaystyle\int \tan^4 x \sec x \dx$
+  \item $\displaystyle\int \sec^5 x \dx$
+\end{enumerate}
+\end{multicols}
+
+% ------------------------------------------------------------
+\subsection*{Bloque D — Cotangente y Cosecante \dificil{}}
+% ------------------------------------------------------------
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, start=39, itemsep=5pt]
+  \item $\displaystyle\int \cot^2 x \dx$
+  \item $\displaystyle\int \cot^3 x \dx$
+  \item $\displaystyle\int \cot^4 x \dx$
+  \item $\displaystyle\int \csc^4 x \dx$
+  \item $\displaystyle\int \csc^6 x \dx$
+  \item $\displaystyle\int \cot^3 x \csc^4 x \dx$
+  \item $\displaystyle\int \cot^3 x \csc^3 x \dx$
+  \item $\displaystyle\int \cot^5 x \csc x \dx$
+  \item $\displaystyle\int \cot^2(2x)\csc^4(2x) \dx$
+  \item $\displaystyle\int \cot^2 x \csc x \dx$
+\end{enumerate}
+\end{multicols}
+
+% ------------------------------------------------------------
+\subsection*{Bloque E — Ángulos Distintos, Radicales, Cocientes e Integradores \muyDificil{}}
+% ------------------------------------------------------------
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, start=49, itemsep=5pt]
+  \item $\displaystyle\int \sen(4x)\cos(3x) \dx$
+  \item $\displaystyle\int \sen(3x)\sen(5x) \dx$
+  \item $\displaystyle\int \cos(6x)\cos(2x) \dx$
+  \item $\displaystyle\int \sen(2x)\cos(5x) \dx$
+  \item $\displaystyle\int \frac{\sen^3 x}{\sqrt{\cos x}} \dx$
+  \item $\displaystyle\int \cos^3 x \sqrt[3]{\sen x} \dx$
+  \item $\displaystyle\int \frac{\sec^4 x}{\sqrt{\tan x}} \dx$
+  \item $\displaystyle\int \frac{\cos^3 x}{\sen^4 x} \dx$
+  \item $\displaystyle\int \frac{\sen^3 x}{\cos^2 x} \dx$
+  \item $\displaystyle\int \frac{1 - \tan^2 x}{\sec^2 x} \dx$
+  \item $\displaystyle\int \frac{\dx}{\sen^2 x \cos^2 x}$
+  \item $\displaystyle\int \frac{\sen^2 x}{\cos^4 x} \dx$
+\end{enumerate}
+\end{multicols}
+
+% ============================================================
+\section{Tabla Resumen de Estrategias}
+% ============================================================
+
+\begin{center}
+  \small
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{@{}p{3.4cm} p{3.6cm} p{4.2cm} p{3.6cm}@{}}
+    \toprule
+    \textbf{Integral} & \textbf{Condición} & \textbf{Factor a aislar e identidad} & \textbf{Sustitución} \\
+    \midrule
+    $\displaystyle\int \sen^m x\cos^n x\dx$ & $m$ impar & $\sen x\dx$, \; $\sen^2 x = 1-\cos^2 x$ & $u = \cos x$ \\
+    $\displaystyle\int \sen^m x\cos^n x\dx$ & $n$ impar & $\cos x\dx$, \; $\cos^2 x = 1-\sen^2 x$ & $u = \sen x$ \\
+    $\displaystyle\int \sen^m x\cos^n x\dx$ & $m, n$ pares & $\sen^2 x = \frac{1-\cos 2x}{2}$, $\cos^2 x = \frac{1+\cos 2x}{2}$ & Directa tras reducir \\
+    \midrule
+    $\displaystyle\int \tan^m x\sec^n x\dx$ & $n$ par positivo & $\sec^2 x\dx$, \; $\sec^2 x = 1+\tan^2 x$ & $u = \tan x$ \\
+    $\displaystyle\int \tan^m x\sec^n x\dx$ & $m$ impar ($n\ge 1$) & $\sec x\tan x\dx$, \; $\tan^2 x = \sec^2 x - 1$ & $u = \sec x$ \\
+    $\displaystyle\int \tan^m x\sec^n x\dx$ & $m$ par, $n$ impar & $\tan^2 x = \sec^2 x - 1$ & I.P.P. cíclica \\
+    \midrule
+    $\displaystyle\int \cot^m x\csc^n x\dx$ & $n$ par positivo & $\csc^2 x\dx$, \; $\csc^2 x = 1+\cot^2 x$ & $u = \cot x$ \\
+    $\displaystyle\int \cot^m x\csc^n x\dx$ & $m$ impar ($n\ge 1$) & $\csc x\cot x\dx$, \; $\cot^2 x = \csc^2 x - 1$ & $u = \csc x$ \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+% ============================================================
+%  CLAVE DE RESPUESTAS
+% ============================================================
+\ifmwclaves
+\newpage
+\section*{Clave de Respuestas}
+\addcontentsline{toc}{section}{Clave de Respuestas}
+
+\subsubsection*{Bloque A — Seno y Coseno: Caso Impar (1 al 12)}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, itemsep=2pt]
+  \small
+  \item $\sen x - \dfrac{1}{3}\sen^3 x \CC$
+  \item $-\dfrac{1}{2}\cos(2x) + \dfrac{1}{6}\cos^3(2x) \CC$
+  \item $\dfrac{1}{3}\sen(3x) - \dfrac{1}{9}\sen^3(3x) \CC$
+  \item $-\cos x + \dfrac{2}{3}\cos^3 x - \dfrac{1}{5}\cos^5 x \CC$
+  \item $\sen x - \dfrac{2}{3}\sen^3 x + \dfrac{1}{5}\sen^5 x \CC$
+  \item $\dfrac{1}{3}\sen^3 x - \dfrac{1}{5}\sen^5 x \CC$
+  \item $-\dfrac{1}{3}\cos^3 x + \dfrac{1}{5}\cos^5 x \CC$
+  \item $-\dfrac{1}{5}\cos^5 x + \dfrac{1}{7}\cos^7 x \CC$
+  \item $-\dfrac{1}{3}\cos^3 x + \dfrac{2}{5}\cos^5 x - \dfrac{1}{7}\cos^7 x \CC$
+  \item $\dfrac{1}{4}\sen^4 x - \dfrac{1}{6}\sen^6 x \CC$ \quad \emph{(equiv. $-\frac{1}{4}\cos^4 x + \frac{1}{6}\cos^6 x \CC$)}
+  \item $\dfrac{1}{12}\sen^3(4x) - \dfrac{1}{20}\sen^5(4x) \CC$
+  \item $-\dfrac{2}{3}\cos^3(x/2) + \dfrac{2}{5}\cos^5(x/2) \CC$
+\end{enumerate}
+
+\subsubsection*{Bloque B — Seno y Coseno: Caso Par (13 al 24)}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, start=13, itemsep=2pt]
+  \small
+  \item $\dfrac{1}{2}x - \dfrac{1}{4}\sen(2x) \CC$
+  \item $\dfrac{1}{2}x + \dfrac{1}{4}\sen(2x) \CC$
+  \item $\dfrac{1}{2}x - \dfrac{1}{12}\sen(6x) \CC$
+  \item $\dfrac{1}{2}x + \dfrac{1}{20}\sen(10x) \CC$
+  \item $\dfrac{3}{8}x + \dfrac{1}{4}\sen(2x) + \dfrac{1}{32}\sen(4x) \CC$
+  \item $\dfrac{3}{8}x - \dfrac{1}{8}\sen(4x) + \dfrac{1}{64}\sen(8x) \CC$
+  \item $\dfrac{3}{8}x + \dfrac{1}{12}\sen(6x) + \dfrac{1}{96}\sen(12x) \CC$
+  \item $\dfrac{1}{8}x - \dfrac{1}{64}\sen(8x) \CC$
+  \item $\dfrac{1}{16}x - \dfrac{1}{64}\sen(4x) - \dfrac{1}{48}\sen^3(2x) \CC$
+  \item $\dfrac{1}{16}x - \dfrac{1}{64}\sen(4x) + \dfrac{1}{48}\sen^3(2x) \CC$
+  \item $\dfrac{5}{16}x - \dfrac{1}{4}\sen(2x) + \dfrac{3}{64}\sen(4x) + \dfrac{1}{48}\sen^3(2x) \CC$
+  \item $\dfrac{5}{16}x + \dfrac{1}{4}\sen(2x) + \dfrac{3}{64}\sen(4x) - \dfrac{1}{48}\sen^3(2x) \CC$
+\end{enumerate}
+
+\subsubsection*{Bloque C — Tangente y Secante (25 al 38)}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, start=25, itemsep=2pt]
+  \small
+  \item $\tan x - x \CC$
+  \item $\dfrac{1}{2}\tan^2 x + \ln|\cos x| \CC$ \quad \emph{(equiv. $\frac{1}{2}\tan^2 x - \ln|\sec x| \CC$)}
+  \item $\dfrac{1}{4}\tan^4 x - \dfrac{1}{2}\tan^2 x - \ln|\cos x| \CC$
+  \item $\tan x + \dfrac{1}{3}\tan^3 x \CC$
+  \item $\tan x + \dfrac{2}{3}\tan^3 x + \dfrac{1}{5}\tan^5 x \CC$
+  \item $\dfrac{1}{3}\tan^3 x + \dfrac{1}{5}\tan^5 x \CC$
+  \item $\dfrac{1}{5}\tan^5 x \CC$
+  \item $\dfrac{1}{6}\tan^6 x + \dfrac{1}{8}\tan^8 x \CC$
+  \item $\dfrac{1}{3}\sec^3 x - \sec x \CC$
+  \item $\dfrac{1}{5}\sec^5 x - \dfrac{2}{3}\sec^3 x + \sec x \CC$
+  \item $\dfrac{1}{7}\sec^7 x - \dfrac{1}{5}\sec^5 x \CC$
+  \item $\dfrac{1}{9}\tan^3(3x) + \dfrac{1}{15}\tan^5(3x) \CC$
+  \item $\dfrac{1}{4}\sec^3 x\tan x - \dfrac{5}{8}\sec x\tan x + \dfrac{3}{8}\ln|\sec x + \tan x| \CC$
+  \item $\dfrac{1}{4}\sec^3 x\tan x + \dfrac{3}{8}\sec x\tan x + \dfrac{3}{8}\ln|\sec x + \tan x| \CC$
+\end{enumerate}
+
+\subsubsection*{Bloque D — Cotangente y Cosecante (39 al 48)}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, start=39, itemsep=2pt]
+  \small
+  \item $-\cot x - x \CC$
+  \item $-\dfrac{1}{2}\cot^2 x - \ln|\sen x| \CC$
+  \item $-\dfrac{1}{3}\cot^3 x + \cot x + x \CC$
+  \item $-\cot x - \dfrac{1}{3}\cot^3 x \CC$
+  \item $-\cot x - \dfrac{2}{3}\cot^3 x - \dfrac{1}{5}\cot^5 x \CC$
+  \item $-\dfrac{1}{4}\cot^4 x - \dfrac{1}{6}\cot^6 x \CC$
+  \item $-\dfrac{1}{5}\csc^5 x + \dfrac{1}{3}\csc^3 x \CC$
+  \item $-\dfrac{1}{5}\csc^5 x + \dfrac{2}{3}\csc^3 x - \csc x \CC$
+  \item $-\dfrac{1}{6}\cot^3(2x) - \dfrac{1}{10}\cot^5(2x) \CC$
+  \item $-\dfrac{1}{2}\csc x\cot x - \dfrac{1}{2}\ln|\csc x - \cot x| \CC$
+\end{enumerate}
+
+\subsubsection*{Bloque E — Ángulos Distintos, Radicales, Cocientes e Integradores (49 al 60)}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, start=49, itemsep=2pt]
+  \small
+  \item $-\dfrac{1}{2}\cos x - \dfrac{1}{14}\cos(7x) \CC$
+  \item $\dfrac{1}{4}\sen(2x) - \dfrac{1}{16}\sen(8x) \CC$
+  \item $\dfrac{1}{8}\sen(4x) + \dfrac{1}{16}\sen(8x) \CC$
+  \item $\dfrac{1}{6}\cos(3x) - \dfrac{1}{14}\cos(7x) \CC$
+  \item $-2\sqrt{\cos x} + \dfrac{2}{5}\cos^{5/2} x \CC$
+  \item $\dfrac{3}{4}\sen^{4/3} x - \dfrac{3}{10}\sen^{10/3} x \CC$
+  \item $2\sqrt{\tan x} + \dfrac{2}{5}\tan^{5/2} x \CC$
+  \item $-\dfrac{1}{3}\csc^3 x + \csc x \CC$ \quad \emph{(equiv. $-\frac{1}{3\sen^3 x} + \frac{1}{\sen x} \CC$)}
+  \item $\sec x + \cos x \CC$
+  \item $\dfrac{1}{2}\sen(2x) \CC$ \quad \emph{(identidad $\cos^2 x - \sen^2 x = \cos(2x)$)}
+  \item $\tan x - \cot x \CC$ \quad \emph{(usar $1 = \sen^2 x + \cos^2 x$ en el numerador)}
+  \item $\dfrac{1}{3}\tan^3 x \CC$ \quad \emph{(reescribir como $\tan^2 x \sec^2 x$)}
+\end{enumerate}
+
+\fi
+% ============================================================
+\end{document}

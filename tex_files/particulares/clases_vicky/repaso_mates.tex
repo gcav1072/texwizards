@@ -1,0 +1,1620 @@
+% ============================================================
+%  GUÍA TEMÁTICA DE REPASO — MATEMÁTICA APLICADA
+%  Basada en las clases de Vicky (tex_files/particulares/clases_vicky/vicky)
+%  12 secciones temáticas · 20 ejercicios por sección = 240 ejercicios
+%  Autor: Ing. Gabriel Astudillo
+%
+%  ESTRUCTURA:
+%    Bloque I   · Matemática Financiera (§1–§3)
+%    Bloque II  · Polinomios y Fracciones Algebraicas (§4–§6)
+%    Bloque III · Ecuaciones (§7–§9)
+%    Bloque IV  · Sistemas e Inecuaciones (§10–§12)
+%    Clave de respuestas completa (dentro de \ifmwclaves ... \fi)
+%
+%  Compilar:  .\compile_all.ps1 repaso_mates.tex -c
+% ============================================================
+
+\documentclass[12pt, letterpaper]{article}
+
+% ── Paquetes ─────────────────────────────────────────────────
+\usepackage{mathwizards-guia}
+\usepackage{longtable}
+\usepackage{colortbl}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{patterns}
+
+\mwguia{Guía Temática de Repaso — Matemática Aplicada}{Ing. Gabriel Astudillo $\cdot$ Clases Vicky}
+\setlength{\emergencystretch}{2em}
+
+% ── Macros auxiliares ────────────────────────────────────────
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\euro}{\,\text{€}}
+\newcommand{\mcd}{\operatorname{m.c.d.}}
+\newcommand{\mcm}{\operatorname{m.c.m.}}
+\newcommand{\ejF}{\facil{}\hspace{0.75em}}
+\newcommand{\ejM}{\medio{}\hspace{0.75em}}
+\newcommand{\ejD}{\dificil{}\hspace{0.75em}}
+\newcommand{\ejMD}{\muyDificil{}\hspace{0.75em}}
+\newcommand{\sistema}[1]{\left\{\begin{aligned}#1\end{aligned}\right.}
+
+% Control de conteo exacto: 20 ejercicios por sección
+\newenvironment{mwejercicios}[1]{%
+  \def\mwsecactual{#1}%
+  \begin{enumerate}[leftmargin=*, itemsep=5pt]%
+}{%
+  \end{enumerate}%
+  \ifnum\value{enumi}=20\relax
+    \typeout{MW: \mwsecactual\space OK (20 ejercicios)}%
+  \else
+    \GenericWarning{}{MW Warning: \mwsecactual\space termina en \the\value{enumi}; se esperaban 20}%
+  \fi
+}
+
+\newenvironment{mwrespuestas}[1]{%
+  \def\mwrespactual{#1}%
+  \begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}, itemsep=3pt]%
+}{%
+  \end{enumerate}%
+  \ifnum\value{enumi}=20\relax
+    \typeout{MW Clave: \mwrespactual\space OK (20 respuestas)}%
+  \else
+    \GenericWarning{}{MW Warning Clave: \mwrespactual\space termina en \the\value{enumi}; se esperaban 20}%
+  \fi
+}
+
+\begin{document}
+% ============================================================
+
+% ── Portada / Título ─────────────────────────────────────────
+\mwportada{Guía Temática de Repaso}{Matemática Aplicada $\cdot$ 12 Secciones}{240 ejercicios progresivos: Matemática Financiera, Polinomios, Ecuaciones, Sistemas e Inecuaciones}
+
+\vspace{4pt}
+\begin{cuadroinfo}
+  \small
+  \textbf{Presentación:} Esta guía reúne y organiza en español todo el contenido trabajado en tus clases: desde porcentajes, intereses, TAE y tablas de amortización hasta polinomios, fracciones algebraicas, todo tipo de ecuaciones, sistemas por Gauss e inecuaciones en una y dos incógnitas.
+  \\[4pt]
+  \textbf{Organización:} Está dividida en \textbf{12 secciones temáticas}, cada una con su resumen teórico, procedimientos paso a paso, ejemplos resueltos y exactamente \textbf{20 ejercicios propuestos} ($12 \times 20 = 240$ ejercicios en total). Al final encontrarás la clave completa de respuestas para comprobar tu trabajo.
+  \\[4pt]
+  \textbf{Leyenda de dificultad:}\quad
+  \facil{}\hspace{0.4em}Básico \quad
+  \medio{}\hspace{0.4em}Intermedio \quad
+  \dificil{}\hspace{0.4em}Desafiante \quad
+  \muyDificil{}\hspace{0.4em}Reto
+\end{cuadroinfo}
+
+\vspace{4pt}
+\begin{center}
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabular}{@{}lp{11.0cm}@{}}
+    \toprule
+    \textbf{Bloque Temático} & \textbf{Secciones incluidas} \\
+    \midrule
+    \textbf{I. Matemática Financiera} & \S1 Porcentajes $\cdot$ \S2 Intereses y TAE $\cdot$ \S3 Cuotas y Amortización \\
+    \textbf{II. Polinomios y Fracciones} & \S4 Ruffini y Divisibilidad $\cdot$ \S5 Factorización, m.c.d. y m.c.m. $\cdot$ \S6 Fracciones Algebraicas \\
+    \textbf{III. Ecuaciones} & \S7 2.º Grado y Bicuadráticas $\cdot$ \S8 Radicales y Racionales $\cdot$ \S9 Exponenciales y Logaritmos \\
+    \textbf{IV. Sistemas e Inecuaciones} & \S10 Sistemas $2\times 2$ $\cdot$ \S11 Método de Gauss $3\times 3$ $\cdot$ \S12 Inecuaciones en 1 y 2 Incógnitas \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{Índice de Secciones}
+\tableofcontents
+
+\newpage
+
+% ============================================================
+%  BLOQUE I · MATEMÁTICA FINANCIERA
+% ============================================================
+\section{Porcentajes, Índices de Variación y Variaciones Encadenadas}
+% ============================================================
+
+\subsection{Marco teórico y procedimientos}
+
+\begin{cuadroteoria}[nobreak=true]
+  \textbf{Índice de variación ($i$).} Es el número por el cual multiplicamos una cantidad inicial $Q_0$ para obtener directamente la cantidad final $Q_F$ tras un aumento o una disminución porcentual de $r\%$:
+  \[
+    \text{Aumento del } r\%:\quad i = 1 + \frac{r}{100}
+    \qquad\qquad
+    \text{Disminución del } r\%:\quad i = 1 - \frac{r}{100}
+  \]
+  \textbf{Relación fundamental:}
+  \[
+    Q_F = Q_0 \cdot i
+    \qquad\Longleftrightarrow\qquad
+    Q_0 = \frac{Q_F}{i}
+    \qquad\Longleftrightarrow\qquad
+    i = \frac{Q_F}{Q_0}
+  \]
+\end{cuadroteoria}
+
+\begin{cuadropasos}[nobreak=true]
+  \textbf{Variaciones porcentuales encadenadas.} Para encadenar variaciones ($r_1\%, r_2\%, \dots, r_k\%$):
+  \begin{enumerate}[leftmargin=*, nosep, topsep=2pt]
+    \item Calcula cada índice de variación individual: $i_1, i_2, \dots, i_k$.
+    \item Multiplícalos para obtener el \textbf{índice de variación global}:
+          \[
+            i_g = i_1 \cdot i_2 \cdots i_k
+          \]
+    \item Halla el valor final con $Q_F = Q_0 \cdot i_g$.
+    \item Para saber el porcentaje neto equivalente: si $i_g > 1$, aumentó $(i_g - 1)\cdot 100\%$; si $i_g < 1$, disminuyó $(1 - i_g)\cdot 100\%$.
+  \end{enumerate}
+\end{cuadropasos}
+
+\begin{cuadroadvertencia}[nobreak=true]
+  \textbf{Errores clásicos que debes evitar:}
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Los porcentajes encadenados NO se suman ni se restan.} Subir un $10\%$ y bajar un $10\%$ no deja el precio igual: $i_g = 1{,}10 \cdot 0{,}90 = 0{,}99$ (baja un $1\%$).
+    \item Para recuperar el valor inicial $Q_0$ \textbf{no} se divide restando el porcentaje: siempre se divide por el índice $i$ ($Q_0 = Q_F / i$).
+  \end{itemize}
+\end{cuadroadvertencia}
+
+\subsection{Ejemplos resueltos}
+
+\noindent\textbf{Ejemplo 1 (variaciones encadenadas).} Un artículo de $100\euro$ sube un $12\%$, luego baja un $25\%$ y finalmente sube un $13\%$. Halla el índice global y el precio final.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item Índices individuales: $i_1 = 1 + \tfrac{12}{100} = 1{,}12$; \quad $i_2 = 1 - \tfrac{25}{100} = 0{,}75$; \quad $i_3 = 1 + \tfrac{13}{100} = 1{,}13$.
+    \item Índice global: $i_g = 1{,}12 \cdot 0{,}75 \cdot 1{,}13 = \boxed{0{,}9492}$ (disminución neta del $5{,}08\%$).
+    \item Precio final: $Q_F = 100 \cdot 0{,}9492 = \boxed{94{,}92\euro}$.
+  \end{itemize}
+\end{cuadrosolucion}
+
+\noindent\textbf{Ejemplo 2 (hallar $Q_0$ y retorno al precio inicial).} \emph{a)} Tras subir un $20\%$, un abrigo cuesta $45{,}60\euro$. ¿Cuánto costaba antes? \emph{b)} Una raqueta de $40\euro$ sube $20\%$, baja $25\%$, sube $5\%$ y baja $12\%$. ¿Qué porcentaje debe subir después para volver a costar $40\euro$?
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{a)} Como $i = 1{,}20$, entonces $Q_0 = \dfrac{45{,}60}{1{,}20} = \boxed{38\euro}$.
+    \item \textbf{b)} $i_g = 1{,}20 \cdot 0{,}75 \cdot 1{,}05 \cdot 0{,}88 = 0{,}8316 \implies Q_F = 40 \cdot 0{,}8316 = 33{,}264\euro$.
+    Para volver a $40\euro$, el nuevo índice es $i_{\text{retorno}} = \dfrac{40}{33{,}264} \approx 1{,}2025 \implies$ debe subir un $\boxed{20{,}25\%}$.
+  \end{itemize}
+\end{cuadrosolucion}
+
+\subsection{Ejercicios propuestos (20 ejercicios)}
+
+\begin{mwejercicios}{Sección 1}
+  \item \ejF Calcula el índice de variación y el precio final si un producto de $160\euro$ aumenta un $15\%$.
+  \item \ejF Calcula el índice de variación y el precio final si una bicicleta de $240\euro$ se rebaja un $25\%$.
+  \item \ejF Una factura de $85\euro$ sufre un recargo del $8\%$. ¿Cuál es el importe final?
+  \item \ejF Un televisor de $1\,200\euro$ tiene un descuento del $12\%$. ¿Cuánto cuesta tras la rebaja?
+  \item \ejF Después de aumentar su precio un $20\%$, un libro cuesta $54\euro$. ¿Cuánto valía antes de la subida?
+  \item \ejM Tras aplicar un descuento del $30\%$, unas zapatillas cuestan $91\euro$. ¿Cuál era su precio original?
+  \item \ejM Un móvil cuesta $181{,}50\euro$ con el $21\%$ de IVA incluido. ¿Cuál es su precio sin IVA?
+  \item \ejM Al rebajar una chaqueta un $15\%$, pagamos $102\euro$. ¿Cuánto costaba antes de la rebaja?
+  \item \ejM Un curso pasó de costar $80\euro$ a $92\euro$. ¿Qué porcentaje aumentó?
+  \item \ejM El precio de un billete bajó de $250\euro$ a $210\euro$. ¿Qué porcentaje disminuyó?
+  \item \ejM El alquiler mensual subió de $1\,500\euro$ a $1\,695\euro$. Calcula el índice de variación y el porcentaje de subida.
+  \item \ejM Una acción pasó de $64\euro$ a $48\euro$. Halla el índice de variación y el porcentaje de descenso.
+  \item \ejM Un abrigo de $200\euro$ sube un $10\%$ en noviembre y baja un $10\%$ en enero. Halla el índice global y el precio final.
+  \item \ejM Un capital de $500\euro$ experimenta tres variaciones sucesivas: $+20\%$, $-25\%$ y $+10\%$. Calcula el índice global y el valor final.
+  \item \ejM Una prenda de $120\euro$ recibe dos rebajas encadenadas: primero un $15\%$ y luego un $20\%$ sobre el precio rebajado. ¿Cuál es el descuento total equivalente y el precio final?
+  \item \ejD Un producto de $800\euro$ sufre cuatro cambios consecutivos: sube un $12\%$, baja un $25\%$, sube un $15\%$ y baja un $8\%$. Calcula $i_g$ y el precio final.
+  \item \ejD Un artículo aumenta un $25\%$ y posteriormente disminuye un $20\%$. ¿Cuál es su variación porcentual neta?
+  \item \ejD Tras subir primero un $15\%$ y luego bajar un $10\%$, un equipo de sonido cuesta $207\euro$. ¿Cuál era su precio inicial?
+  \item \ejD Una raqueta de $60\euro$ sube un $25\%$, baja un $20\%$ y luego baja un $10\%$. Calcula el índice global, el precio final y qué porcentaje debe subir después para recuperar su precio original de $60\euro$.
+  \item \ejMD El precio de un ordenador baja un $20\%$ en enero y en marzo sube un porcentaje $x\%$ hasta quedar un $4\%$ por encima del precio que tenía antes de enero. ¿De qué porcentaje $x\%$ fue la subida?
+\end{mwejercicios}
+
+\newpage
+
+% ============================================================
+\section{Interés Simple, Interés Compuesto y TAE}
+% ============================================================
+
+\subsection{Marco teórico y procedimientos}
+
+\begin{cuadroteoria}[nobreak=true]
+  \small
+  Sea $C_0$ el capital inicial, $r$ el tipo de interés nominal anual (en $\%$) y $n$ el número de períodos.
+  \begin{itemize}[leftmargin=*, nosep, topsep=3pt]
+    \item \textbf{Interés simple} (los intereses se calculan siempre sobre $C_0$, sin acumularse):
+          \[
+            C_F = C_0\left(1 + \frac{r}{100}\cdot n\right)
+            \qquad\qquad
+            I = C_F - C_0 = C_0 \cdot \frac{r}{100}\cdot n
+          \]
+    \item \textbf{Interés compuesto anual} (los intereses de cada año se suman al capital para producir nuevos intereses):
+          \[
+            C_F = C_0\left(1 + \frac{r}{100}\right)^{n}
+          \]
+    \item \textbf{Interés compuesto con capitalización fraccionada} ($k$ períodos al año: mensual $k=12$, trimestral $k=4$, semestral $k=2$, diario $k=365$; sea $N$ el número total de períodos):
+          \[
+            C_F = C_0\left(1 + \frac{r}{k\cdot 100}\right)^{N}
+          \]
+  \end{itemize}
+\end{cuadroteoria}
+
+\begin{cuadroteoria}[nobreak=true]
+  \small
+  \textbf{TAE (Tasa Anual Equivalente).} Mide la variación real de un capital en exactamente \textbf{un año} ($N = k$) teniendo en cuenta la periodicidad del pago de intereses:
+  \[
+    \frac{C_F(1\text{ año})}{C_0} = \left(1 + \frac{r}{k\cdot 100}\right)^{k}
+    \qquad\Longrightarrow\qquad
+    \text{TAE (\%)} = \left[\left(1 + \frac{r}{k\cdot 100}\right)^{k} - 1\right]\cdot 100
+  \]
+\end{cuadroteoria}
+
+\begin{cuadroadvertencia}[nobreak=true]
+  \small
+  \textbf{¡Cuidado con las unidades de tiempo!}
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item Si el interés es anual y la capitalización es \textbf{mensual}, divide $r$ entre $12\cdot 100 = 1\,200$ y pon en el exponente el número total de \textbf{meses} ($N = 12 \cdot \text{años}$).
+    \item Si el interés es \textbf{diario}, divide $r$ entre $365\cdot 100 = 36\,500$ y usa el número de \textbf{días} en el exponente.
+    \item En la fórmula de la TAE el tiempo es siempre \textbf{1 año}, por eso $C_0$ se cancela y el exponente es $k$ ($12$, $4$, $2$ o $365$).
+  \end{itemize}
+\end{cuadroadvertencia}
+
+\subsection{Ejemplos resueltos}
+
+\noindent\textbf{Ejemplo 1 (simple vs. compuesto).} Invertimos $C_0 = 1\,000\euro$ al $10\%$ anual durante $10$ años. Calcula el capital final a interés simple y a interés compuesto anual.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Interés simple:} $C_F = 1\,000\left(1 + \dfrac{10}{100}\cdot 10\right) = 1\,000(1 + 1) = \boxed{2\,000\euro}$.
+    \item \textbf{Interés compuesto:} $C_F = 1\,000\left(1 + \dfrac{10}{100}\right)^{10} = 1\,000 \cdot 1{,}10^{10} \approx \boxed{2\,593{,}74\euro}$.
+  \end{itemize}
+\end{cuadrosolucion}
+
+\noindent\textbf{Ejemplo 2 (capitalización mensual y TAE).} Un banco ofrece un $12\%$ nominal anual con liquidación mensual de intereses sobre $C_0 = 1\,000\euro$. Calcula el capital tras $1$ año y la TAE.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item Tasa mensual: $\dfrac{12}{12\cdot 100} = 0{,}01$ ($1\%$ mensual). En $1$ año hay $12$ meses:
+          $C_F = 1\,000\left(1 + \dfrac{12}{1\,200}\right)^{12} = 1\,000 \cdot 1{,}01^{12} \approx \boxed{1\,126{,}83\euro}$.
+    \item Variación en $1$ año: $\dfrac{C_F}{C_0} = 1{,}12683 \implies \text{TAE} = (1{,}12683 - 1)\cdot 100 \approx \boxed{12{,}68\%}$.
+  \end{itemize}
+\end{cuadrosolucion}
+
+\subsection{Ejercicios propuestos (20 ejercicios)}
+
+\begin{mwejercicios}{Sección 2}
+  \item \ejF Calcula el capital final obtenido al invertir $2\,000\euro$ al $5\%$ anual a interés simple durante $4$ años.
+  \item \ejF Se depositan $1\,500\euro$ al $8\%$ anual simple durante $6$ años. ¿Cuál es el capital final?
+  \item \ejF Halla el capital final de $3\,200\euro$ colocados al $4{,}5\%$ anual simple durante $5$ años.
+  \item \ejF Calcula únicamente los intereses generados por un capital de $5\,000\euro$ al $6\%$ anual simple durante $3$ años y $6$ meses ($n = 3{,}5$ años).
+  \item \ejM ¿Qué capital inicial $C_0$ invertido al $4\%$ anual simple durante $5$ años produce un capital final de $3\,600\euro$?
+  \item \ejF Calcula el capital final de $1\,000\euro$ al $6\%$ anual a interés compuesto durante $5$ años.
+  \item \ejM Se invierten $4\,000\euro$ al $3{,}5\%$ anual compuesto durante $8$ años. ¿Qué capital se obtiene al finalizar?
+  \item \ejM Compara el capital final de $2\,500\euro$ al $10\%$ anual durante $4$ años a interés simple frente a interés compuesto anual, e indica la diferencia en euros.
+  \item \ejM ¿Qué capital inicial debemos depositar al $5\%$ anual compuesto para reunir $6\,381{,}41\euro$ al cabo de $5$ años?
+  \item \ejD ¿A qué tipo de interés anual simple se duplica un capital en $8$ años? Si ese mismo tipo se aplicara a interés compuesto anual durante $8$ años, ¿por qué factor se multiplicaría el capital inicial?
+  \item \ejM Calcula el capital final de $3\,000\euro$ invertidos al $6\%$ nominal anual durante $4$ años con capitalización mensual.
+  \item \ejM Depositamos $5\,000\euro$ al $8\%$ nominal anual durante $3$ años con capitalización trimestral. ¿Cuánto dinero habrá al final?
+  \item \ejM Se invierten $2\,000\euro$ al $4{,}8\%$ nominal anual con capitalización semestral durante $5$ años. Halla el capital final.
+  \item \ejD Un capital de $6\,000\euro$ se coloca al $3{,}65\%$ nominal anual con capitalización diaria ($365$ días/año) durante $180$ días. Calcula el capital final.
+  \item \ejD Invirtiendo $1\,200\euro$ al $12\%$ nominal anual durante $2$ años, compara el capital final con capitalización anual frente a capitalización mensual.
+  \item \ejD Calcula la TAE correspondiente a un tipo nominal del $6\%$ anual con capitalización mensual.
+  \item \ejD Calcula la TAE de una cuenta remunerada al $8\%$ nominal anual con liquidación trimestral.
+  \item \ejD Un producto financiero ofrece un $9\%$ nominal anual. Calcula su TAE si la capitalización es \emph{a)} semestral y \emph{b)} diaria ($365$ días).
+  \item \ejD El Banco A ofrece un depósito al $4{,}8\%$ nominal anual con pago mensual de intereses, y el Banco B ofrece un $4{,}85\%$ anual con pago anual. Calcula ambas TAE y decide cuál es más rentable.
+  \item \ejMD Una cuenta con capitalización mensual anuncia una TAE del $6{,}1678\%$. ¿Cuál es el tipo de interés nominal anual $r\%$ que aplica el banco?
+\end{mwejercicios}
+
+\newpage
+
+% ============================================================
+\section{Amortización de Préstamos: Cuotas Constantes y Tablas de Amortización}
+% ============================================================
+
+\subsection{Marco teórico y procedimientos}
+
+\begin{cuadroteoria}[nobreak=true]
+  \small
+  \textbf{Fórmula de la cuota constante} (sistema francés). Si pedimos un capital $C_0$ al $r\%$ nominal anual, a devolver en $n$ años con $k$ pagos por año ($N = n \cdot k$ períodos totales; tasa por período $i = \dfrac{r}{100\cdot k}$):
+  \[
+    \text{Cuota } (m,\; T\;\text{o}\; a) \;=\; C_0 \cdot \frac{\left(1 + \dfrac{r}{100\cdot k}\right)^{n\cdot k} \cdot \dfrac{r}{100\cdot k}}{\left(1 + \dfrac{r}{100\cdot k}\right)^{n\cdot k} - 1}
+  \]
+  donde $k=1$ (anualidad $a$), $k=2$ (semestralidad), $k=4$ (trimestralidad $T$) y $k=12$ (mensualidad $m$).
+\end{cuadroteoria}
+
+\begin{cuadropasos}[nobreak=true]
+  \small
+  \textbf{Cómo construir la tabla de amortización de un préstamo:}
+  \begin{enumerate}[leftmargin=*, nosep, topsep=2pt]
+    \item Calcula la cuota constante $P$ (o úsala si viene dada).
+    \item En cada fila (período $t$):
+          \begin{itemize}[leftmargin=*, nosep]
+            \item \textbf{Deuda antes del pago ($D_{t-1}$):} coincide con la deuda pendiente de la fila anterior (en la fila 1 es $C_0$).
+            \item \textbf{Intereses ($I_t$):} $I_t = D_{t-1} \cdot \dfrac{r}{100\cdot k}$.
+            \item \textbf{Pago ($P$):} la cuota constante en todas las filas.
+            \item \textbf{Capital amortizado ($A_t$):} $A_t = P - I_t$.
+            \item \textbf{Deuda pendiente ($D_t$):} $D_t = D_{t-1} - A_t$.
+          \end{itemize}
+    \item Al final de la última fila la deuda pendiente debe quedar en $0{,}00\euro$ (salvo $\pm 0{,}01$ o $\pm 0{,}02\euro$ por redondeo al céntimo).
+  \end{enumerate}
+\end{cuadropasos}
+
+\subsection{Ejemplos resueltos}
+
+\noindent\textbf{Ejemplo 1 (cálculo de mensualidad).} Pedimos $10\,000\euro$ al $3\%$ anual a devolver en $10$ años en cuotas mensuales. Halla la mensualidad $m$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Aquí $k = 12$, $n\cdot k = 120$ meses y $\dfrac{r}{100\cdot 12} = \dfrac{3}{1\,200} = 0{,}0025$:
+  \[
+    m = 10\,000 \cdot \frac{\left(1 + \frac{3}{1\,200}\right)^{120}\cdot \frac{3}{1\,200}}{\left(1 + \frac{3}{1\,200}\right)^{120} - 1} = 10\,000 \cdot \frac{1{,}0025^{120}\cdot 0{,}0025}{1{,}0025^{120} - 1} \approx \boxed{96{,}56\euro/\text{mes}}.
+  \]
+\end{cuadrosolucion}
+
+\needspace{11\baselineskip}
+\noindent\textbf{Ejemplo 2 (tabla de amortización).} Préstamo de $20\,000\euro$ al $15\%$ anual a devolver en $5$ años con anualidad constante de $5\,966{,}31\euro$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \scriptsize
+  \renewcommand{\arraystretch}{1.28}
+  \begin{center}
+    \begin{tabular}{@{}crrrrr@{}}
+      \toprule
+      \textbf{Año} & \textbf{Deuda antes del pago} & \textbf{Intereses ($15\%$)} & \textbf{Pago} & \textbf{Capital amortizado} & \textbf{Deuda pendiente} \\
+      \midrule
+      1 & $20\,000{,}00\euro$ & $3\,000{,}00\euro$ & $5\,966{,}31\euro$ & $2\,966{,}31\euro$ & $17\,033{,}69\euro$ \\
+      2 & $17\,033{,}69\euro$ & $2\,555{,}05\euro$ & $5\,966{,}31\euro$ & $3\,411{,}26\euro$ & $13\,622{,}43\euro$ \\
+      3 & $13\,622{,}43\euro$ & $2\,043{,}36\euro$ & $5\,966{,}31\euro$ & $3\,922{,}95\euro$ & $9\,699{,}48\euro$ \\
+      4 & $9\,699{,}48\euro$  & $1\,454{,}92\euro$ & $5\,966{,}31\euro$ & $4\,511{,}39\euro$ & $5\,188{,}09\euro$ \\
+      5 & $5\,188{,}09\euro$  & $778{,}21\euro$    & $5\,966{,}31\euro$ & $5\,188{,}10\euro$ & $-0{,}01\euro$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+\end{cuadrosolucion}
+
+\subsection{Ejercicios propuestos (20 ejercicios)}
+
+\begin{mwejercicios}{Sección 3}
+  \item \ejF Calcula la anualidad constante de un préstamo de $10\,000\euro$ al $6\%$ anual a devolver en $5$ años.
+  \item \ejF Halla la anualidad necesaria para amortizar un préstamo de $15\,000\euro$ al $8\%$ anual en $4$ años.
+  \item \ejM Calcula la mensualidad de un préstamo de $12\,000\euro$ al $9\%$ nominal anual a devolver en $3$ años.
+  \item \ejM Un préstamo personal de $6\,000\euro$ al $12\%$ nominal anual se devuelve en $2$ años mediante cuotas mensuales. Calcula la mensualidad.
+  \item \ejM Halla la trimestralidad de un crédito de $24\,000\euro$ al $8\%$ nominal anual a amortizar en $3$ años.
+  \item \ejM Calcula la cuota semestral de un préstamo de $8\,000\euro$ al $6\%$ nominal anual en $2$ años ($4$ semestres).
+  \item \ejM Si pagamos mensualidades de $350\euro$ durante $4$ años al $6\%$ nominal anual, ¿qué capital inicial $C_0$ pedimos prestado?
+  \item \ejM Una empresa paga anualidades de $4\,000\euro$ durante $5$ años por un préstamo al $7\%$ anual. Calcula el importe inicial $C_0$ del préstamo.
+  \item \ejD Por un crédito al $8\%$ nominal anual pagamos trimestralidades de $1\,250\euro$ durante $3$ años. Halla el capital prestado $C_0$ y los intereses totales pagados.
+  \item \ejD Un coche cuesta $18\,000\euro$ y se financia al $9\%$ nominal anual en $48$ mensualidades. Calcula la mensualidad y el total de intereses abonados.
+  \item \ejD Construye la tabla de amortización completa de un préstamo de $5\,000\euro$ al $10\%$ anual a devolver en $3$ anualidades.
+  \item \ejD Construye la tabla de amortización completa de un préstamo de $12\,000\euro$ al $8\%$ anual a devolver en $4$ años con pagos anuales.
+  \item \ejD Construye la tabla de amortización completa de un préstamo de $10\,000\euro$ al $12\%$ nominal anual a devolver en $4$ cuotas trimestrales ($3\%$ trimestral).
+  \item \ejD Elabora la tabla de amortización completa de un préstamo de $8\,000\euro$ al $6\%$ nominal anual en $4$ cuotas semestrales ($3\%$ semestral).
+  \item \ejD Calcula la anualidad y construye las tres primeras filas de la tabla de amortización de un préstamo de $30\,000\euro$ al $12\%$ anual a $5$ años.
+  \item \ejD Elabora la tabla de amortización completa de un préstamo de $6\,000\euro$ al $12\%$ nominal anual en $3$ cuotas mensuales ($1\%$ mensual).
+  \item \ejD En el primer año de un préstamo anual al $8\%$, los intereses ascienden a $1\,200\euro$ y la anualidad constante es de $3\,756{,}85\euro$. Halla el capital inicial $C_0$, el capital amortizado en el año 1, la deuda pendiente y los intereses del año 2.
+  \item \ejD Un préstamo de $16\,000\euro$ se amortiza en $4$ años al $10\%$ anual con cuotas anuales. ¿Qué deuda queda pendiente justo después de pagar la segunda anualidad?
+  \item \ejMD Compara dos préstamos de $12\,000\euro$ a $3$ años al $9\%$ nominal anual: el Préstamo A tiene cuotas anuales y el Préstamo B cuotas mensuales. Calcula la cuota y los intereses totales de cada uno y explica en cuál se paga menos.
+  \item \ejMD Un préstamo con pagos anuales a $4$ años al $6\%$ anual tiene unos intereses de $600\euro$ y una amortización de capital de $2\,285{,}91\euro$ en el primer año. Reconstruye $C_0$, la anualidad y la tabla completa de los $4$ años.
+\end{mwejercicios}
+
+\newpage
+
+% ============================================================
+%  BLOQUE II · POLINOMIOS Y FRACCIONES ALGEBRAICAS
+% ============================================================
+\section{Regla de Ruffini y Divisibilidad de Polinomios}
+% ============================================================
+
+\subsection{Marco teórico y procedimientos}
+
+\begin{cuadroteoria}[nobreak=true]
+  \small
+  \textbf{Regla de Ruffini.} Sirve para dividir cualquier polinomio $P(x)$ entre un binomio de la forma $(x - a)$, obteniendo el \textbf{cociente} $Q(x)$ (de un grado menor) y el \textbf{residuo o resto} $R$:
+  \[
+    P(x) = (x - a)\cdot Q(x) + R
+  \]
+  \textbf{Teorema del resto y divisibilidad:}
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item El resto de dividir $P(x)$ entre $(x - a)$ coincide con el valor numérico $P(a)$: $\;R = P(a)$.
+    \item Un número $a$ es \textbf{raíz} de $P(x)$ si y solo si $P(a) = 0$. En ese caso, $P(x)$ es \textbf{divisible} por $(x - a)$ y se escribe $P(x) = (x - a)\cdot Q(x)$.
+    \item \textbf{Propiedad de las raíces enteras:} si $P(x)$ tiene coeficientes enteros, toda raíz entera $a$ debe ser divisor del término independiente.
+    \item \textbf{Regla de $x = 1$:} si la suma de todos los coeficientes de $P(x)$ es $0$, entonces $P(1) = 0$ y $P(x)$ es divisible por $(x - 1)$.
+  \end{itemize}
+\end{cuadroteoria}
+
+\begin{cuadroadvertencia}[nobreak=true]
+  \small
+  \textbf{Dos detalles vitales en Ruffini:}
+  \begin{enumerate}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Completa con ceros:} si falta alguna potencia intermedia (por ejemplo $x^4$ o $x^3$), escribe $0$ en su lugar.
+    \item \textbf{Cuidado con el signo de $a$:} si divides entre $(x + 2)$, recuerda que $x + 2 = x - (-2)$, así que en la caja de Ruffini va $\mathbf{-2}$.
+  \end{enumerate}
+\end{cuadroadvertencia}
+
+\subsection{Ejemplos resueltos}
+
+\noindent\textbf{Ejemplo 1 (polinomio incompleto).} Divide $P(x) = 3x^5 + 2x^2 + x + 2$ entre $x + 2$ usando Ruffini.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Completamos los coeficientes faltantes ($0$ para $x^4$ y $0$ para $x^3$) y tomamos $a = -2$:
+  \[
+    \begin{array}{r|rrrrrr}
+         & 3 & 0 & 0 & 2 & 1 & 2 \\
+      -2 &   & -6 & 12 & -24 & 44 & -90 \\
+      \hline
+         & 3 & -6 & 12 & -22 & 45 & \boxed{-88}
+    \end{array}
+  \]
+  \textbf{Cociente:} $Q(x) = 3x^4 - 6x^3 + 12x^2 - 22x + 45$ \qquad \textbf{Resto:} $R = -88$.
+\end{cuadrosolucion}
+
+\noindent\textbf{Ejemplo 2 (suma de coeficientes $= 0$).} Comprueba si $P(x) = 3x^3 - 2x^2 + 2x - 3$ es divisible por $x - 1$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Suma de coeficientes: $3 - 2 + 2 - 3 = 0 \implies$ sí es divisible por $x - 1$. Dividimos por Ruffini con $a = 1$:
+  \[
+    \begin{array}{r|rrrr}
+        & 3 & -2 & 2 & -3 \\
+      1 &   & 3  & 1 & 3 \\
+      \hline
+        & 3 & 1  & 3 & \boxed{0}
+    \end{array}
+    \qquad\Longrightarrow\qquad
+    P(x) = (x - 1)(3x^2 + x + 3).
+  \]
+\end{cuadrosolucion}
+
+\subsection{Ejercicios propuestos (20 ejercicios)}
+
+\begin{mwejercicios}{Sección 4}
+  \item \ejF Divide $2x^3 - 5x^2 + 3x - 7$ entre $x - 2$ por la regla de Ruffini.
+  \item \ejF Halla el cociente y el resto de $(3x^3 + 4x^2 - 8x + 12) : (x + 3)$.
+  \item \ejF Divide $x^4 - 4x^3 + 5x - 2$ entre $x - 1$ e indica si la división es exacta.
+  \item \ejF Aplica Ruffini para dividir $2x^4 - 5x^2 + 3x - 1$ entre $x + 2$.
+  \item \ejM Halla el cociente y el residuo de dividir $4x^5 - 3x^2 + 9$ entre $x + 1$.
+  \item \ejM Divide $3x^4 - 2x^3 + 7x - 14$ entre $x - 2$.
+  \item \ejM Comprueba cuáles de los valores $x = 1,\; -1,\; 2,\; -2$ son raíces de $P(x) = x^3 - 2x^2 - x + 2$.
+  \item \ejM Sin hacer la división completa, utiliza la propiedad de la suma de coeficientes para averiguar cuáles de los siguientes polinomios son divisibles por $x - 1$, y halla el cociente en los que lo sean:
+        \[
+          a)\; 4x^3 - 7x^2 + 5x - 2 \qquad b)\; 2x^3 + 3x^2 - 4x + 1 \qquad c)\; x^3 - 5x^2 + 6x - 2
+        \]
+  \item \ejM Lista todas las posibles raíces enteras de $P(x) = x^3 + 2x^2 - 5x - 6$ (divisores de $-6$) y encuentra cuáles lo son realmente mediante Ruffini.
+  \item \ejM Calcula el valor numérico $P(-2)$ aplicando el teorema del resto (Ruffini) a $P(x) = 4x^4 - 3x^3 + 7x - 10$.
+  \item \ejM Halla el valor de $k$ para que el polinomio $x^3 + kx^2 - 5x + 6$ sea divisible entre $x - 2$.
+  \item \ejM Determina $k$ para que al dividir $2x^3 - 3x^2 + kx - 4$ entre $x + 1$ el resto sea $5$.
+  \item \ejD Calcula el valor de $m$ sabiendo que $x = -3$ es raíz del polinomio $P(x) = x^3 + 4x^2 + mx - 15$.
+  \item \ejD Halla $a$ y $b$ para que $P(x) = x^3 + ax^2 + bx - 6$ sea divisible simultáneamente por $x - 1$ y por $x + 2$.
+  \item \ejD Encuentra $k$ para que $P(x) = kx^4 - 3x^3 + 2x^2 - 5x + 4$ sea divisible entre $x - 1$.
+  \item \ejD Adapta la regla de Ruffini para dividir $6x^3 + x^2 - 19x + 6$ entre $2x - 3$ (divide por $x - \tfrac{3}{2}$ y ajusta el cociente).
+  \item \ejD Construye el polinomio mónico (coeficiente principal $1$) de grado $3$ cuyas raíces sean $1$, $-2$ y $4$, y comprueba dividiendo por $x + 2$ que el resto es cero.
+  \item \ejMD Al dividir un polinomio $P(x)$ por $x - 2$ se obtiene resto $5$, y al dividirlo por $x + 1$ se obtiene resto $-4$. ¿Cuál será el resto de dividir $P(x)$ por $(x - 2)(x + 1)$?
+  \item \ejMD Determina $a$ y $b$ para que $P(x) = x^4 + ax^3 + bx^2 + 3x - 2$ sea divisible por $x^2 - 1$.
+  \item \ejMD Comprueba mediante Ruffini sucesivo si $P(x) = x^5 - 3x^4 + 2x^3 + x^2 - 3x + 2$ es divisible por $(x - 1)(x - 2)$ y escribe el cociente final.
+\end{mwejercicios}
+
+\newpage
+
+% ============================================================
+\section{Factorización de Polinomios, M.C.D. y M.C.M.}
+% ============================================================
+
+\subsection{Marco teórico y procedimientos}
+
+\begin{cuadropasos}[nobreak=true]
+  \small
+  \textbf{Estrategia en 3 pasos para factorizar un polinomio $P(x)$ en $\R$:}
+  \begin{enumerate}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Sacar factor común:} si todos los términos comparten una potencia de $x$ o un factor numérico, extráelo primero.
+    \item \textbf{Identidades notables y Ruffini:} busca diferencias de cuadrados ($a^2 - b^2 = (a-b)(a+b)$), trinomios cuadrados perfectos o raíces enteras entre los divisores del término independiente hasta bajar el grado a $2$.
+    \item \textbf{Ecuación de 2.º grado:} resuelve $ax^2 + bx + c = 0$:
+          \begin{itemize}[leftmargin=*, nosep]
+            \item Si tiene dos raíces reales $r_1, r_2$, se factoriza como $a(x - r_1)(x - r_2)$.
+            \item Si tiene raíz doble $r$, queda $a(x - r)^2$.
+            \item Si el discriminante $\Delta = b^2 - 4ac < 0$, el factor cuadrático es \textbf{irreducible} en $\R$ y se deja tal cual.
+          \end{itemize}
+  \end{enumerate}
+\end{cuadropasos}
+
+\begin{cuadroteoria}[nobreak=true]
+  \small
+  \textbf{M.C.M. y M.C.D. de polinomios.} Con los polinomios completamente factorizados:
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item $\mcm\bigl(P(x), Q(x)\bigr)$: producto de \textbf{todos} los factores (comunes y no comunes) elevados al \textbf{mayor} exponente.
+    \item $\mcd\bigl(P(x), Q(x)\bigr)$: producto únicamente de los factores \textbf{repetidos (comunes)} elevados al \textbf{menor} exponente.
+  \end{itemize}
+\end{cuadroteoria}
+
+\subsection{Ejemplos resueltos}
+
+\noindent\textbf{Ejemplo 1 (factor común, Ruffini e irreducible).} Factoriza $P(x) = x^6 - 15x^4 - 42x^3 - 40x^2$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \begin{enumerate}[leftmargin=*, nosep, topsep=2pt]
+    \item Factor común $x^2$: $P(x) = x^2(x^4 - 15x^2 - 42x - 40)$.
+    \item Por Ruffini probamos $-2$ y $5$ (divisores de $-40$):
+          $x^4 - 15x^2 - 42x - 40 = (x + 2)(x^3 - 2x^2 - 11x - 20) = (x + 2)(x - 5)(x^2 + 3x + 4)$.
+    \item En $x^2 + 3x + 4 = 0$, $\Delta = 3^2 - 4(1)(4) = -7 < 0 \implies$ \textbf{irreducible}.
+    \item Resultado final: $\boxed{P(x) = x^2(x + 2)(x - 5)(x^2 + 3x + 4)}$.
+  \end{enumerate}
+\end{cuadrosolucion}
+
+\noindent\textbf{Ejemplo 2 (raíces irracionales y m.c.m./m.c.d.).} \emph{a)} Factoriza $Q(x) = x^3 + x^2 - 5x - 5$. \emph{b)} Dados $A(x) = x^2(x - 1)^3(x + 1)(x - 2)^2$ y $B(x) = x(x + 1)^2(x - 2)^3$, calcula su $\mcm$ y $\mcd$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{a)} Por Ruffini con $a = -1$: $Q(x) = (x + 1)(x^2 - 5)$. Como $x^2 - 5 = 0 \implies x = \pm\sqrt{5}$, queda $\boxed{Q(x) = (x + 1)(x - \sqrt{5})(x + \sqrt{5})}$.
+    \item \textbf{b)} $\mcm(A, B) = \boxed{x^2(x - 1)^3(x + 1)^2(x - 2)^3}$ \qquad $\mcd(A, B) = \boxed{x(x + 1)(x - 2)^2}$.
+  \end{itemize}
+\end{cuadrosolucion}
+
+\subsection{Ejercicios propuestos (20 ejercicios)}
+
+\noindent Factoriza completamente en $\R$ los polinomios 1--14, y calcula el $\mcd$ y el $\mcm$ en los ejercicios 15--20:
+
+\begin{mwejercicios}{Sección 5}
+  \item \ejF $3x^3 - 12x$
+  \item \ejF $2x^4 + 10x^3 + 12x^2$
+  \item \ejF $x^3 - 6x^2 + 9x$
+  \item \ejF $x^4 - 16$
+  \item \ejM $2x^2 - 5x - 3$
+  \item \ejM $6x^3 + 7x^2 - 3x$
+  \item \ejM $x^3 - 6x^2 + 11x - 6$
+  \item \ejM $x^3 + 2x^2 - 5x - 6$
+  \item \ejM $x^4 - 5x^2 + 4$
+  \item \ejD $x^5 - 2x^4 - 7x^3 + 8x^2 + 12x$
+  \item \ejD $x^4 + x^3 - 3x^2 - 4x - 4$ \quad \emph{(comprueba si queda algún factor irreducible)}
+  \item \ejD $x^3 + 2x^2 - 3x - 6$ \quad \emph{(factoriza completamente en $\R$)}
+  \item \ejMD $x^6 - 2x^4 - 16x^3 - 15x^2$
+  \item \ejMD $2x^4 - 3x^3 - 4x^2 + 3x + 2$
+  \item \ejM Halla el $\mcd$ y el $\mcm$ de $P(x) = x^3(x - 2)^2(x + 3)$ y $Q(x) = x^2(x - 2)(x + 3)^4(x - 1)$.
+  \item \ejM Halla el $\mcd$ y el $\mcm$ de $A(x) = 6x(x + 1)^3(x - 4)^2$, $B(x) = 9x^2(x + 1)^2(x + 5)$ y $C(x) = 12x(x + 1)(x - 4)$.
+  \item \ejD Factoriza y calcula el $\mcd$ y el $\mcm$ de $P(x) = x^3 - 4x^2 + 4x$ y $Q(x) = x^2 - 4$.
+  \item \ejD Factoriza y calcula el $\mcd$ y el $\mcm$ de $P(x) = x^3 - 3x^2 - x + 3$ y $Q(x) = x^3 - 5x^2 + 3x + 9$.
+  \item \ejD Factoriza y halla el $\mcd$ y el $\mcm$ de los tres polinomios:
+        \[
+          A(x) = x^3 - 4x, \qquad B(x) = x^3 - 2x^2, \qquad C(x) = x^3 - 2x^2 - 4x + 8
+        \]
+  \item \ejMD Sabiendo que $\mcd(P, Q) = x - 2$, $\mcm(P, Q) = x(x - 2)^2(x + 3)$ y que $P(x) = x(x - 2)^2$, determina el polinomio $Q(x)$ desarrollado.
+\end{mwejercicios}
+
+\newpage
+
+% ============================================================
+\section{Fracciones Algebraicas: Simplificación y Operaciones}
+% ============================================================
+
+\subsection{Marco teórico y procedimientos}
+
+\begin{cuadroteoria}[nobreak=true]
+  \small
+  Una \textbf{fracción algebraica} es el cociente indicado de dos polinomios $\dfrac{P(x)}{Q(x)}$ con $Q(x) \neq 0$.
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Simplificación:} se factorizan $P(x)$ y $Q(x)$ y se cancelan los factores comunes $T(x)$:
+          $\dfrac{T(x)\cdot P_1(x)}{T(x)\cdot Q_1(x)} = \dfrac{P_1(x)}{Q_1(x)}$. Cuando no quedan factores comunes es \textbf{irreducible}.
+    \item \textbf{Fracciones equivalentes:} tienen exactamente la misma fracción irreducible (o cumplen $P_1 Q_2 = P_2 Q_1$).
+    \item \textbf{Suma y resta:} se reducen a \textbf{común denominador} mediante el $\mcm$ de los denominadores, y luego se suman o restan los numeradores.
+    \item \textbf{Multiplicación:} $\dfrac{A}{B} \cdot \dfrac{C}{D} = \dfrac{A\cdot C}{B\cdot D}$ (conviene factorizar y simplificar antes de multiplicar).
+    \item \textbf{Inversa y división:} la inversa de $\dfrac{C}{D}$ es $\dfrac{D}{C}$, y $\dfrac{A}{B} : \dfrac{C}{D} = \dfrac{A}{B} \cdot \dfrac{D}{C} = \dfrac{A\cdot D}{B\cdot C}$.
+  \end{itemize}
+\end{cuadroteoria}
+
+\begin{cuadroadvertencia}[nobreak=true]
+  \small
+  \textbf{¡Prohibido tachar sumandos!} En $\dfrac{x + 3}{x + 2}$ \textbf{no} se puede cancelar la $x$, porque $x$ está sumando, no multiplicando. Solo se cancelan \textbf{factores} completos tras factorizar.
+\end{cuadroadvertencia}
+
+\subsection{Ejemplos resueltos}
+
+\noindent\textbf{Ejemplo 1 (simplificación).} Simplifica $\dfrac{x^2 - 5x + 6}{x^2 - 4}$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Factorizamos numerador y denominador:
+  \[
+    \frac{x^2 - 5x + 6}{x^2 - 4} = \frac{\cancel{(x - 2)}(x - 3)}{\cancel{(x - 2)}(x + 2)} = \boxed{\frac{x - 3}{x + 2}}.
+  \]
+\end{cuadrosolucion}
+
+\noindent\textbf{Ejemplo 2 (operaciones).} Efectúa y simplifica: \emph{a)} $\dfrac{x+7}{x} + \dfrac{x-2}{x^2+x} - 2x$ \qquad \emph{b)} $\dfrac{x}{x+2} \cdot \dfrac{x^2+1}{x^2+x}$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{a)} Como $x^2 + x = x(x+1)$, el $\mcm(x,\, x^2+x,\, 1) = x(x+1)$:
+          \begin{align*}
+            \frac{(x+7)(x+1) + (x-2) - 2x\cdot x(x+1)}{x(x+1)}
+            &= \frac{x^2+8x+7+x-2-2x^3-2x^2}{x(x+1)} \\
+            &= \boxed{\frac{-2x^3 - x^2 + 9x + 5}{x(x+1)}}.
+          \end{align*}
+    \item \textbf{b)} Factorizamos $x^2+x = x(x+1)$ y cancelamos $x$:
+          $\dfrac{\cancel{x}(x^2+1)}{(x+2)\,\cancel{x}(x+1)} = \boxed{\dfrac{x^2+1}{(x+2)(x+1)}}$.
+  \end{itemize}
+\end{cuadrosolucion}
+
+\subsection{Ejercicios propuestos (20 ejercicios)}
+
+\noindent Simplifica al máximo cada expresión o comprueba lo que se pide:
+
+\begin{mwejercicios}{Sección 6}
+  \item \ejF Simplifica $\dfrac{3x^2 - 6x}{6x^3}$
+  \item \ejF Simplifica $\dfrac{x^2 - 9}{x^2 + 6x + 9}$
+  \item \ejF Simplifica $\dfrac{x^2 - 4x + 3}{x^2 - 1}$
+  \item \ejM Simplifica $\dfrac{x^3 - x}{x^2 + 2x + 1}$
+  \item \ejM Comprueba si $\dfrac{x - 2}{x + 3}$ y $\dfrac{x^2 - 4}{x^2 + 5x + 6}$ son fracciones algebraicas equivalentes.
+  \item \ejM Reduce a común denominador: $\dfrac{x+3}{x^2}$ \quad y \quad $\dfrac{x-1}{x^2+2x}$.
+  \item \ejM Reduce a común denominador: $\dfrac{2}{x-1}$, \quad $\dfrac{x}{x+1}$ \quad y \quad $\dfrac{3}{x^2-1}$.
+  \item \ejM Reduce a común denominador: $\dfrac{x+1}{x^2-4}$ \quad y \quad $\dfrac{2x}{x^2-4x+4}$.
+  \item \ejM $\dfrac{x + 1}{x} + \dfrac{x - 1}{x + 2}$
+  \item \ejM $\dfrac{3}{x - 2} - \dfrac{2}{x + 2}$
+  \item \ejD $\dfrac{x + 4}{x^2 - 4} + \dfrac{1}{x - 2}$
+  \item \ejD $\dfrac{2x}{x^2 - 1} - \dfrac{1}{x - 1} + \dfrac{1}{x + 1}$
+  \item \ejD $\dfrac{x + 5}{x} + \dfrac{x - 3}{x^2 + x} - 2$
+  \item \ejD $\dfrac{x^2 + 2}{x^2 - 9} - \dfrac{x + 1}{x - 3} + 1$
+  \item \ejM $\dfrac{x^2 - 9}{x + 1} \cdot \dfrac{x^2 + x}{x - 3}$
+  \item \ejM Halla la fracción inversa de $\dfrac{x^2 - 1}{x + 4}$ y calcula $\dfrac{x^2 - 4}{x^2 + 2x} : \dfrac{x - 2}{x + 3}$.
+  \item \ejD $\dfrac{x^2 - 5x + 6}{x^2 - 1} \cdot \dfrac{x + 1}{x - 2} : \dfrac{x - 3}{x - 1}$
+  \item \ejMD $\left(\dfrac{2}{x - 1} - \dfrac{1}{x + 1}\right) : \dfrac{x + 3}{x - 1}$
+  \item \ejMD $\left(\dfrac{x}{x - 2} - \dfrac{4}{x^2 - 2x}\right) \cdot \dfrac{x^2}{x + 2}$
+  \item \ejMD $\dfrac{1 + \dfrac{1}{x - 1}}{1 - \dfrac{1}{x + 1}}$
+\end{mwejercicios}
+
+\newpage
+
+% ============================================================
+%  BLOQUE III · ECUACIONES
+% ============================================================
+\section{Ecuaciones de Segundo Grado y Bicuadráticas}
+% ============================================================
+
+\subsection{Marco teórico y procedimientos}
+
+\begin{cuadroteoria}[nobreak=true]
+  \small
+  \textbf{Ecuación de segundo grado ($ax^2 + bx + c = 0$, con $a \neq 0$).}
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Fórmula general:} $x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$. El radicando $\Delta = b^2 - 4ac$ es el \textbf{discriminante}: si $\Delta > 0$ hay dos soluciones reales; si $\Delta = 0$ hay una solución doble; si $\Delta < 0$ no hay soluciones reales.
+    \item \textbf{Casos incompletos:}
+          \begin{itemize}[leftmargin=*, nosep]
+            \item Si $b = 0$: $ax^2 + c = 0 \implies x^2 = -\dfrac{c}{a} \implies x = \pm\sqrt{-\dfrac{c}{a}}$ (solo si $-\dfrac{c}{a} \ge 0$).
+            \item Si $c = 0$: $ax^2 + bx = 0 \implies x(ax + b) = 0 \implies x = 0 \;\text{o}\; x = -\dfrac{b}{a}$.
+          \end{itemize}
+  \end{itemize}
+\end{cuadroteoria}
+
+\begin{cuadropasos}[nobreak=true]
+  \small
+  \textbf{Ecuaciones bicuadráticas ($ax^4 + bx^2 + c = 0$):}
+  \begin{enumerate}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Cambio de variable:} haz $x^2 = t$ (con lo que $x^4 = t^2$) para obtener $at^2 + bt + c = 0$.
+    \item \textbf{Resuelve en $t$:} aplica la fórmula de segundo grado para hallar $t_1$ y $t_2$.
+    \item \textbf{Deshaz el cambio:} para cada $t \ge 0$, calcula $x = \pm\sqrt{t}$. Si algún $t < 0$, no aporta soluciones reales.
+  \end{enumerate}
+\end{cuadropasos}
+
+\subsection{Ejemplos resueltos}
+
+\noindent\textbf{Ejemplo 1 (segundo grado).} Resuelve $x^2 - 5x + 6 = 0$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Con $a = 1$, $b = -5$ y $c = 6$:
+  \[
+    x = \frac{-(-5) \pm \sqrt{(-5)^2 - 4\cdot 1\cdot 6}}{2\cdot 1}
+      = \frac{5 \pm \sqrt{25 - 24}}{2}
+      = \frac{5 \pm 1}{2}
+      \implies \boxed{x_1 = 3,\;\; x_2 = 2}.
+  \]
+\end{cuadrosolucion}
+
+\noindent\textbf{Ejemplo 2 (bicuadrática).} Resuelve $x^4 - 10x^2 + 9 = 0$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \begin{enumerate}[leftmargin=*, nosep, topsep=2pt]
+    \item Cambio $x^2 = t$: $t^2 - 10t + 9 = 0$.
+    \item Resolvemos en $t$: $t = \dfrac{10 \pm \sqrt{100 - 36}}{2} = \dfrac{10 \pm 8}{2} \implies t_1 = 9,\;\; t_2 = 1$.
+    \item Deshacemos el cambio: $x = \pm\sqrt{9} = \pm 3$ y $x = \pm\sqrt{1} = \pm 1$.
+          Soluciones: $\boxed{x \in \{-3,\; -1,\; 1,\; 3\}}$.
+  \end{enumerate}
+\end{cuadrosolucion}
+
+\subsection{Ejercicios propuestos (20 ejercicios)}
+
+\noindent Resuelve las siguientes ecuaciones en $\R$:
+
+\begin{mwejercicios}{Sección 7}
+  \item \ejF $x^2 - 25 = 0$
+  \item \ejF $3x^2 - 48 = 0$
+  \item \ejF $2x^2 - 10x = 0$
+  \item \ejF $4x^2 + 16 = 0$
+  \item \ejF $x^2 - 7x + 12 = 0$
+  \item \ejF $x^2 + 3x - 18 = 0$
+  \item \ejM $2x^2 - 5x - 3 = 0$
+  \item \ejM $4x^2 - 12x + 9 = 0$
+  \item \ejM $x^2 - 4x + 7 = 0$
+  \item \ejD $(2x - 3)(x + 1) = x^2 - 1$
+  \item \ejM $x^4 - 5x^2 + 4 = 0$
+  \item \ejM $x^4 - 13x^2 + 36 = 0$
+  \item \ejM $x^4 - 29x^2 + 100 = 0$
+  \item \ejM $x^4 - 3x^2 - 4 = 0$
+  \item \ejD $x^4 + 7x^2 - 18 = 0$
+  \item \ejD $x^4 - 9x^2 = 0$
+  \item \ejD $4x^4 - 17x^2 + 4 = 0$
+  \item \ejD $x^4 + 5x^2 + 4 = 0$
+  \item \ejMD $9x^4 - 37x^2 + 4 = 0$
+  \item \ejMD $(x^2 - 2)^2 - 5(x^2 - 2) - 14 = 0$
+\end{mwejercicios}
+
+\newpage
+
+% ============================================================
+\section{Ecuaciones con Radicales y Ecuaciones Racionales}
+% ============================================================
+
+\subsection{Marco teórico y procedimientos}
+
+\begin{cuadropasos}[nobreak=true]
+  \small
+  \textbf{Ecuaciones con radicales ($\sqrt{\phantom{x}}$):}
+  \begin{enumerate}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Aísla un radical} en uno de los dos miembros de la igualdad.
+    \item \textbf{Eleva ambos miembros al cuadrado} para eliminar esa raíz (si quedan más radicales, vuelve a aislar y elevar).
+    \item \textbf{Resuelve} la ecuación polinómica resultante.
+    \item \textbf{Comprueba SIEMPRE} cada solución candidata en la ecuación \emph{original}: al elevar al cuadrado pueden aparecer \textbf{soluciones extrañas} que no cumplen la igualdad inicial.
+  \end{enumerate}
+\end{cuadropasos}
+
+\begin{cuadropasos}[nobreak=true]
+  \small
+  \textbf{Ecuaciones racionales (incógnita en el denominador):}
+  \begin{enumerate}[leftmargin=*, nosep, topsep=2pt]
+    \item Factoriza los denominadores y calcula su $\mcm$.
+    \item Elimina los denominadores multiplicando toda la ecuación por el $\mcm$ (o reduciendo a común denominador).
+    \item Resuelve la ecuación resultante.
+    \item \textbf{Comprueba las soluciones} en la ecuación original: cualquier valor que \textbf{anule un denominador} queda descartado (no existe la división entre cero).
+  \end{enumerate}
+\end{cuadropasos}
+
+\subsection{Ejemplos resueltos}
+
+\noindent\textbf{Ejemplo 1 (ecuación con radical).} Resuelve $\sqrt{x + 2} + 3 = 7 - x$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \begin{enumerate}[leftmargin=*, nosep, topsep=2pt]
+    \item Aislamos el radical: $\sqrt{x + 2} = 4 - x$.
+    \item Elevamos al cuadrado: $(\sqrt{x+2})^2 = (4 - x)^2 \implies x + 2 = 16 - 8x + x^2$.
+    \item Ordenamos y resolvemos: $x^2 - 9x + 14 = 0 \implies x = \dfrac{9 \pm \sqrt{81 - 56}}{2} = \dfrac{9 \pm 5}{2} \implies x_1 = 7,\;\; x_2 = 2$.
+    \item \textbf{Comprobamos en la original:}
+          \begin{itemize}[leftmargin=*, nosep]
+            \item $x = 2$: $\sqrt{2+2} + 3 = 2 + 3 = 5$ y $7 - 2 = 5 \;\checkmark$ (válida).
+            \item $x = 7$: $\sqrt{7+2} + 3 = 3 + 3 = 6$, pero $7 - 7 = 0 \;\times$ (solución extraña, se descarta).
+          \end{itemize}
+          Única solución: $\boxed{x = 2}$.
+  \end{enumerate}
+\end{cuadrosolucion}
+
+\noindent\textbf{Ejemplo 2 (ecuación racional).} Resuelve $\dfrac{6}{x} + \dfrac{x + 1}{x - 2} = 6$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  El $\mcm$ es $x(x - 2)$ (con $x \neq 0, 2$). Multiplicamos toda la ecuación por $x(x - 2)$:
+  \[
+    6(x - 2) + x(x + 1) = 6x(x - 2)
+    \implies 6x - 12 + x^2 + x = 6x^2 - 12x
+    \implies 5x^2 - 19x + 12 = 0
+  \]
+  Resolviendo: $x = \dfrac{19 \pm \sqrt{361 - 240}}{10} = \dfrac{19 \pm 11}{10} \implies x_1 = 3,\;\; x_2 = \dfrac{4}{5}$.
+  Ninguna anula los denominadores y al sustituir se cumplen ambas: $\boxed{x = 3,\;\; x = \dfrac{4}{5}}$.
+\end{cuadrosolucion}
+
+\subsection{Ejercicios propuestos (20 ejercicios)}
+
+\noindent Resuelve y \textbf{comprueba} todas las soluciones (descarta las soluciones extrañas o prohibidas):
+
+\begin{mwejercicios}{Sección 8}
+  \item \ejF $\sqrt{2x + 1} = 5$
+  \item \ejF $\sqrt{3x - 2} = -4$
+  \item \ejM $\sqrt{x + 5} + 1 = x$
+  \item \ejM $\sqrt{2x + 3} = x$
+  \item \ejM $x - \sqrt{3x - 5} = 1$
+  \item \ejD $\sqrt{x + 7} + 5 = x$
+  \item \ejD $2\sqrt{x + 3} = x + 3$
+  \item \ejD $2\sqrt{2x + 1} = x + 2$
+  \item \ejMD $\sqrt{x + 7} - \sqrt{x} = 1$
+  \item \ejMD $\sqrt{2x + 3} + \sqrt{x + 1} = 5$
+  \item \ejF $\dfrac{4}{x} + \dfrac{x + 2}{x - 1} = 3$
+  \item \ejM $\dfrac{x + 2}{x - 1} + \dfrac{3}{x + 1} = \dfrac{6}{x^2 - 1}$
+  \item \ejM $\dfrac{5}{x - 3} + 2 = \dfrac{3x - 1}{x - 3}$
+  \item \ejM $\dfrac{x}{x + 2} + \dfrac{x + 2}{x} = \dfrac{10}{3}$
+  \item \ejD $\dfrac{x + 4}{x - 2} - \dfrac{12}{x^2 - 4} = \dfrac{2}{x + 2}$
+  \item \ejD $\dfrac{x}{x - 1} + \dfrac{2}{x + 1} = \dfrac{3x - 1}{x^2 - 1}$
+  \item \ejD $\dfrac{1}{x - 1} + \dfrac{1}{x + 3} = \dfrac{2}{3}$
+  \item \ejD $\dfrac{x^2 + x - 2}{x^2 - x} = 2$
+  \item \ejMD $\dfrac{3}{x - 1} - \dfrac{1}{x + 1} - \dfrac{2}{x^2 - 1} = 1$
+  \item \ejMD $x^2 + \dfrac{4}{x^2} = 5$
+\end{mwejercicios}
+
+\newpage
+
+% ============================================================
+\section{Ecuaciones Exponenciales, Logaritmos y Ecuaciones Logarítmicas}
+% ============================================================
+
+\subsection{Marco teórico y procedimientos}
+
+\begin{cuadroteoria}[nobreak=true]
+  \small
+  \textbf{Ecuaciones exponenciales} (la incógnita $x$ está en el exponente):
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Igualación de bases:} expresa ambos miembros como potencia de la misma base $a > 0, a \neq 1$: si $a^u = a^v$, entonces $u = v$. Recuerda que $\dfrac{1}{a^k} = a^{-k}$ y $a^0 = 1$.
+    \item \textbf{Suma/resta de potencias:} extrae factor común $a^x$ (usando $a^{x+k} = a^k \cdot a^x$).
+    \item \textbf{Cambio de variable:} si aparecen $a^{2x}$ y $a^x$, haz $t = a^x$ para obtener una ecuación de segundo grado.
+  \end{itemize}
+\end{cuadroteoria}
+
+\begin{cuadroteoria}[nobreak=true]
+  \small
+  \textbf{Logaritmos} (con base $a > 0$, $a \neq 1$ y argumento $b > 0$):
+  \[
+    \log_a b = c \quad\Longleftrightarrow\quad a^c = b
+    \qquad\qquad
+    \log_{10} b = \log b \;\;(\text{decimal})
+    \qquad
+    \log_e b = \ln b \;\;(\text{neperiano})
+  \]
+  \textbf{Propiedades fundamentales:}
+  \[
+    \text{1) } \log_a a = 1 \qquad
+    \text{2) } \log_a 1 = 0 \qquad
+    \text{3) } \log_a(A\cdot B) = \log_a A + \log_a B
+  \]
+  \[
+    \text{4) } \log_a\!\left(\frac{A}{B}\right) = \log_a A - \log_a B \qquad\qquad
+    \text{5) } \log_a(A^n) = n\,\log_a A
+  \]
+\end{cuadroteoria}
+
+\begin{cuadroadvertencia}[nobreak=true]
+  \small
+  \textbf{Comprobación obligatoria en ecuaciones logarítmicas:} el argumento de un logaritmo debe ser \textbf{estrictamente positivo} ($> 0$). No existen en $\R$ los logaritmos de cero ni de números negativos; tras resolver, sustituye cada candidata en la ecuación original y descarta las que produzcan argumentos $\le 0$.
+\end{cuadroadvertencia}
+
+\subsection{Ejemplos resueltos}
+
+\noindent\textbf{Ejemplo 1 (ecuaciones exponenciales).} Resuelve: \emph{a)} $3^{1 - x^2} = \dfrac{1}{27}$ \qquad \emph{b)} $2^x + 2^{x+1} = 12$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{a)} Como $\dfrac{1}{27} = \dfrac{1}{3^3} = 3^{-3}$, igualamos exponentes: $1 - x^2 = -3 \implies x^2 = 4 \implies \boxed{x = \pm 2}$.
+    \item \textbf{b)} Descomponemos $2^{x+1} = 2\cdot 2^x$ y sacamos factor común: $2^x(1 + 2) = 12 \implies 3\cdot 2^x = 12 \implies 2^x = 4 = 2^2 \implies \boxed{x = 2}$.
+  \end{itemize}
+\end{cuadrosolucion}
+
+\noindent\textbf{Ejemplo 2 (ecuación logarítmica).} Resuelve $2\log x = \log(10 - 3x)$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Aplicamos la propiedad de la potencia: $\log(x^2) = \log(10 - 3x) \implies x^2 = 10 - 3x \implies x^2 + 3x - 10 = 0 \implies x = 2$ y $x = -5$.
+  \textbf{Comprobación:} para $x = 2$, $2\log 2 = \log 4$ $\checkmark$; para $x = -5$, $\log(-5)$ no existe $\times$. Solución única: $\boxed{x = 2}$.
+\end{cuadrosolucion}
+
+\subsection{Ejercicios propuestos (20 ejercicios)}
+
+\begin{mwejercicios}{Sección 9}
+  \item \ejF $2^{x + 3} = 16$
+  \item \ejF $3^{1 - x^2} = \dfrac{1}{27}$
+  \item \ejF $5^{x^2 - 5x + 6} = 1$
+  \item \ejM $4^{x - 1} = 0{,}25^{2x - 5}$
+  \item \ejM $\sqrt{3^{x + 1}} = 27$
+  \item \ejM $5^{x^2 - 2x} = 5^8$
+  \item \ejD $3^{x + 2} - 3^x = 72$
+  \item \ejMD $2^{2x} - 6\cdot 2^x + 8 = 0$
+  \item \ejF Calcula aplicando la definición de logaritmo (sin calculadora):
+        \[
+          a)\; \log_2 32 \qquad b)\; \log_3\left(\frac{1}{9}\right) \qquad c)\; \ln(e^7) \qquad d)\; \log(0{,}001)
+        \]
+  \item \ejF Halla $x$ aplicando directamente la definición de logaritmo:
+        \[
+          a)\; \log_x 64 = 3 \qquad b)\; \log_5 x = -2 \qquad c)\; \log_2(3x + 1) = 4
+        \]
+  \item \ejM Desarrolla aplicando las propiedades de los logaritmos: $\log\!\left(\dfrac{A^2 B}{\sqrt{C}}\right)$.
+  \item \ejM Expresa como un único logaritmo: $2\log A + \dfrac{1}{2}\log B - 3\log C$.
+  \item \ejD Sabiendo que $\log k = 1{,}2$, calcula el valor numérico de $\log\!\left(\dfrac{100\,k^2}{\sqrt{k}}\right)$.
+  \item \ejM $\log x + \log 20 = 3$
+  \item \ejM $\log(x + 4) + \log(x + 1) = 1$
+  \item \ejM $\log_2(x + 3) - \log_2(x - 1) = 2$
+  \item \ejD $5\log_2(x + 3) = \log_2 32$
+  \item \ejD $3\log_2(x - 1) = \log_2 64$
+  \item \ejMD $(\log x)^2 - 5\log x + 6 = 0$
+  \item \ejMD $\log\sqrt{x + 5} + \log\sqrt{x - 3} = \log 3$
+\end{mwejercicios}
+
+\newpage
+
+% ============================================================
+%  BLOQUE IV · SISTEMAS E INECUACIONES
+% ============================================================
+\section{Sistemas de Ecuaciones \texorpdfstring{$2\times 2$}{2x2}: Lineales y No Lineales}
+% ============================================================
+
+\subsection{Marco teórico y procedimientos}
+
+\begin{cuadroteoria}[nobreak=true]
+  \small
+  Un \textbf{sistema de ecuaciones} es un conjunto de ecuaciones de las que buscamos sus soluciones comunes (o demostrar que no tiene ninguna). En un sistema lineal $2\times 2$ pueden darse tres casos:
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Solución única} (Sistema Compatible Determinado, SCD): dos rectas que se cortan en un punto $(x, y)$.
+    \item \textbf{Infinitas soluciones} (Sistema Compatible Indeterminado, SCI): ambas ecuaciones representan la misma recta; se expresa en función de un parámetro, por ejemplo $(x,\, 2-x)$.
+    \item \textbf{Sin solución} (Sistema Incompatible, SI): rectas paralelas distintas (se llega a una contradicción como $0 = k \neq 0$).
+  \end{itemize}
+\end{cuadroteoria}
+
+\begin{cuadropasos}[nobreak=true]
+  \small
+  \textbf{Los tres métodos clásicos para sistemas lineales $2\times 2$:}
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Reducción:} multiplica las ecuaciones por números convenientes para que al sumarlas (o restarlas) desaparezca una incógnita.
+    \item \textbf{Sustitución:} despeja una incógnita en una ecuación y sustitúyela en la otra. \emph{(Es el método ideal también para sistemas no lineales.)}
+    \item \textbf{Igualación:} despeja la \emph{misma} incógnita en las dos ecuaciones e iguala ambas expresiones.
+  \end{itemize}
+\end{cuadropasos}
+
+\subsection{Ejemplos resueltos}
+
+\noindent\textbf{Ejemplo 1 (métodos de reducción y sustitución).} Resuelve $\sistema{x + y &= 3 \\ x - y &= 1}$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Por reducción:} sumando ambas ecuaciones, $2x = 4 \implies x = 2$; luego $2 + y = 3 \implies y = 1$. Solución: $\boxed{(2, 1)}$.
+    \item \textbf{Por sustitución:} de la segunda $x = 1 + y$; sustituimos en la primera: $(1 + y) + y = 3 \implies 2y = 2 \implies y = 1$, y $x = 1 + 1 = 2$.
+  \end{itemize}
+\end{cuadrosolucion}
+
+\noindent\textbf{Ejemplo 2 (sistema no lineal con fracciones).} Resuelve $\sistema{y &= x + 2 \\ \dfrac{1}{x} - \dfrac{x}{y} &= 0}$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Sustituimos $y = x + 2$ en la segunda ecuación (con $x \neq 0$ y $x + 2 \neq 0$):
+  \[
+    \frac{1}{x} - \frac{x}{x+2} = 0
+    \;\xrightarrow{\mcm = x(x+2)}\;
+    (x + 2) - x^2 = 0
+    \implies -x^2 + x + 2 = 0
+    \implies x_1 = -1,\;\; x_2 = 2.
+  \]
+  Calculamos $y$: para $x_1 = -1 \to y_1 = 1$; para $x_2 = 2 \to y_2 = 4$. Soluciones: $\boxed{(-1, 1)\;\text{y}\;(2, 4)}$.
+\end{cuadrosolucion}
+
+\subsection{Ejercicios propuestos (20 ejercicios)}
+
+\begin{mwejercicios}{Sección 10}
+  \item \ejF Resuelve por \textbf{reducción}: $\sistema{2x + y &= 7 \\ 3x - y &= 8}$
+  \item \ejF Resuelve por \textbf{reducción}: $\sistema{3x + 2y &= 12 \\ 5x - 3y &= 1}$
+  \item \ejM Resuelve por \textbf{reducción}: $\sistema{4x - 5y &= -2 \\ 6x + 2y &= 16}$
+  \item \ejF Resuelve por \textbf{sustitución}: $\sistema{x - 2y &= 1 \\ 3x + y &= 17}$
+  \item \ejF Resuelve por \textbf{sustitución}: $\sistema{y - 3x &= -4 \\ 2x + 3y &= 10}$
+  \item \ejM Resuelve por \textbf{sustitución}: $\sistema{2(x + 1) - y &= 7 \\ x + 3y &= 13}$
+  \item \ejF Resuelve por \textbf{igualación}: $\sistema{x + y &= 8 \\ x - y &= 2}$
+  \item \ejM Resuelve por \textbf{igualación}: $\sistema{2x + y &= 9 \\ 3x - 2y &= 10}$
+  \item \ejD Resuelve por \textbf{igualación}: $\sistema{\dfrac{x}{2} + \dfrac{y}{3} &= 3 \\[4pt] \dfrac{x}{4} - \dfrac{y}{6} &= \dfrac{1}{2}}$
+  \item \ejM Clasifica y resuelve: $\sistema{2x - y &= 5 \\ x + 2y &= 5}$
+  \item \ejM Clasifica y expresa la solución general: $\sistema{x - 2y &= 3 \\ 2x - 4y &= 6}$
+  \item \ejM Clasifica y justifica qué ocurre: $\sistema{3x + y &= 4 \\ 6x + 2y &= 5}$
+  \item \ejM Dado el sistema con tres incógnitas $\sistema{x + y + z &= 5 \\ x + y &= 3}$, halla dos soluciones particulares y escribe la solución general paramétrica.
+  \item \ejD Encuentra la solución general paramétrica (en función de $z = \lambda$) de $\sistema{2x - y + z &= 4 \\ y + z &= 2}$.
+  \item \ejD Resuelve el sistema no lineal: $\sistema{x^2 + y^2 &= 25 \\ x - y &= 1}$
+  \item \ejD Resuelve el sistema no lineal: $\sistema{xy &= 12 \\ x + y &= 7}$
+  \item \ejD Resuelve el sistema no lineal con fracciones: $\sistema{y &= x + 2 \\ \dfrac{1}{x} - \dfrac{x}{y} &= 0}$
+  \item \ejD Resuelve el sistema no lineal: $\sistema{x^2 - y^2 &= 7 \\ x - y &= 1}$
+  \item \ejMD Resuelve eliminando denominadores y comprueba: $\sistema{\dfrac{x + 1}{y} &= 2 \\ 2x - 3y &= 1}$
+  \item \ejMD Resuelve el sistema exponencial: $\sistema{2^x + 2^y &= 12 \\ x + y &= 5}$
+\end{mwejercicios}
+
+\newpage
+
+% ============================================================
+\section{Método de Gauss y Clasificación de Sistemas Lineales \texorpdfstring{$3\times 3$}{3x3}}
+% ============================================================
+
+\subsection{Marco teórico y procedimientos}
+
+\begin{cuadroteoria}[nobreak=true]
+  \small
+  Un sistema de $3$ ecuaciones con $3$ incógnitas está \textbf{escalonado} si en una ecuación aparece una sola incógnita, en otra esa misma incógnita y una segunda, y en la restante las tres incógnitas. Se resuelve de abajo hacia arriba (\textbf{sustitución regresiva}).
+  \\[4pt]
+  \textbf{Método de Gauss.} Consiste en transformar cualquier sistema lineal en uno escalonado equivalente mediante operaciones elementales sobre las filas ($F_1, F_2, F_3$):
+  \begin{enumerate}[leftmargin=*, nosep, topsep=2pt]
+    \item Intercambiar dos filas ($F_i \leftrightarrow F_j$).
+    \item Multiplicar o dividir una fila por un número distinto de cero ($F_i' \to kF_i$).
+    \item Sumar o restar a una fila un múltiplo de otra ($F_i' \to \alpha F_i + \beta F_j$).
+  \end{enumerate}
+\end{cuadroteoria}
+
+\begin{cuadroteoria}[nobreak=true]
+  \small
+  \textbf{Clasificación de los sistemas lineales tras escalonar:}
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Sistema Compatible Determinado (SCD):} quedan $3$ ecuaciones válidas en escalera $\implies$ \textbf{solución única} $(x, y, z)$.
+    \item \textbf{Sistema Compatible Indeterminado (SCI):} una fila se anula por completo ($0 = 0$) sin contradicciones $\implies$ \textbf{infinitas soluciones} en función de un parámetro $\lambda$ (por ejemplo, $z = \lambda$).
+    \item \textbf{Sistema Incompatible (SI):} aparece una igualdad imposible ($0 = k$ con $k \neq 0$) $\implies$ \textbf{no tiene solución}.
+  \end{itemize}
+\end{cuadroteoria}
+
+\subsection{Ejemplos resueltos}
+
+\noindent\textbf{Ejemplo 1 (escalonamiento Gaussiano, SCD).} Resuelve por Gauss $\sistema{x - 3y + 4z &= 21 \\ 3x + y - z &= -18 \\ 2x - y + 3z &= 12}$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Eliminamos $x$ en $F_2$ y $F_3$ ($F_2' \to F_2 - 3F_1$, \; $F_3' \to F_3 - 2F_1$) y luego eliminamos $y$ en $F_3'$ ($F_3'' \to -2F_3' + F_2'$):
+  \[
+    \sistema{x - 3y + 4z &= 21 \\ 10y - 13z &= -81 \\ 5y - 5z &= -30}
+    \;\longrightarrow\;
+    \sistema{x - 3y + 4z &= 21 \\ 10y - 13z &= -81 \\ -3z &= -21}
+  \]
+  Sustitución regresiva: $z = \frac{-21}{-3} = 7$; \; $10y - 91 = -81 \implies y = 1$; \; $x - 3 + 28 = 21 \implies x = -4$.
+  Solución única (SCD): $\boxed{(-4,\; 1,\; 7)}$.
+\end{cuadrosolucion}
+
+\noindent\textbf{Ejemplo 2 (sistema compatible indeterminado, SCI).} Clasifica y resuelve $\sistema{x + y + z &= 3 \\ x - y + z &= 1 \\ x + z &= 2}$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Hacemos $F_2' \to F_2 - F_1$ y $F_3' \to F_3 - F_1$:
+  \[
+    \sistema{x + y + z &= 3 \\ -2y &= -2 \\ -y &= -1}
+    \;\xrightarrow{F_3'' \to 2F_3' - F_2'}\;
+    \sistema{x + y + z &= 3 \\ -2y &= -2 \\ 0 &= 0}
+  \]
+  Queda $y = 1$ y una fila $0 = 0$ (SCI). Hacemos $z = \lambda \in \R \implies x + 1 + \lambda = 3 \implies x = 2 - \lambda$.
+  Solución: $\boxed{(2 - \lambda,\; 1,\; \lambda),\;\; \lambda \in \R}$.
+\end{cuadrosolucion}
+
+\subsection{Ejercicios propuestos (20 ejercicios)}
+
+\noindent Resuelve los sistemas escalonados (1--5), aplica Gauss (6--13) y clasifica/resuelve los restantes (14--20):
+
+\begin{mwejercicios}{Sección 11}
+  \item \ejF $\sistema{x - 2y + 3z &= 5 \\ 2y - z &= 4 \\ 3z &= 6}$
+  \item \ejF $\sistema{2x + y - z &= 3 \\ -3y + 2z &= -1 \\ -5z &= 10}$
+  \item \ejF $\sistema{x &= 4 \\ 2x - 3y &= 2 \\ 3x + y - z &= 10}$
+  \item \ejF $\sistema{y &= -5 \\ 2z &= 8 \\ 3x &= 9}$
+  \item \ejM $\sistema{2x - y + 3z &= 9 \\ 4y - 2z &= 2 \\ 5z &= 15}$
+  \item \ejM $\sistema{x + y + z &= 2 \\ 2x - y + z &= 2 \\ x - 2y + 3z &= -3}$
+  \item \ejM $\sistema{x - 2y + z &= 0 \\ 3x + y - 2z &= -1 \\ 2x - y + 3z &= 9}$
+  \item \ejM $\sistema{x + 3y - z &= -2 \\ 2x - y + 2z &= 11 \\ 3x + 2y - z &= 5}$
+  \item \ejD $\sistema{2x + y - z &= 0 \\ x - 3y + 2z &= 11 \\ 3x + 2y + z &= 7}$
+  \item \ejD $\sistema{2y + z &= 3 \\ x - y + 3z &= -4 \\ 2x + y - 2z &= 6}$
+  \item \ejD $\sistema{2x - 3y + z &= 1 \\ x + y - 2z &= 8 \\ 3x - y + 4z &= 6}$
+  \item \ejD $\sistema{x + 2y - 3z &= 1 \\ 3x - y + 2z &= -7 \\ 2x + 3y - z &= 4}$
+  \item \ejD $\sistema{3x - 2y + z &= 3 \\ x + 3y - 2z &= 7 \\ 2x - y + 3z &= 0}$
+  \item \ejM Clasifica y resuelve: $\sistema{x + y + z &= 6 \\ x - y + z &= 2 \\ x - y - z &= -4}$
+  \item \ejD Clasifica y resuelve: $\sistema{x + y + z &= 4 \\ x - y + z &= 2 \\ x + z &= 3}$
+  \item \ejD Clasifica y justifica: $\sistema{x + y + z &= 4 \\ x - y + z &= 2 \\ 2x + 2z &= 5}$
+  \item \ejD Clasifica y expresa la solución paramétrica: $\sistema{x + y - z &= 2 \\ 2x - y + z &= 1 \\ x + 2y - 2z &= 3}$
+  \item \ejD Clasifica y justifica: $\sistema{x + 2y - z &= 1 \\ 2x - y + z &= 4 \\ 3x + y &= 6}$
+  \item \ejMD Estudia según el valor del parámetro $k$ cuándo el siguiente sistema es incompatible (SI) o compatible determinado (SCD):
+        \[
+          \sistema{x + y + z &= 3 \\ 2x - y + z &= 4 \\ 3x + kz &= 8}
+        \]
+  \item \ejMD En una tienda compramos artículos de tipo A ($x$), tipo B ($y$) y tipo C ($z$). En total compramos $10$ artículos; el coste a $2\euro$, $3\euro$ y $5\euro$ respectivamente asciende a $33\euro$; y la diferencia entre A y B más el doble de C es $5$. Plantea el sistema y resuélvelo por Gauss.
+\end{mwejercicios}
+
+\newpage
+
+% ============================================================
+\section{Inecuaciones y Sistemas de Inecuaciones en 1 y 2 Incógnitas}
+% ============================================================
+
+\subsection{Marco teórico y procedimientos}
+
+\begin{cuadroteoria}[nobreak=true]
+  \small
+  \textbf{Inecuaciones y sistemas con una incógnita:}
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Lineales:} se despeja $x$ igual que en una ecuación, recordando que \textbf{si multiplicas o divides por un número negativo, el signo de la desigualdad se invierte}.
+    \item \textbf{Cuadráticas ($ax^2 + bx + c \lesseqqgtr 0$):} halla las raíces de $ax^2 + bx + c = 0$, márcalas en la recta real (punto abierto $\circ$ para $<, >$; punto cerrado $\bullet$ para $\le, \ge$) y prueba un punto en cada intervalo para ver cuáles verifican la desigualdad.
+    \item \textbf{Sistemas en 1 variable:} la solución es la \textbf{intersección} de las soluciones de todas las inecuaciones (si no se cruzan, no tiene solución: $\emptyset$).
+  \end{itemize}
+\end{cuadroteoria}
+
+\begin{cuadropasos}[nobreak=true]
+  \small
+  \textbf{Inecuaciones y sistemas lineales con dos incógnitas ($ax + by \lesseqqgtr c$):}
+  \begin{enumerate}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Dibuja la recta frontera} $ax + by = c$ mediante una tabla de $2$ valores:
+          \begin{itemize}[leftmargin=*, nosep]
+            \item Si el signo es $\le$ o $\ge$, la recta se dibuja \textbf{continua} (los puntos de la recta pertenecen a la solución).
+            \item Si el signo es $<$ o $>$, la recta se dibuja \textbf{discontinua} (los puntos de la recta quedan excluidos).
+          \end{itemize}
+    \item \textbf{Comprueba un punto de prueba}, por ejemplo $(0, 0)$ (si la recta no pasa por él): si cumple la desigualdad, el semiplano solución es el que contiene al punto; si no, es el opuesto.
+    \item En un \textbf{sistema de inecuaciones}, la solución es la \textbf{región común} donde se superponen todos los semiplanos.
+  \end{enumerate}
+\end{cuadropasos}
+
+\subsection{Ejemplos resueltos}
+
+\noindent\textbf{Ejemplo 1 (sistema mixto en 1 incógnita).} Resuelve $\sistema{x^2 - 5x + 4 &\le 0 \\ 3x - 9 &< 0}$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  De $x^2 - 5x + 4 = 0$ salen raíces $x = 1$ y $x = 4$, y probando $x = 2$ se cumple ($4 - 10 + 4 = -2 \le 0$), así que la primera da $[1, 4]$. La segunda da $3x < 9 \implies x < 3$, es decir $(-\infty, 3)$.
+  \begin{center}
+    \begin{tikzpicture}[x=0.82cm]
+      \draw[<->, thick] (-0.5,0) -- (6.2,0);
+      \foreach \x in {0,1,2,3,4,5} \draw (\x,0.12) -- (\x,-0.12) node[below] {\scriptsize$\x$};
+      % [1,4]
+      \draw[mwprimario, line width=1.6pt] (1,0.45) -- (4,0.45);
+      \fill[mwprimario] (1,0.45) circle (2.4pt);
+      \fill[mwprimario] (4,0.45) circle (2.4pt);
+      \node[right, font=\scriptsize, mwprimario] at (4.15,0.45) {$[1,4]$};
+      % (-inf, 3)
+      \draw[mwnaranja, line width=1.6pt, <-] (-0.4,0.85) -- (3,0.85);
+      \draw[mwnaranja, thick, fill=white] (3,0.85) circle (2.4pt);
+      \node[right, font=\scriptsize, mwnaranja] at (3.15,0.85) {$(-\infty, 3)$};
+      % Interseccion [1, 3)
+      \draw[mwmagenta, line width=2.2pt] (1,0) -- (3,0);
+      \fill[mwmagenta] (1,0) circle (2.6pt);
+      \draw[mwmagenta, thick, fill=white] (3,0) circle (2.6pt);
+    \end{tikzpicture}
+  \end{center}
+  La intersección de ambas es $\boxed{x \in [1,\; 3)}$.
+\end{cuadrosolucion}
+
+\needspace{11\baselineskip}
+\noindent\textbf{Ejemplo 2 (sistema lineal con 2 incógnitas).} Representa la solución de $\sistema{x + y &\le 6 \\ 3x - 2y &> -6}$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \begin{minipage}[c]{0.52\linewidth}
+    \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+      \item Recta 1 (continua): $x + y = 6$ pasa por $(0, 6)$ y $(6, 0)$. Probando $(0, 0)$: $0 + 0 \le 6 \;\checkmark$ (semiplano inferior).
+      \item Recta 2 (discontinua): $3x - 2y = -6$ pasa por $(0, 3)$ y $(-2, 0)$. Probando $(0, 0)$: $0 > -6 \;\checkmark$ (semiplano derecho/inferior).
+      \item La intersección sombreada es la región común bajo $x+y=6$ y por debajo de $3x-2y=-6$.
+    \end{itemize}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[c]{0.44\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=0.38]
+      \draw[gray!25, thin] (-4,-3) grid (7,7);
+      \begin{scope}
+        \clip (-4,-3) rectangle (7,7);
+        \fill[mwmagenta!22] (-4,-3) -- (7,-3) -- (7,-1) -- (1.2,4.8) -- (-4,-3) -- cycle;
+        \draw[mwprimario, very thick] (-1,7) -- (7,-1);
+        \draw[mwnaranja, very thick, dashed] (-4,-3) -- (2.667,7);
+      \end{scope}
+      \draw[->, thick] (-4.2,0) -- (7.3,0) node[right] {\scriptsize$x$};
+      \draw[->, thick] (0,-3.2) -- (0,7.3) node[above] {\scriptsize$y$};
+      \fill[mwprimario] (0,6) circle (4pt) (6,0) circle (4pt);
+      \fill[mwnaranja] (0,3) circle (4pt) (-2,0) circle (4pt);
+      \node[font=\tiny, mwprimario, above right] at (3.2,2.8) {$x+y=6$};
+      \node[font=\tiny, mwnaranja, above left] at (-1.0,1.6) {$3x-2y=-6$};
+    \end{tikzpicture}
+  \end{minipage}
+\end{cuadrosolucion}
+
+\subsection{Ejercicios propuestos (20 ejercicios)}
+
+\noindent Resuelve en forma de intervalo (1--13) y representa en el plano cartesiano indicando vértices o puntos de prueba (14--20):
+
+\begin{mwejercicios}{Sección 12}
+  \item \ejF $4x - 7 \le 9$
+  \item \ejF $-3x + 5 > 17$
+  \item \ejF $\dfrac{2x - 1}{3} - \dfrac{x + 2}{2} \ge 1$
+  \item \ejM $\sistema{3x - 9 &< 0 \\ 2x + 4 &\ge 0}$
+  \item \ejM $\sistema{5x - 3 &\ge 2x + 6 \\ 4 - x &> -1}$
+  \item \ejM $x^2 - 7x + 10 > 0$
+  \item \ejM $x^2 - 4x - 5 \le 0$
+  \item \ejD $-x^2 + 6x - 8 \ge 0$
+  \item \ejD $x^2 - 6x + 9 > 0$
+  \item \ejD $x^2 + 2x + 5 \le 0$
+  \item \ejD $\sistema{x^2 - 5x + 4 &\le 0 \\ 2x - 4 &> 0}$
+  \item \ejD $\sistema{x^2 - 9 &< 0 \\ x + 1 &\ge 0}$
+  \item \ejMD $\sistema{x^2 - 4 &\ge 0 \\ x &> -1 \\ x &< 2}$
+  \item \ejF Representa el semiplano solución de $x + y \ge 2$ (indica el tipo de recta y comprueba con $(0,0)$).
+  \item \ejM Representa el semiplano solución de $2x - y < 4$ (indica si la recta es continua o discontinua).
+  \item \ejM Representa el semiplano solución de $3x + 2y \le 6$ y verifica si $(1,1)$ y $(2,1)$ pertenecen a la solución.
+  \item \ejD Representa la región solución y calcula sus vértices: $\sistema{x + y &\le 5 \\ 2x - y &\ge 1 \\ y &\ge 0}$
+  \item \ejD Representa la región factible y halla sus cuatro vértices: $\sistema{x &\ge 0, \quad y \ge 0 \\ x + y &\le 6 \\ x + 2y &\le 8}$
+  \item \ejMD Representa la región solución (indicando fronteras continuas y discontinuas) y decide si $(2,2)$ y $(3,1)$ pertenecen a ella:
+        \[
+          \sistema{2x + y &> 4 \\ x - y &\le 1 \\ y &\ge 0}
+        \]
+  \item \ejMD Representa la región factible y calcula todos sus vértices:
+        \[
+          \sistema{x &\ge 1, \quad y \ge 0 \\ x + y &\le 6 \\ y &\le 2x}
+        \]
+\end{mwejercicios}
+
+\newpage
+
+% ============================================================
+\ifmwclaves
+\section*{Clave de Respuestas}
+\addcontentsline{toc}{section}{Clave de Respuestas}
+% ============================================================
+
+\begin{cuadroinfo}
+  \small
+  \textbf{Cómo usar esta clave:} resuelve primero cada ejercicio por tu cuenta y luego compara tu resultado. En ecuaciones con radicales, racionales y logaritmos se indican también las \textbf{soluciones extrañas descartadas} para que verifiques tu comprobación final.
+\end{cuadroinfo}
+
+% ------------------------------------------------------------
+\subsection*{Sección 1: Porcentajes, Índices de Variación y Variaciones Encadenadas (1–20)}
+\begin{mwrespuestas}{Clave Sección 1}
+  \item $i = 1{,}15$; \quad $Q_F = 184\euro$
+  \item $i = 0{,}75$; \quad $Q_F = 180\euro$
+  \item $91{,}80\euro$
+  \item $1\,056\euro$
+  \item $45\euro$
+  \item $130\euro$
+  \item $150\euro$
+  \item $120\euro$
+  \item Aumentó un $15\%$ \quad ($i = 1{,}15$)
+  \item Disminuyó un $16\%$ \quad ($i = 0{,}84$)
+  \item $i = 1{,}13$; \quad subió un $13\%$
+  \item $i = 0{,}75$; \quad bajó un $25\%$
+  \item $i_g = 0{,}99$; \quad $Q_F = 198\euro$
+  \item $i_g = 0{,}99$; \quad $Q_F = 495\euro$
+  \item $i_g = 0{,}68$ (descuento total equivalente del $32\%$); \quad $Q_F = 81{,}60\euro$
+  \item $i_g = 0{,}88872$; \quad $Q_F \approx 710{,}98\euro$ \quad ($710{,}976\euro$)
+  \item $i_g = 1{,}25 \cdot 0{,}80 = 1{,}00 \implies$ variación neta del $0\%$ (el precio queda igual)
+  \item $200\euro$ \quad ($i_g = 1{,}15 \cdot 0{,}90 = 1{,}035 \implies 207 / 1{,}035 = 200$)
+  \item $i_g = 0{,}90$; \quad $Q_F = 54\euro$; \quad debe subir un $11{,}11\%$ \quad ($60/54 = 10/9 \approx 1{,}1111$)
+  \item $x = 30\%$ \quad ($0{,}80 \cdot (1 + x/100) = 1{,}04 \implies 1 + x/100 = 1{,}30$)
+\end{mwrespuestas}
+
+% ------------------------------------------------------------
+\subsection*{Sección 2: Interés Simple, Interés Compuesto y TAE (1–20)}
+\begin{mwrespuestas}{Clave Sección 2}
+  \item $2\,400\euro$
+  \item $2\,220\euro$
+  \item $3\,920\euro$
+  \item $I = 1\,050\euro$
+  \item $3\,000\euro$
+  \item $1\,338{,}23\euro$
+  \item $5\,267{,}24\euro$
+  \item Simple: $3\,500\euro$; \quad Compuesto: $3\,660{,}25\euro$; \quad Diferencia: $160{,}25\euro$ más con interés compuesto
+  \item $5\,000\euro$
+  \item En interés simple se duplica al $12{,}5\%$ anual; en compuesto anual durante $8$ años se multiplica por $1{,}125^8 \approx 2{,}5658$
+  \item $3\,811{,}47\euro$ \quad ($N = 48$ meses, $i_m = 0{,}005$)
+  \item $6\,341{,}21\euro$ \quad ($N = 12$ trimestres, $i_T = 0{,}02$)
+  \item $2\,535{,}30\euro$ \quad ($N = 10$ semestres, $i_s = 0{,}024$)
+  \item $6\,108{,}97\euro$ \quad ($N = 180$ días, $i_d = 0{,}0001$)
+  \item Capitalización anual: $1\,505{,}28\euro$; \quad capitalización mensual: $1\,523{,}68\euro$
+  \item $\text{TAE} = 6{,}17\%$ \quad ($1{,}005^{12} - 1 \approx 0{,}061678$)
+  \item $\text{TAE} = 8{,}24\%$ \quad ($1{,}02^4 - 1 \approx 0{,}082432$)
+  \item \emph{a)} Semestral: $9{,}20\%$; \qquad \emph{b)} Diaria: $9{,}42\%$
+  \item Banco A: $\text{TAE} = 4{,}91\%$; \quad Banco B: $\text{TAE} = 4{,}85\%$. Es más rentable el \textbf{Banco A}.
+  \item $r = 6\%$ nominal anual \quad ($(1 + r/1\,200)^{12} = 1{,}061678 \implies 1 + r/1\,200 \approx 1{,}005$)
+\end{mwrespuestas}
+
+\newpage
+% ------------------------------------------------------------
+\subsection*{Sección 3: Amortización de Préstamos: Cuotas y Tablas (1–20)}
+\begin{mwrespuestas}{Clave Sección 3}
+  \item $2\,373{,}96\euro/\text{año}$
+  \item $4\,528{,}81\euro/\text{año}$
+  \item $381{,}60\euro/\text{mes}$
+  \item $282{,}44\euro/\text{mes}$
+  \item $2\,269{,}43\euro/\text{trimestre}$
+  \item $2\,152{,}22\euro/\text{semestre}$
+  \item $14\,903{,}11\euro$
+  \item $16\,400{,}79\euro$
+  \item $C_0 = 13\,219{,}18\euro$; \quad intereses totales $= 12\cdot 1\,250 - 13\,219{,}18 = 1\,780{,}82\euro$
+  \item $m = 447{,}93\euro/\text{mes}$; \quad intereses totales $= 48\cdot 447{,}93 - 18\,000 = 3\,500{,}64\euro$
+  \item Cuota anual $2\,010{,}57\euro$ (tasa $10\%$):\\[3pt]
+        {\scriptsize\begin{tabular}{@{}crrrrr@{}}
+          \toprule
+          \textbf{Año} & \textbf{Deuda ant.} & \textbf{Intereses} & \textbf{Pago} & \textbf{Amortizado} & \textbf{Deuda pend.} \\
+          \midrule
+          1 & $5\,000{,}00$ & $500{,}00$ & $2\,010{,}57$ & $1\,510{,}57$ & $3\,489{,}43$ \\
+          2 & $3\,489{,}43$ & $348{,}94$ & $2\,010{,}57$ & $1\,661{,}63$ & $1\,827{,}80$ \\
+          3 & $1\,827{,}80$ & $182{,}78$ & $2\,010{,}57$ & $1\,827{,}79$ & $0{,}01$ \\
+          \bottomrule
+        \end{tabular}}
+  \item Cuota anual $3\,623{,}05\euro$ (tasa $8\%$):\\[3pt]
+        {\scriptsize\begin{tabular}{@{}crrrrr@{}}
+          \toprule
+          \textbf{Año} & \textbf{Deuda ant.} & \textbf{Intereses} & \textbf{Pago} & \textbf{Amortizado} & \textbf{Deuda pend.} \\
+          \midrule
+          1 & $12\,000{,}00$ & $960{,}00$ & $3\,623{,}05$ & $2\,663{,}05$ & $9\,336{,}95$ \\
+          2 & $9\,336{,}95$  & $746{,}96$ & $3\,623{,}05$ & $2\,876{,}09$ & $6\,460{,}86$ \\
+          3 & $6\,460{,}86$  & $516{,}87$ & $3\,623{,}05$ & $3\,106{,}18$ & $3\,354{,}68$ \\
+          4 & $3\,354{,}68$  & $268{,}37$ & $3\,623{,}05$ & $3\,354{,}68$ & $0{,}00$ \\
+          \bottomrule
+        \end{tabular}}
+  \item Cuota trimestral $2\,690{,}27\euro$ (tasa $3\%$ trimestral):\\[3pt]
+        {\scriptsize\begin{tabular}{@{}crrrrr@{}}
+          \toprule
+          \textbf{Trim.} & \textbf{Deuda ant.} & \textbf{Intereses} & \textbf{Pago} & \textbf{Amortizado} & \textbf{Deuda pend.} \\
+          \midrule
+          1 & $10\,000{,}00$ & $300{,}00$ & $2\,690{,}27$ & $2\,390{,}27$ & $7\,609{,}73$ \\
+          2 & $7\,609{,}73$  & $228{,}29$ & $2\,690{,}27$ & $2\,461{,}98$ & $5\,147{,}75$ \\
+          3 & $5\,147{,}75$  & $154{,}43$ & $2\,690{,}27$ & $2\,535{,}84$ & $2\,611{,}91$ \\
+          4 & $2\,611{,}91$  & $78{,}36$  & $2\,690{,}27$ & $2\,611{,}91$ & $0{,}00$ \\
+          \bottomrule
+        \end{tabular}}
+  \item Cuota semestral $2\,152{,}22\euro$ (tasa $3\%$ semestral):\\[3pt]
+        {\scriptsize\begin{tabular}{@{}crrrrr@{}}
+          \toprule
+          \textbf{Sem.} & \textbf{Deuda ant.} & \textbf{Intereses} & \textbf{Pago} & \textbf{Amortizado} & \textbf{Deuda pend.} \\
+          \midrule
+          1 & $8\,000{,}00$ & $240{,}00$ & $2\,152{,}22$ & $1\,912{,}22$ & $6\,087{,}78$ \\
+          2 & $6\,087{,}78$ & $182{,}63$ & $2\,152{,}22$ & $1\,969{,}59$ & $4\,118{,}19$ \\
+          3 & $4\,118{,}19$ & $123{,}55$ & $2\,152{,}22$ & $2\,028{,}67$ & $2\,089{,}52$ \\
+          4 & $2\,089{,}52$ & $62{,}69$  & $2\,152{,}22$ & $2\,089{,}53$ & $-0{,}01$ \\
+          \bottomrule
+        \end{tabular}}
+  \item Cuota anual $8\,322{,}29\euro$ (tasa $12\%$):\\[3pt]
+        {\scriptsize\begin{tabular}{@{}crrrrr@{}}
+          \toprule
+          \textbf{Año} & \textbf{Deuda ant.} & \textbf{Intereses} & \textbf{Pago} & \textbf{Amortizado} & \textbf{Deuda pend.} \\
+          \midrule
+          1 & $30\,000{,}00$ & $3\,600{,}00$ & $8\,322{,}29$ & $4\,722{,}29$ & $25\,277{,}71$ \\
+          2 & $25\,277{,}71$ & $3\,033{,}33$ & $8\,322{,}29$ & $5\,288{,}96$ & $19\,988{,}75$ \\
+          3 & $19\,988{,}75$ & $2\,398{,}65$ & $8\,322{,}29$ & $5\,923{,}64$ & $14\,065{,}11$ \\
+          \bottomrule
+        \end{tabular}}
+  \item Cuota mensual $2\,040{,}13\euro$ (tasa $1\%$ mensual):\\[3pt]
+        {\scriptsize\begin{tabular}{@{}crrrrr@{}}
+          \toprule
+          \textbf{Mes} & \textbf{Deuda ant.} & \textbf{Intereses} & \textbf{Pago} & \textbf{Amortizado} & \textbf{Deuda pend.} \\
+          \midrule
+          1 & $6\,000{,}00$ & $60{,}00$ & $2\,040{,}13$ & $1\,980{,}13$ & $4\,019{,}87$ \\
+          2 & $4\,019{,}87$ & $40{,}20$ & $2\,040{,}13$ & $1\,999{,}93$ & $2\,019{,}94$ \\
+          3 & $2\,019{,}94$ & $20{,}20$ & $2\,040{,}13$ & $2\,019{,}93$ & $0{,}01$ \\
+          \bottomrule
+        \end{tabular}}
+  \item $C_0 = 1\,200 / 0{,}08 = 15\,000\euro$; \quad amortizado año 1: $2\,556{,}85\euro$; \quad deuda pendiente año 1: $12\,443{,}15\euro$; \quad intereses año 2: $995{,}45\euro$
+  \item Cuota anual $5\,047{,}53\euro$. Año 1: $I_1 = 1\,600\euro$, $A_1 = 3\,447{,}53\euro$, $D_1 = 12\,552{,}47\euro$. Año 2: $I_2 = 1\,255{,}25\euro$, $A_2 = 3\,792{,}28\euro$, deuda pendiente $= 8\,760{,}19\euro$
+  \item Préstamo A (anual): cuota $4\,740{,}66\euro$, intereses totales $2\,221{,}98\euro$. Préstamo B (mensual): cuota $381{,}60\euro$, intereses totales $1\,737{,}60\euro$. Se paga menos en el \textbf{Préstamo B} (al amortizar capital cada mes, la deuda baja antes y genera menos intereses).
+  \item $C_0 = 600 / 0{,}06 = 10\,000\euro$; \quad anualidad $= 600 + 2\,285{,}91 = 2\,885{,}91\euro$:\\[3pt]
+        {\scriptsize\begin{tabular}{@{}crrrrr@{}}
+          \toprule
+          \textbf{Año} & \textbf{Deuda ant.} & \textbf{Intereses} & \textbf{Pago} & \textbf{Amortizado} & \textbf{Deuda pend.} \\
+          \midrule
+          1 & $10\,000{,}00$ & $600{,}00$ & $2\,885{,}91$ & $2\,285{,}91$ & $7\,714{,}09$ \\
+          2 & $7\,714{,}09$  & $462{,}85$ & $2\,885{,}91$ & $2\,423{,}06$ & $5\,291{,}03$ \\
+          3 & $5\,291{,}03$  & $317{,}46$ & $2\,885{,}91$ & $2\,568{,}45$ & $2\,722{,}58$ \\
+          4 & $2\,722{,}58$  & $163{,}35$ & $2\,885{,}91$ & $2\,722{,}56$ & $0{,}02$ \\
+          \bottomrule
+        \end{tabular}}
+\end{mwrespuestas}
+
+\newpage
+% ------------------------------------------------------------
+\subsection*{Sección 4: Regla de Ruffini y Divisibilidad de Polinomios (1–20)}
+\begin{mwrespuestas}{Clave Sección 4}
+  \item $Q(x) = 2x^2 - x + 1$, \quad $R = -5$
+  \item $Q(x) = 3x^2 - 5x + 7$, \quad $R = -9$
+  \item $Q(x) = x^3 - 3x^2 - 3x + 2$, \quad $R = 0$ \quad (sí es exacta)
+  \item $Q(x) = 2x^3 - 4x^2 + 3x - 3$, \quad $R = 5$
+  \item $Q(x) = 4x^4 - 4x^3 + 4x^2 - 7x + 7$, \quad $R = 2$
+  \item $Q(x) = 3x^3 + 4x^2 + 8x + 23$, \quad $R = 32$
+  \item Son raíces $x = 1$, $x = -1$ y $x = 2$ ($P(1) = P(-1) = P(2) = 0$); \quad $x = -2$ no lo es ($P(-2) = -12 \neq 0$)
+  \item \emph{a)} Suma $= 0 \implies$ sí, $Q(x) = 4x^2 - 3x + 2$; \quad \emph{b)} Suma $= 2 \neq 0 \implies$ no; \quad \emph{c)} Suma $= 0 \implies$ sí, $Q(x) = x^2 - 4x + 2$
+  \item Posibles raíces enteras: $\pm 1, \pm 2, \pm 3, \pm 6$. Son raíces reales: $x = -3$, $x = -1$ y $x = 2$
+  \item $P(-2) = 64$ \quad ($Q(x) = 4x^3 - 11x^2 + 22x - 37$)
+  \item $k = -1$
+  \item $k = -14$
+  \item $m = -2$
+  \item $a = 4$, \quad $b = 1$
+  \item $k = 2$
+  \item $Q(x) = 3x^2 + 5x - 2$, \quad $R = 0$ \quad (tras dividir entre $x - \tfrac{3}{2}$ se divide el cociente bruto $6x^2 + 10x - 4$ entre $2$)
+  \item $P(x) = (x - 1)(x + 2)(x - 4) = x^3 - 3x^2 - 6x + 8$; al dividir por $x + 2$ da $Q(x) = x^2 - 5x + 4$ y $R = 0$
+  \item $R(x) = 3x - 1$ \quad (de $P(x) = (x-2)(x+1)Q(x) + mx + n$ con $2m+n=5$ y $-m+n=-4$)
+  \item $a = -3$, \quad $b = 1$ \quad (exigiendo $P(1) = 0$ y $P(-1) = 0$)
+  \item Sí es divisible ($R_1 = 0$, $R_2 = 0$); \quad cociente final: $Q(x) = x^3 + 1$
+\end{mwrespuestas}
+
+% ------------------------------------------------------------
+\subsection*{Sección 5: Factorización de Polinomios, M.C.D. y M.C.M. (1–20)}
+\begin{mwrespuestas}{Clave Sección 5}
+  \item $3x(x - 2)(x + 2)$
+  \item $2x^2(x + 2)(x + 3)$
+  \item $x(x - 3)^2$
+  \item $(x^2 + 4)(x - 2)(x + 2)$ \quad ($x^2 + 4$ es irreducible en $\R$)
+  \item $(x - 3)(2x + 1)$ \quad $\bigl[\text{o } 2(x - 3)(x + \tfrac{1}{2})\bigr]$
+  \item $x(2x + 3)(3x - 1)$ \quad $\bigl[\text{o } 6x(x + \tfrac{3}{2})(x - \tfrac{1}{3})\bigr]$
+  \item $(x - 1)(x - 2)(x - 3)$
+  \item $(x + 3)(x + 1)(x - 2)$
+  \item $(x - 1)(x + 1)(x - 2)(x + 2)$
+  \item $x(x + 2)(x + 1)(x - 2)(x - 3)$
+  \item $(x - 2)(x + 2)(x^2 + x + 1)$ \quad ($x^2 + x + 1$ es irreducible, $\Delta = -3 < 0$)
+  \item $(x + 2)(x - \sqrt{3})(x + \sqrt{3})$
+  \item $x^2(x + 1)(x - 3)(x^2 + 2x + 5)$ \quad ($x^2 + 2x + 5$ es irreducible, $\Delta = -16 < 0$)
+  \item $(x - 1)(x + 1)(x - 2)(2x + 1)$ \quad $\bigl[\text{o } 2(x - 1)(x + 1)(x - 2)(x + \tfrac{1}{2})\bigr]$
+  \item $\mcd = x^2(x - 2)(x + 3)$; \qquad $\mcm = x^3(x - 1)(x - 2)^2(x + 3)^4$
+  \item $\mcd = 3x(x + 1)$; \qquad $\mcm = 36x^2(x + 1)^3(x - 4)^2(x + 5)$
+  \item $P = x(x - 2)^2$, $Q = (x - 2)(x + 2) \implies \mcd = x - 2$, \quad $\mcm = x(x - 2)^2(x + 2)$
+  \item $P = (x - 1)(x + 1)(x - 3)$, $Q = (x + 1)(x - 3)^2 \implies \mcd = (x + 1)(x - 3)$, \quad $\mcm = (x - 1)(x + 1)(x - 3)^2$
+  \item $A = x(x-2)(x+2)$, $B = x^2(x-2)$, $C = (x-2)^2(x+2) \implies \mcd = x - 2$, \quad $\mcm = x^2(x - 2)^2(x + 2)$
+  \item $Q(x) = \dfrac{\mcd\cdot\mcm}{P(x)} = (x - 2)(x + 3) = x^2 + x - 6$
+\end{mwrespuestas}
+
+\newpage
+% ------------------------------------------------------------
+\subsection*{Sección 6: Fracciones Algebraicas: Simplificación y Operaciones (1–20)}
+\begin{mwrespuestas}{Clave Sección 6}
+  \item $\dfrac{x - 2}{2x^2}$
+  \item $\dfrac{x - 3}{x + 3}$
+  \item $\dfrac{x - 3}{x + 1}$
+  \item $\dfrac{x(x - 1)}{x + 1}$
+  \item Sí son equivalentes, porque $\dfrac{x^2 - 4}{x^2 + 5x + 6} = \dfrac{(x - 2)(x + 2)}{(x + 2)(x + 3)} = \dfrac{x - 2}{x + 3}$
+  \item $\mcm = x^2(x + 2)$: \quad $\dfrac{(x + 3)(x + 2)}{x^2(x + 2)}$ \quad y \quad $\dfrac{x(x - 1)}{x^2(x + 2)}$
+  \item $\mcm = (x - 1)(x + 1)$: \quad $\dfrac{2(x + 1)}{x^2 - 1}$, \quad $\dfrac{x(x - 1)}{x^2 - 1}$ \quad y \quad $\dfrac{3}{x^2 - 1}$
+  \item $\mcm = (x - 2)^2(x + 2)$: \quad $\dfrac{(x + 1)(x - 2)}{(x - 2)^2(x + 2)}$ \quad y \quad $\dfrac{2x(x + 2)}{(x - 2)^2(x + 2)}$
+  \item $\dfrac{2x^2 + 2x + 2}{x(x + 2)}$
+  \item $\dfrac{x + 10}{(x - 2)(x + 2)}$
+  \item $\dfrac{2x + 6}{(x - 2)(x + 2)}$
+  \item $\dfrac{2}{x + 1}$ \quad (el numerador queda $2(x - 1)$ y se simplifica con $x - 1$)
+  \item $\dfrac{-x^2 + 5x + 2}{x(x + 1)}$
+  \item $\dfrac{x^2 - 4x - 10}{(x - 3)(x + 3)}$
+  \item $x(x + 3)$
+  \item Inversa: $\dfrac{x + 4}{x^2 - 1}$; \qquad división: $\dfrac{x + 3}{x}$
+  \item $1$
+  \item $\dfrac{1}{x + 1}$
+  \item $x$
+  \item $\dfrac{x + 1}{x - 1}$
+\end{mwrespuestas}
+
+% ------------------------------------------------------------
+\subsection*{Sección 7: Ecuaciones de Segundo Grado y Bicuadráticas (1–20)}
+\begin{mwrespuestas}{Clave Sección 7}
+  \item $x = \pm 5$
+  \item $x = \pm 4$
+  \item $x = 0,\;\; x = 5$
+  \item No tiene solución real ($x^2 = -4 < 0$)
+  \item $x = 3,\;\; x = 4$
+  \item $x = -6,\;\; x = 3$
+  \item $x = -\dfrac{1}{2},\;\; x = 3$
+  \item $x = \dfrac{3}{2}$ \quad (solución doble, $\Delta = 0$)
+  \item No tiene solución real ($\Delta = -12 < 0$)
+  \item $x = -1,\;\; x = 2$
+  \item $x \in \{-2,\; -1,\; 1,\; 2\}$ \quad ($t = 1, 4$)
+  \item $x \in \{-3,\; -2,\; 2,\; 3\}$ \quad ($t = 4, 9$)
+  \item $x \in \{-5,\; -2,\; 2,\; 5\}$ \quad ($t = 4, 25$)
+  \item $x = \pm 2$ \quad ($t = 4$; $t = -1$ no da reales)
+  \item $x = \pm\sqrt{2}$ \quad ($t = 2$; $t = -9$ no da reales)
+  \item $x \in \{-3,\; 0,\; 3\}$ \quad ($x^2(x^2 - 9) = 0$)
+  \item $x \in \{-2,\; -\tfrac{1}{2},\; \tfrac{1}{2},\; 2\}$ \quad ($t = \tfrac{1}{4}, 4$)
+  \item No tiene solución real ($t = -1, -4 < 0$)
+  \item $x \in \{-2,\; -\tfrac{1}{3},\; \tfrac{1}{3},\; 2\}$ \quad ($t = \tfrac{1}{9}, 4$)
+  \item $x \in \{-3,\; 0,\; 3\}$ \quad (con $u = x^2 - 2$: $u = 7 \implies x = \pm 3$ y $u = -2 \implies x = 0$)
+\end{mwrespuestas}
+
+\newpage
+% ------------------------------------------------------------
+\subsection*{Sección 8: Ecuaciones con Radicales y Ecuaciones Racionales (1–20)}
+\begin{mwrespuestas}{Clave Sección 8}
+  \item $x = 12$
+  \item No tiene solución real (una raíz cuadrada principal no puede ser $-4$)
+  \item $x = 4$ \quad ($x = -1$ es solución extraña: $\sqrt{4} + 1 = 3 \neq -1$)
+  \item $x = 3$ \quad ($x = -1$ es solución extraña: $\sqrt{1} = 1 \neq -1$)
+  \item $x = 2,\;\; x = 3$ \quad (ambas verifican la ecuación original)
+  \item $x = 9$ \quad ($x = 2$ es solución extraña: $\sqrt{9} + 5 = 8 \neq 2$)
+  \item $x = -3,\;\; x = 1$ \quad (ambas válidas)
+  \item $x = 0,\;\; x = 4$ \quad (ambas válidas)
+  \item $x = 9$
+  \item $x = 3$ \quad ($x = 143$ es solución extraña: $\sqrt{289} + \sqrt{144} = 17 + 12 = 29 \neq 5$)
+  \item $x = 4,\;\; x = \dfrac{1}{2}$
+  \item $x = -7$ \quad ($x = 1$ anula denominadores y se descarta)
+  \item $x = 0$
+  \item $x = -3,\;\; x = 1$
+  \item $x = -4,\;\; x = 0$
+  \item No tiene solución real (las candidatas $x = 1$ y $x = -1$ anulan los denominadores)
+  \item $x = -2,\;\; x = 3$
+  \item $x = 2$ \quad ($x = 1$ anula $x^2 - x$ y se descarta)
+  \item $x = 3$ \quad ($x = -1$ anula $x + 1$ y $x^2 - 1$, se descarta)
+  \item $x \in \{-2,\; -1,\; 1,\; 2\}$ \quad ($x^4 - 5x^2 + 4 = 0$, ninguna anula $x^2$)
+\end{mwrespuestas}
+
+% ------------------------------------------------------------
+\subsection*{Sección 9: Exponenciales, Logaritmos y Ecuaciones Logarítmicas (1–20)}
+\begin{mwrespuestas}{Clave Sección 9}
+  \item $x = 1$
+  \item $x = \pm 2$
+  \item $x = 2,\;\; x = 3$
+  \item $x = 2$ \quad ($2^{2x-2} = 2^{-4x+10}$)
+  \item $x = 5$ \quad ($3^{(x+1)/2} = 3^3$)
+  \item $x = -2,\;\; x = 4$
+  \item $x = 2$ \quad ($3^x(9 - 1) = 72 \implies 3^x = 9$)
+  \item $x = 1,\;\; x = 2$ \quad (con $t = 2^x$: $t = 2$ y $t = 4$)
+  \item \emph{a)} $5$; \quad \emph{b)} $-2$; \quad \emph{c)} $7$; \quad \emph{d)} $-3$
+  \item \emph{a)} $x = 4$; \quad \emph{b)} $x = \dfrac{1}{25}$; \quad \emph{c)} $x = 5$
+  \item $2\log A + \log B - \dfrac{1}{2}\log C$
+  \item $\log\!\left(\dfrac{A^2\sqrt{B}}{C^3}\right)$
+  \item $2 + \dfrac{3}{2}\log k = 2 + 1{,}5\cdot 1{,}2 = 3{,}8$
+  \item $x = 50$
+  \item $x = 1$ \quad ($x = -6$ se descarta porque $\log(-5)$ no existe)
+  \item $x = \dfrac{7}{3}$
+  \item $x = -1$ \quad (comprobación: $5\log_2 2 = 5 = \log_2 32 \;\checkmark$)
+  \item $x = 5$
+  \item $x = 100,\;\; x = 1\,000$ \quad ($\log x = 2 \;\text{o}\; \log x = 3$)
+  \item $x = 4$ \quad ($x = -6$ se descarta porque los radicandos serían negativos)
+\end{mwrespuestas}
+
+\newpage
+% ------------------------------------------------------------
+\subsection*{Sección 10: Sistemas de Ecuaciones $2\times 2$: Lineales y No Lineales (1–20)}
+\begin{mwrespuestas}{Clave Sección 10}
+  \item $(3, 1)$
+  \item $(2, 3)$
+  \item $(2, 2)$
+  \item $(5, 2)$
+  \item $(2, 2)$
+  \item $(4, 3)$
+  \item $(5, 3)$
+  \item $(4, 1)$
+  \item $(4, 3)$
+  \item SCD (solución única): $(3, 1)$
+  \item SCI (infinitas soluciones): $(3 + 2\lambda,\; \lambda)$, con $\lambda \in \R$
+  \item SI (sin solución): multiplicando por $2$ la primera queda $6x + 2y = 8$, incompatible con $6x + 2y = 5$
+  \item $z = 2$; dos soluciones particulares por ejemplo $(0, 3, 2)$ y $(1, 2, 2)$; solución general $(x,\, 3 - x,\, 2)$ con $x \in \R$
+  \item $(3 - \lambda,\; 2 - \lambda,\; \lambda)$, con $\lambda \in \R$
+  \item $(4, 3)$ y $(-3, -4)$
+  \item $(3, 4)$ y $(4, 3)$
+  \item $(-1, 1)$ y $(2, 4)$
+  \item $(4, 3)$
+  \item $(5, 3)$
+  \item $(2, 3)$ y $(3, 2)$
+\end{mwrespuestas}
+
+% ------------------------------------------------------------
+\subsection*{Sección 11: Método de Gauss y Clasificación de Sistemas $3\times 3$ (1–20)}
+\begin{mwrespuestas}{Clave Sección 11}
+  \item $(5,\; 3,\; 2)$
+  \item $(1,\; -1,\; -2)$
+  \item $(4,\; 2,\; 4)$
+  \item $(3,\; -5,\; 4)$
+  \item $(1,\; 2,\; 3)$
+  \item $(2,\; 1,\; -1)$
+  \item $(1,\; 2,\; 3)$
+  \item $(3,\; -1,\; 2)$
+  \item $(2,\; -1,\; 3)$
+  \item $(1,\; 2,\; -1)$
+  \item $(4,\; 2,\; -1)$
+  \item $(-2,\; 3,\; 1)$
+  \item $(2,\; 1,\; -1)$
+  \item SCD: $(1,\; 2,\; 3)$
+  \item SCI: $(3 - \lambda,\; 1,\; \lambda)$, con $\lambda \in \R$
+  \item SI (sin solución): de las dos primeras sale $y = 1$ y $x + z = 3$, que contradice $2x + 2z = 5$ ($0 = -\tfrac{1}{2}$)
+  \item SCI: $(1,\; 1 + \lambda,\; \lambda)$, con $\lambda \in \R$
+  \item SI (sin solución): sumando las dos primeras se obtiene $3x + y = 5$, incompatible con $3x + y = 6$
+  \item Al hacer $F_2' \to F_2 - 2F_1$, $F_3' \to F_3 - 3F_1$ y eliminar $y$: $(k - 2)z = 1$. Si $k = 2$ es \textbf{SI} ($0 = 1$); si $k \neq 2$ es \textbf{SCD}
+  \item Sistema $\sistema{x+y+z&=10\\2x+3y+5z&=33\\x-y+2z&=5} \implies (3,\; 4,\; 3)$: $3$ de tipo A, $4$ de tipo B y $3$ de tipo C
+\end{mwrespuestas}
+
+\newpage
+% ------------------------------------------------------------
+\subsection*{Sección 12: Inecuaciones en 1 y 2 Incógnitas (1–20)}
+\begin{mwrespuestas}{Clave Sección 12}
+  \item $(-\infty,\; 4]$
+  \item $(-\infty,\; -4)$
+  \item $[14,\; +\infty)$
+  \item $[-2,\; 3)$
+  \item $[3,\; 5)$
+  \item $(-\infty,\; 2) \cup (5,\; +\infty)$
+  \item $[-1,\; 5]$
+  \item $[2,\; 4]$
+  \item $\R \setminus \{3\} = (-\infty,\; 3) \cup (3,\; +\infty)$
+  \item $\emptyset$ (sin solución real, pues $x^2 + 2x + 5 = (x+1)^2 + 4 > 0$ siempre)
+  \item $(2,\; 4]$
+  \item $[-1,\; 3)$
+  \item $\emptyset$ (sin solución real: $(-\infty, -2]\cup[2, +\infty)$ no interseca con $(-1, 2)$)
+  \item Recta \textbf{continua} $x + y = 2$ (pasa por $(0,2)$ y $(2,0)$). $(0,0)$ no cumple ($0 \not\ge 2$), por lo que se sombrea el semiplano \textbf{superior} (lado opuesto al origen).
+  \item Recta \textbf{discontinua} $2x - y = 4$ (pasa por $(0,-4)$ y $(2,0)$). $(0,0)$ sí cumple ($0 < 4$), se sombrea el semiplano que \textbf{contiene al origen} (arriba a la izquierda).
+  \item Recta \textbf{continua} $3x + 2y = 6$ (pasa por $(0,3)$ y $(2,0)$); semiplano inferior (contiene a $(0,0)$). El punto $(1,1)$ \textbf{sí} pertenece ($5 \le 6$); $(2,1)$ \textbf{no} pertenece ($8 \not\le 6$).
+  \item Triángulo cerrado de vértices $\bigl(\tfrac{1}{2},\; 0\bigr)$, $(5,\; 0)$ y $(2,\; 3)$.
+  \item Cuadrilátero cerrado en el primer cuadrante de vértices $(0,\; 0)$, $(6,\; 0)$, $(4,\; 2)$ y $(0,\; 4)$.
+  \item Región \textbf{no acotada} entre $2x + y = 4$ (\textbf{discontinua}), $x - y = 1$ (\textbf{continua}) e $y = 0$ (\textbf{continua}), abierta hacia arriba por encima de los puntos frontera excluidos $(2,0)$ y $(\tfrac{5}{3}, \tfrac{4}{3})$. El punto $(2,2)$ \textbf{sí} pertenece; $(3,1)$ \textbf{no} pertenece ($3-1=2 \not\le 1$).
+  \item Cuadrilátero cerrado de vértices $(1,\; 0)$, $(6,\; 0)$, $(2,\; 4)$ y $(1,\; 2)$.
+\end{mwrespuestas}
+
+\vspace{8pt}
+\begin{cuadrosolucion}[nobreak=true]
+  \textbf{Autoevaluación final:} Si superaste al menos $16$ de los $20$ ejercicios en cada una de las $12$ secciones, tienes dominados los dos temas completos (Matemática Financiera y Álgebra/Ecuaciones/Sistemas/Inecuaciones) y estás lista para tu examen.
+\end{cuadrosolucion}
+
+\fi
+\end{document}

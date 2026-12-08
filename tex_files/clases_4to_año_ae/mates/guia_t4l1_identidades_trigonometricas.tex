@@ -1,0 +1,820 @@
+% ============================================================
+%  GUÍA TEMÁTICA — T4L1
+%  IDENTIDADES TRIGONOMÉTRICAS Y SUMA Y DIFERENCIA DE ÁNGULOS
+%  Curso: 4to Año — Matemática (Maturín)
+%  Autor: Ing. Gabriel Astudillo
+%  Fuente de las clases: apuntes del 24/11, 25/11 y 26/11 de 2026
+%  Evaluación pautada: Examen (20 %) — 04/12/2026
+%
+%  CONTENIDO (4 secciones · 30 ejercicios por sección = 120 total)
+%    §1 Identidades trigonométricas fundamentales (1–30)
+%    §2 Técnicas algebraicas en demostración de identidades (1–30)
+%    §3 Suma y diferencia de ángulos: valores exactos (1–30)
+%    §4 Identidades con ángulos compuestos y nivel examen (1–30)
+%    Clave de respuestas comentada (dentro de \ifmwclaves ... \fi)
+%
+%  Compilar desde la raíz del repo:
+%    ./compile_all.sh guia_t4l1_identidades_trigonometricas
+% ============================================================
+
+\documentclass[12pt, letterpaper]{article}
+
+% ── Paquetes ─────────────────────────────────────────────────
+\usepackage{mathwizards-guia}
+\mwguia{Guía Temática — T4L1}{Ing. Gabriel Astudillo $\cdot$ 4to Año — Matemática}
+\providecommand{\sen}{\sin}
+\newcommand{\pc}{\text{\%}}
+\setlength{\emergencystretch}{2em}
+
+% ── Estrellas con espaciado uniforme ─────────────────────────
+\newcommand{\ejF}{\facil{}\hspace{0.75em}}
+\newcommand{\ejM}{\medio{}\hspace{0.75em}}
+\newcommand{\ejD}{\dificil{}\hspace{0.75em}}
+\newcommand{\ejMD}{\muyDificil{}\hspace{0.75em}}
+
+% ============================================================
+%  MACROS DE APOYO VISUAL (TikZ)
+% ============================================================
+
+% ── Triángulo pitagórico en la circunferencia unitaria ───────
+\newcommand{\mwtriangulopitagorico}{%
+\begin{tikzpicture}[scale=2.15, baseline=(current bounding box.center), line join=round]
+  \draw[gray!50, -{Stealth}] (-0.28,0) -- (1.28,0) node[below right, font=\scriptsize, gray] {$x$};
+  \draw[gray!50, -{Stealth}] (0,-0.22) -- (0,1.22) node[above left, font=\scriptsize, gray] {$y$};
+  \draw[gray!40, thick] (1,0) arc (0:90:1);
+  \coordinate (P) at (52:1);
+  \coordinate (H) at ({cos(52)},0);
+  \fill[mwprimario!8] (0,0) -- (H) -- (P) -- cycle;
+  \draw[very thick, mwprimario] (0,0) -- (P) node[midway, above left, font=\scriptsize] {$r=1$};
+  \draw[very thick, mwnaranja] (0,0) -- (H) node[midway, below, font=\scriptsize] {$\cos x$};
+  \draw[very thick, mwmagenta] (H) -- (P) node[midway, right, font=\scriptsize] {$\sen x$};
+  \draw[mwgrisoscuro] ({cos(52)-0.08},0) -- ({cos(52)-0.08},0.08) -- ({cos(52)},0.08);
+  \draw[mwprimario, thick] (0.26,0) arc (0:52:0.26);
+  \node[mwprimario, font=\scriptsize] at (26:0.38) {$x$};
+  \filldraw[mwprimario] (P) circle (1.2pt) node[above right, font=\scriptsize] {$P(\cos x,\sen x)$};
+  \filldraw (0,0) circle (1.1pt) node[below left, font=\scriptsize] {$O$};
+\end{tikzpicture}}
+
+% ── Flujo metodológico de 4 pasos para verificar identidades ─
+\newcommand{\mwflujoidentidades}{%
+\begin{tikzpicture}[scale=0.84, >=Stealth, node distance=0.35cm, every node/.style={font=\scriptsize}]
+  \node[draw=mwprimario, fill=mwprimario!10, rounded corners=4pt, inner sep=4.5pt, align=center] (p1)
+    {\textbf{1. Elegir un lado}\\el más complejo};
+  \node[draw=mwnaranja, fill=mwnaranja!10, rounded corners=4pt, inner sep=4.5pt, align=center, right=0.36cm of p1] (p2)
+    {\textbf{2. Pasar a $\sen$ y $\cos$}\\cociente y recíprocas};
+  \node[draw=mwmagenta, fill=mwmagenta!10, rounded corners=4pt, inner sep=4.5pt, align=center, right=0.36cm of p2] (p3)
+    {\textbf{3. Álgebra y pitagórica}\\factorizar, conjugada, doble C};
+  \node[draw=mwvioleta, fill=mwvioleta!10, rounded corners=4pt, inner sep=4.5pt, align=center, right=0.36cm of p3] (p4)
+    {\textbf{4. Llegar al objetivo}\\sin cruzar el signo $=$};
+
+  \draw[->, thick, mwprimario] (p1) -- (p2);
+  \draw[->, thick, mwnaranja] (p2) -- (p3);
+  \draw[->, thick, mwmagenta] (p3) -- (p4);
+\end{tikzpicture}}
+
+% ── Suma de ángulos en la circunferencia unitaria ────────────
+\newcommand{\mwsumangulos}{%
+\begin{tikzpicture}[scale=2.05, baseline=(current bounding box.center), line join=round]
+  \draw[gray!50, -{Stealth}] (-0.28,0) -- (1.34,0) node[below right, font=\scriptsize, gray] {$x$};
+  \draw[gray!50, -{Stealth}] (0,-0.20) -- (0,1.28) node[above left, font=\scriptsize, gray] {$y$};
+  \draw[gray!45, thick] (1.0,0) arc (0:96:1);
+  \coordinate (A) at (26:1);
+  \coordinate (B) at (68:1);
+  \draw[thick, mwnaranja] (0,0) -- (A);
+  \draw[thick, mwprimario] (0,0) -- (B);
+  \draw[mwnaranja, thick, -{Stealth}] (0.34,0) arc (0:26:0.34);
+  \node[mwnaranja, font=\scriptsize] at (13:0.46) {$\alpha$};
+  \draw[mwmagenta, thick, -{Stealth}] (26:0.56) arc (26:68:0.56);
+  \node[mwmagenta, font=\scriptsize] at (47:0.70) {$\beta$};
+  \draw[mwprimario, thick, -{Stealth}] (1.10,0) arc (0:68:1.10);
+  \node[mwprimario, font=\scriptsize, fill=white, inner sep=1pt] at (36:1.25) {$\alpha+\beta$};
+  \draw[dashed, mwnaranja] (A) -- ({cos(26)},0);
+  \draw[dashed, mwprimario] (B) -- ({cos(68)},0);
+  \filldraw[mwnaranja] (A) circle (1.2pt) node[right, font=\scriptsize] {$P_\alpha$};
+  \filldraw[mwprimario] (B) circle (1.2pt) node[above right, font=\scriptsize] {$P_{\alpha+\beta}(\cos(\alpha+\beta),\sen(\alpha+\beta))$};
+  \filldraw (0,0) circle (1.1pt) node[below left, font=\scriptsize] {$O$};
+\end{tikzpicture}}
+
+\begin{document}
+% ============================================================
+
+% ── Portada / Título ─────────────────────────────────────────
+\mwportada{Guía Temática — T4L1}{Identidades Trigonométricas y Suma y Diferencia de Ángulos}{Transformar con método, demostrar con rigor y calcular valores exactos}
+
+\vspace{4pt}
+\begin{cuadroinfo}
+  \small
+  \textbf{Presentación:} En la guía anterior (T3L1) estudiaste la circunferencia trigonométrica, los signos por cuadrante y la reducción al primer cuadrante; ahora usarás esas bases para \textbf{demostrar identidades trigonométricas} y calcular razones de \textbf{ángulos compuestos} ($\alpha \pm \beta$).
+  \\[4pt]
+  \textbf{Organización:} la guía se divide en \textbf{4 secciones temáticas}. Cada una incluye el marco teórico, modelos resueltos paso a paso, advertencias sobre errores frecuentes de examen y \textbf{30 ejercicios propuestos} ($120$ ejercicios en total). Al final se incluye la \textbf{Clave de Respuestas Comentada} para comprobar tu procedimiento.
+  \\[4pt]
+  \textbf{Nivel de Dificultad:}\quad
+  \facil{}\hspace{0.45em}Básico / Directo \quad
+  \medio{}\hspace{0.45em}Intermedio \quad
+  \dificil{}\hspace{0.45em}Desafiante \quad
+  \muyDificil{}\hspace{0.45em}Nivel Examen / Reto
+\end{cuadroinfo}
+
+\vspace{4pt}
+\noindent\textbf{Tabla de referencia rápida — Ángulos notables} (debes dominarlos sin calculadora):\par\nobreak
+\vspace{2pt}\nobreak
+\begin{center}
+  \small
+  \setlength{\tabcolsep}{9pt}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    \textbf{Ángulo} & $0^\circ$ ($0$) & $30^\circ$ ($\frac{\pi}{6}$) & $45^\circ$ ($\frac{\pi}{4}$) & $60^\circ$ ($\frac{\pi}{3}$) & $90^\circ$ ($\frac{\pi}{2}$) \\
+    \midrule
+    $\sen\alpha$ & $0$ & $\dfrac{1}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{\sqrt{3}}{2}$ & $1$ \\[6pt]
+    $\cos\alpha$ & $1$ & $\dfrac{\sqrt{3}}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{1}{2}$ & $0$ \\[6pt]
+    $\tan\alpha$ & $0$ & $\dfrac{\sqrt{3}}{3}$ & $1$ & $\sqrt{3}$ & Indefinido \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\vspace{2pt}
+\noindent\footnotesize\emph{Nota de notación:} en esta guía escribimos $\tan(x)$ y $\cot(x)$; en algunos apuntes y textos escolares aparecen también como $\operatorname{tg}(x)$ y $\operatorname{ctg}(x)$, respectivamente. Significan exactamente lo mismo.
+
+\newpage
+% ============================================================
+\section{Identidades Trigonométricas Fundamentales}
+% ============================================================
+
+\subsection{Definición, familias de identidades y metodología}
+
+\begin{cuadroteoria}[nobreak=true]
+  \textbf{¿Qué es una identidad trigonométrica?} Es una igualdad entre dos expresiones trigonométricas que se cumple para \textbf{todos} los valores del ángulo $x$ en los que ambas expresiones están definidas (a diferencia de una ecuación, que solo se cumple para ciertos valores particulares).\\[4pt]
+  \textbf{Verificar o demostrar} una identidad consiste en transformar \textbf{un solo lado} de la igualdad —por lo general el más complejo— mediante identidades conocidas y operaciones algebraicas válidas, hasta obtener exactamente la expresión del otro lado.
+\end{cuadroteoria}
+
+\begin{center}
+  \mwtriangulopitagorico
+\end{center}
+
+\begin{cuadroteoria}[nobreak=true]
+  \textbf{Las tres familias de identidades fundamentales:}
+  \begin{itemize}[leftmargin=*, nosep, topsep=3pt]
+    \item \textbf{Identidades de cociente:}
+      \[
+        \tan(x) = \frac{\sen(x)}{\cos(x)}
+        \qquad\text{y}\qquad
+        \cot(x) = \frac{\cos(x)}{\sen(x)}
+      \]
+    \item \textbf{Identidades recíprocas:}
+      \[
+        \csc(x) = \frac{1}{\sen(x)}, \qquad
+        \sec(x) = \frac{1}{\cos(x)}, \qquad
+        \cot(x) = \frac{1}{\tan(x)}
+      \]
+    \item \textbf{Identidades pitagóricas} (y sus despejes más usados):
+      \begin{align*}
+        \textbf{a)}\ \sen^2(x) + \cos^2(x) &= 1
+          &&\Longrightarrow\quad \sen^2(x) = 1 - \cos^2(x), \quad \cos^2(x) = 1 - \sen^2(x) \\
+        \textbf{b)}\ 1 + \tan^2(x) &= \sec^2(x)
+          &&\Longrightarrow\quad \tan^2(x) = \sec^2(x) - 1, \quad \sec^2(x) - \tan^2(x) = 1 \\
+        \textbf{c)}\ 1 + \cot^2(x) &= \csc^2(x)
+          &&\Longrightarrow\quad \cot^2(x) = \csc^2(x) - 1, \quad \csc^2(x) - \cot^2(x) = 1
+      \end{align*}
+  \end{itemize}
+\end{cuadroteoria}
+
+\begin{cuadropasos}[nobreak=true]
+  \textbf{Metodología recomendada en clase:}
+  \begin{center}
+    \mwflujoidentidades
+  \end{center}
+  \begin{enumerate}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Trabaja un solo lado a la vez:} elige el lado más cargado o complejo (salvo que ambos lados sean igualmente complejos y convenga simplificarlos por separado hasta un punto común).
+    \item \textbf{Convierte a seno y coseno:} es la vía más segura cuando aparecen mezcladas $\tan$, $\cot$, $\sec$ y $\csc$.
+    \item \textbf{Mira siempre el objetivo:} observa qué funciones quedan en el lado al que quieres llegar para decidir qué sustitución conviene.
+  \end{enumerate}
+\end{cuadropasos}
+
+\begin{cuadroadvertencia}[nobreak=true]
+  \textbf{Dos fallos que restan puntos en el examen:}
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{«Pasar términos» de un lado al otro del signo $=$:} en una demostración \emph{no} sabes todavía si ambos lados son iguales; si despejas cruzado o pasas sumandos al otro miembro, asumes lo que debías probar.
+    \item \textbf{Omitir el argumento $(x)$:} nunca escribas $\csc = \frac{1}{\sen(x)}$ o $\sec = \frac{1}{\cos(x)}$. Toda función trigonométrica necesita su ángulo: $\csc(x)$, $\sec(x)$.
+  \end{itemize}
+\end{cuadroadvertencia}
+
+\subsection{Ejemplos resueltos}
+
+\noindent\textbf{Modelo R1 (Ejemplo 1 de Clase 1 — identidad recíproca).} Demuestre que $\cot(x) = \dfrac{1}{\tan(x)}$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Partimos del lado derecho, sustituimos $\tan(x) = \dfrac{\sen(x)}{\cos(x)}$ y aplicamos división de fracciones (\emph{doble C}):
+  \[
+    \frac{1}{\tan(x)}
+    = \frac{\dfrac{1}{1}}{\dfrac{\sen(x)}{\cos(x)}}
+    = \frac{\cos(x)}{\sen(x)}
+    = \cot(x)
+    \quad\Longrightarrow\quad
+    \cot(x) = \cot(x).
+  \]
+\end{cuadrosolucion}
+
+\medskip
+\noindent\textbf{Modelo R2 (Conversión a seno y coseno).} Demuestre que $\sec(x) - \cos(x) = \sen(x)\tan(x)$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Partimos del lado izquierdo porque tiene una resta con recíproca:
+  \[
+    \sec(x) - \cos(x)
+    = \frac{1}{\cos(x)} - \cos(x)
+    = \frac{1 - \cos^2(x)}{\cos(x)}
+    = \frac{\sen^2(x)}{\cos(x)}
+    = \sen(x)\cdot\frac{\sen(x)}{\cos(x)}
+    = \sen(x)\tan(x).
+  \]
+\end{cuadrosolucion}
+
+\medskip
+\noindent\textbf{Modelo R3 (Suma de tangente y cotangente).} Demuestre que $\tan(x) + \cot(x) = \sec(x)\csc(x)$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Pasamos el lado izquierdo a seno y coseno, sumamos con común denominador y aplicamos la pitagórica $\sen^2(x)+\cos^2(x)=1$:
+  \[
+    \tan(x) + \cot(x)
+    = \frac{\sen(x)}{\cos(x)} + \frac{\cos(x)}{\sen(x)}
+    = \frac{\sen^2(x) + \cos^2(x)}{\cos(x)\sen(x)}
+    = \frac{1}{\cos(x)}\cdot\frac{1}{\sen(x)}
+    = \sec(x)\csc(x).
+  \]
+\end{cuadrosolucion}
+
+\newpage
+\subsection{Ejercicios propuestos — Sección 1 (30 ejercicios)}
+
+\noindent Simplifique las expresiones (1--3), demuestre cada identidad trabajando un solo lado (4--29) y resuelva el análisis crítico (30).
+
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=*, itemsep=3pt]
+  \item \ejF Simplifica: $\tan x \cdot \cos x$.
+  \item \ejF Simplifica: $\cot x \cdot \sen x$.
+  \item \ejF Simplifica: $\sec x \cdot \cos x + \csc x \cdot \sen x$.
+  \item \ejF $\dfrac{\sen x}{\csc x} = \sen^2 x$
+  \item \ejF $\dfrac{\cos x}{\sec x} = \cos^2 x$
+  \item \ejF $\tan x \cdot \cot x = 1$
+  \item \ejF $\dfrac{\sec x}{\tan x} = \csc x$
+  \item \ejF $\dfrac{\csc x}{\cot x} = \sec x$
+  \item \ejF $\dfrac{\tan x}{\sec x} = \sen x$
+  \item \ejF $\dfrac{\cot x}{\csc x} = \cos x$
+  \item \ejM $\sec x - \cos x = \sen x \tan x$
+  \item \ejM $\csc x - \sen x = \cos x \cot x$
+  \item \ejM $\cos^2 x (1 + \tan^2 x) = 1$
+  \item \ejM $\sen^2 x (1 + \cot^2 x) = 1$
+  \item \ejM $\dfrac{1 - \cos^2 x}{\sen x} = \sen x$
+  \item \ejM $\dfrac{1 - \sen^2 x}{\cos^2 x} = 1$
+  \item \ejM $\sec^2 x - \tan^2 x = \sen^2 x + \cos^2 x$
+  \item \ejM $\csc^2 x - \cot^2 x = \sec^2 x - \tan^2 x$
+  \item \ejM $\dfrac{1}{\sec^2 x} + \dfrac{1}{\csc^2 x} = 1$
+  \item \ejM $\tan x + \cot x = \sec x \csc x$
+\end{enumerate}
+\end{multicols}
+\vspace{-4pt}
+\begin{enumerate}[leftmargin=*, start=21, itemsep=3pt]
+  \item \ejD Demuestra: $\tan^2 x \cos^2 x + \cot^2 x \sen^2 x = 1$.
+  \item \ejD Demuestra: $(\sen x + \cos x)^2 = 1 + 2\sen x \cos x$.
+  \item \ejD Demuestra: $(\sen x - \cos x)^2 + 2\sen x \cos x = 1$.
+  \item \ejD Demuestra: $(\tan x + \cot x)\sen x \cos x = 1$.
+  \item \ejD Demuestra: $\dfrac{\sec x}{\csc x} + \dfrac{\sen x}{\cos x} = 2\tan x$.
+  \item \ejD Demuestra: $\sec^2 x + \csc^2 x = \sec^2 x \csc^2 x$.
+  \item \ejMD Demuestra: $\dfrac{\tan^2 x}{1 + \tan^2 x} = \sen^2 x$.
+  \item \ejMD Demuestra: $\dfrac{\cot^2 x}{1 + \cot^2 x} = \cos^2 x$.
+  \item \ejMD Demuestra: $(\sec x - \tan x)(\sec x + \tan x) = \sen^2 x + \cos^2 x$.
+  \item \ejMD \textbf{Análisis crítico:} Un estudiante escribió primero $\sec = \frac{1}{\cos(x)}$, y luego para demostrar $\tan^2 x + 1 = \sec^2 x$ restó $\sec^2 x$ en ambos miembros escribiendo $\tan^2 x + 1 - \sec^2 x = 0$ sin justificar. Señala los \textbf{dos errores} (de notación y de método) y redacta la demostración correcta trabajando un solo lado.
+\end{enumerate}
+
+\newpage
+% ============================================================
+\section{Técnicas Algebraicas en Demostración de Identidades}
+% ============================================================
+
+\subsection{Factorización, fracciones y multiplicación por la conjugada}
+
+\begin{cuadropasos}[nobreak=true]
+  \small
+  \textbf{Cuatro herramientas algebraicas decisivas:}
+  \begin{enumerate}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Diferencia de cuadrados:} $a^2 - b^2 = (a - b)(a + b)$. Permite factorizar:
+      $1 - \cos^2 x = (1 - \cos x)(1 + \cos x)$ \quad y \quad $\sec^4 x - \tan^4 x = (\sec^2 x - \tan^2 x)(\sec^2 x + \tan^2 x)$.
+    \item \textbf{Factor común y productos notables:} sacar el factor repetido o desarrollar $(a \pm b)^2 = a^2 \pm 2ab + b^2$.
+    \item \textbf{Común denominador y doble C:} al sumar fracciones $\frac{A}{B} \pm \frac{C}{D} = \frac{AD \pm BC}{BD}$, o al dividir fracciones compuestas.
+    \item \textbf{Multiplicación por la conjugada:} cuando aparece $1 \pm \sen x$ o $1 \pm \cos x$ en el denominador (o numerador), multiplicar arriba y abajo por su conjugada crea $1 - \sen^2 x = \cos^2 x$ o $1 - \cos^2 x = \sen^2 x$.
+  \end{enumerate}
+\end{cuadropasos}
+
+\begin{cuadroextra}[nobreak=true]
+  \small
+  \textbf{Identidad de suma de cubos (útil para potencias sextas):}
+  $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$ \quad y \quad $a^2 + b^2 = (a + b)^2 - 2ab$.
+  Si tomas $a = \sen^2 x$ y $b = \cos^2 x$, resulta $a + b = 1$ de inmediato.
+\end{cuadroextra}
+
+\subsection{Ejemplos resueltos}
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Modelo R1 (Ejercicio 2 de Clase 2 — completado).} Demuestre que $(1 - \sen^2 x)(1 + \tan^2 x) = 1$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Usamos $\cos^2 x = 1 - \sen^2 x$ y $\tan^2 x = \dfrac{\sen^2 x}{\cos^2 x}$ sobre el lado izquierdo:
+  \[
+    (1 - \sen^2 x)(1 + \tan^2 x)
+    = \cos^2 x \left(1 + \frac{\sen^2 x}{\cos^2 x}\right)
+    = \cos^2 x \left(\frac{\cos^2 x + \sen^2 x}{\cos^2 x}\right)
+    = \cos^2 x + \sen^2 x
+    = 1.
+  \]
+  Así queda demostrado que $1 = 1$.
+\end{cuadrosolucion}
+\end{minipage}
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Modelo R2 (Común denominador).} Demuestre que $\dfrac{\cos x}{1 + \sen x} + \tan x = \sec x$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Pasamos $\tan x$ a $\frac{\sen x}{\cos x}$ y sumamos con común denominador $(1 + \sen x)\cos x$:
+  \begin{align*}
+    \frac{\cos x}{1 + \sen x} + \frac{\sen x}{\cos x}
+    &= \frac{\cos^2 x + \sen x(1 + \sen x)}{(1 + \sen x)\cos x}
+     = \frac{(\cos^2 x + \sen^2 x) + \sen x}{(1 + \sen x)\cos x} \\
+    &= \frac{1 + \sen x}{(1 + \sen x)\cos x}
+     = \frac{1}{\cos x} = \sec x.
+  \end{align*}
+\end{cuadrosolucion}
+\end{minipage}
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Modelo R3 (Multiplicación por la conjugada).} Demuestre que $\dfrac{1 - \cos x}{\sen x} = \dfrac{\sen x}{1 + \cos x}$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Multiplicamos numerador y denominador del lado izquierdo por la conjugada $(1 + \cos x)$:
+  \[
+    \frac{1 - \cos x}{\sen x}\cdot\frac{1 + \cos x}{1 + \cos x}
+    = \frac{1 - \cos^2 x}{\sen x(1 + \cos x)}
+    = \frac{\sen^2 x}{\sen x(1 + \cos x)}
+    = \frac{\sen x}{1 + \cos x}.
+  \]
+\end{cuadrosolucion}
+\end{minipage}
+
+\newpage
+\subsection{Ejercicios propuestos — Sección 2 (30 ejercicios)}
+
+\noindent Demuestre cada identidad aplicando factorización, común denominador, doble C o conjugada según corresponda.
+
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=*, itemsep=3pt]
+  \item \ejF $(1 - \cos x)(1 + \cos x) = \sen^2 x$
+  \item \ejF $(1 - \sen x)(1 + \sen x) = \cos^2 x$
+  \item \ejF $(\csc x - 1)(\csc x + 1) = \cot^2 x$
+  \item \ejF $(\sec x - 1)(\sec x + 1) = \tan^2 x$
+  \item \ejF $\dfrac{1 - \cos^2 x}{1 - \cos x} = 1 + \cos x$
+  \item \ejF $\dfrac{1 - \sen^2 x}{1 + \sen x} = 1 - \sen x$
+  \item \ejF $\sen x (\csc x - \sen x) = \cos^2 x$
+  \item \ejF $\cos x (\sec x - \cos x) = \sen^2 x$
+  \item \ejM $\dfrac{\sen x}{\csc x} + \dfrac{\cos x}{\sec x} = 1$
+  \item \ejM $\dfrac{1}{\tan x + \cot x} = \sen x \cos x$
+  \item \ejM $\dfrac{\tan x}{1 + \tan^2 x} = \sen x \cos x$
+  \item \ejM $\dfrac{\cos x}{1 + \sen x} + \tan x = \sec x$
+  \item \ejM $\dfrac{\sen x}{1 + \cos x} + \cot x = \csc x$
+  \item \ejM $\dfrac{1}{1 - \sen x} + \dfrac{1}{1 + \sen x} = 2\sec^2 x$
+  \item \ejM $\dfrac{1}{1 - \cos x} + \dfrac{1}{1 + \cos x} = 2\csc^2 x$
+  \item \ejM $\dfrac{\tan x - \cot x}{\sen x \cos x} = \sec^2 x - \csc^2 x$
+  \item \ejM $\dfrac{\sec x - \cos x}{\tan x} = \sen x$
+  \item \ejM $\dfrac{\csc x - \sen x}{\cot x} = \cos x$
+\end{enumerate}
+\end{multicols}
+\vspace{-4pt}
+\begin{enumerate}[leftmargin=*, start=19, itemsep=3pt]
+  \item \ejD $\dfrac{\sen x}{1 - \cos x} = \csc x + \cot x$ \quad \emph{(sugerencia: usa la conjugada)}
+  \item \ejD $\dfrac{\cos x}{1 - \sen x} = \sec x + \tan x$ \quad \emph{(sugerencia: usa la conjugada)}
+  \item \ejD $\dfrac{1 - \sen x}{\cos x} = \dfrac{\cos x}{1 + \sen x}$
+  \item \ejD $\dfrac{1 + \cos x}{\sen x} = \dfrac{\sen x}{1 - \cos x}$
+  \item \ejD $(\sec x - \tan x)^2 = \dfrac{1 - \sen x}{1 + \sen x}$
+  \item \ejD $(\csc x - \cot x)^2 = \dfrac{1 - \cos x}{1 + \cos x}$
+  \item \ejD $\dfrac{\tan x + \sec x - 1}{\tan x - \sec x + 1} = \tan x + \sec x$
+  \item \ejMD $\cos^4 x - \sen^4 x = \cos^2 x - \sen^2 x$
+  \item \ejMD $\sec^4 x - \tan^4 x = 1 + 2\tan^2 x$
+  \item \ejMD $\sen^6 x + \cos^6 x = 1 - 3\sen^2 x \cos^2 x$
+  \item \ejMD $\dfrac{\tan x}{1 - \cot x} + \dfrac{\cot x}{1 - \tan x} = 1 + \sec x \csc x$
+  \item \ejMD $\sqrt{\dfrac{1 + \sen x}{1 - \sen x}} = \sec x + \tan x$ \quad \emph{(para $-\frac{\pi}{2} < x < \frac{\pi}{2}$, donde $\cos x > 0$)}
+\end{enumerate}
+
+\newpage
+% ============================================================
+\section{Suma y Diferencia de Ángulos ($\alpha \pm \beta$)}
+% ============================================================
+
+\subsection{Concepto geométrico y cuadro resumen de fórmulas}
+
+\begin{cuadroteoria}[nobreak=true]
+  \textbf{Concepto:} las fórmulas de suma y diferencia de ángulos permiten expresar las razones trigonométricas de ángulos compuestos ($\alpha + \beta$ y $\alpha - \beta$) en función de las razones trigonométricas de los ángulos individuales ($\alpha$ y $\beta$). Estas relaciones se deducen geométricamente sobre la circunferencia trigonométrica de radio $1$ centrada en $(0,0)$.
+\end{cuadroteoria}
+
+\begin{center}
+  \mwsumangulos
+\end{center}
+
+\begin{center}
+  \small
+  \setlength{\tabcolsep}{10pt}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Función} & \textbf{Suma ($\alpha + \beta$)} & \textbf{Diferencia ($\alpha - \beta$)} \\
+    \midrule
+    \textbf{Seno}     & $\sen(\alpha + \beta) = \sen\alpha\cos\beta + \cos\alpha\sen\beta$ & $\sen(\alpha - \beta) = \sen\alpha\cos\beta - \cos\alpha\sen\beta$ \\[8pt]
+    \textbf{Coseno}   & $\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sen\alpha\sen\beta$ & $\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sen\alpha\sen\beta$ \\[8pt]
+    \textbf{Tangente} & $\tan(\alpha + \beta) = \dfrac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta}$ & $\tan(\alpha - \beta) = \dfrac{\tan\alpha - \tan\beta}{1 + \tan\alpha\tan\beta}$ \\[8pt]
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\begin{cuadroadvertencia}[nobreak=true]
+  \textbf{Tres errores que cuestan el examen:}
+  \begin{enumerate}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Distribuir la función:} $\sen(\alpha+\beta) \neq \sen\alpha + \sen\beta$ y $\cos(\alpha+\beta) \neq \cos\alpha + \cos\beta$. Por ejemplo, $\sen(30^\circ + 60^\circ) = \sen 90^\circ = 1$, mientras que $\sen 30^\circ + \sen 60^\circ = \frac{1+\sqrt{3}}{2} \approx 1{,}366$.
+    \item \textbf{Olvidar el signo opuesto del coseno:} en $\cos(\alpha + \beta)$ va un signo \textbf{menos} ($-$); en $\cos(\alpha - \beta)$ va un signo \textbf{más} ($+$).
+    \item \textbf{Omitir el radical al sumar fracciones:} $\frac{\sqrt{3}}{3} + \sqrt{3} = \frac{\sqrt{3} + 3\sqrt{3}}{3} = \frac{4\sqrt{3}}{3}$, \textbf{nunca} $\frac{4}{3}$.
+  \end{enumerate}
+\end{cuadroadvertencia}
+
+\subsection{Ejemplos resueltos}
+
+\noindent\textbf{Modelo R1 (Clase 2 — comprobación con $\alpha = 30^\circ$, $\beta = 60^\circ$).} Calcule $\sen(30^\circ + 60^\circ)$, $\cos(30^\circ + 60^\circ)$ y $\tan(30^\circ + 60^\circ)$ mediante las fórmulas de suma.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \begin{itemize}[leftmargin=*, nosep, topsep=2pt]
+    \item \textbf{Seno:}
+      $\sen(30^\circ + 60^\circ) = \sen 30^\circ \cos 60^\circ + \cos 30^\circ \sen 60^\circ = \frac{1}{2}\cdot\frac{1}{2} + \frac{\sqrt{3}}{2}\cdot\frac{\sqrt{3}}{2} = \frac{1}{4} + \frac{3}{4} = \boxed{1}$.
+    \item \textbf{Coseno:}
+      $\cos(30^\circ + 60^\circ) = \cos 30^\circ \cos 60^\circ - \sen 30^\circ \sen 60^\circ = \frac{\sqrt{3}}{2}\cdot\frac{1}{2} - \frac{1}{2}\cdot\frac{\sqrt{3}}{2} = \frac{\sqrt{3}}{4} - \frac{\sqrt{3}}{4} = \boxed{0}$.
+    \item \textbf{Tangente:}
+      $\tan(30^\circ + 60^\circ) = \dfrac{\tan 30^\circ + \tan 60^\circ}{1 - \tan 30^\circ\tan 60^\circ} = \dfrac{\frac{\sqrt{3}}{3} + \sqrt{3}}{1 - \frac{\sqrt{3}}{3}\cdot\sqrt{3}} = \dfrac{\frac{4\sqrt{3}}{3}}{1 - 1} = \dfrac{\frac{4\sqrt{3}}{3}}{0} \implies \boxed{\text{Indefinido}}$.
+  \end{itemize}
+\end{cuadrosolucion}
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Modelo R2 (Ejercicio 4 de Clase 3 — completado).} Calcule el valor exacto de $\sen 105^\circ$ descomponiendo $105^\circ = 60^\circ + 45^\circ$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  \[
+    \sen(60^\circ + 45^\circ)
+    = \sen 60^\circ \cos 45^\circ + \cos 60^\circ \sen 45^\circ
+    = \frac{\sqrt{3}}{2}\cdot\frac{\sqrt{2}}{2} + \frac{1}{2}\cdot\frac{\sqrt{2}}{2}
+    = \frac{\sqrt{6}}{4} + \frac{\sqrt{2}}{4}
+    = \boxed{\frac{\sqrt{6} + \sqrt{2}}{4}}.
+  \]
+\end{cuadrosolucion}
+\end{minipage}
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Modelo R3 (Tangente racionalizada).} Calcule el valor exacto de $\tan 75^\circ$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Descomponemos $75^\circ = 45^\circ + 30^\circ$, con $\tan 45^\circ = 1$ y $\tan 30^\circ = \frac{\sqrt{3}}{3}$:
+  \[
+    \tan(45^\circ + 30^\circ)
+    = \frac{1 + \frac{\sqrt{3}}{3}}{1 - 1\cdot\frac{\sqrt{3}}{3}}
+    = \frac{\frac{3 + \sqrt{3}}{3}}{\frac{3 - \sqrt{3}}{3}}
+    = \frac{3 + \sqrt{3}}{3 - \sqrt{3}} \cdot \frac{3 + \sqrt{3}}{3 + \sqrt{3}}
+    = \frac{9 + 6\sqrt{3} + 3}{9 - 3}
+    = \frac{12 + 6\sqrt{3}}{6}
+    = \boxed{2 + \sqrt{3}}.
+  \]
+\end{cuadrosolucion}
+\end{minipage}
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{Modelo R4 (Ángulos en cuadrantes dados).} Si $\sen\alpha = \frac{3}{5}$ ($\alpha$ en el cuadrante I) y $\cos\beta = -\frac{5}{13}$ ($\beta$ en el cuadrante II), halle $\cos(\alpha - \beta)$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Por $\sen^2\theta + \cos^2\theta = 1$ y los signos de cada cuadrante:
+  $\cos\alpha = +\sqrt{1 - \left(\frac{3}{5}\right)^2} = \frac{4}{5}$ (I) \quad y \quad
+  $\sen\beta = +\sqrt{1 - \left(-\frac{5}{13}\right)^2} = \frac{12}{13}$ (II).
+  \[
+    \cos(\alpha - \beta) = \cos\alpha\cos\beta + \sen\alpha\sen\beta
+    = \left(\frac{4}{5}\right)\left(-\frac{5}{13}\right) + \left(\frac{3}{5}\right)\left(\frac{12}{13}\right)
+    = -\frac{20}{65} + \frac{36}{65} = \boxed{\frac{16}{65}}.
+  \]
+\end{cuadrosolucion}
+\end{minipage}
+
+\newpage
+\subsection{Ejercicios propuestos — Sección 3 (30 ejercicios)}
+
+\noindent Calcule valores exactos sin usar calculadora (1--26), resuelva problemas con cuadrantes (27--29) y analice errores (30).
+
+\begin{enumerate}[leftmargin=*, itemsep=1.5pt]
+  \item \ejF Calcula $\sen(45^\circ + 45^\circ)$ usando la fórmula de suma y comprueba que coincide con $\sen 90^\circ$.
+  \item \ejF Calcula $\cos(60^\circ - 30^\circ)$ usando la fórmula de resta y comprueba que coincide con $\cos 30^\circ$.
+  \item \ejF Calcula $\tan(45^\circ + 45^\circ)$ mediante la fórmula de suma de tangentes y explica por qué queda indefinido.
+  \item \ejF Calcula $\sen(90^\circ - 30^\circ)$ aplicando $\sen(\alpha - \beta)$ y verifica que equivale a $\sen 60^\circ$.
+  \item \ejF Calcula $\cos(90^\circ + 30^\circ)$ aplicando $\cos(\alpha + \beta)$ y comprueba que equivale a $\cos 120^\circ = -\frac{1}{2}$.
+  \item \ejF Calcula $\tan(60^\circ - 30^\circ)$ mediante $\tan(\alpha - \beta)$ y verifica que coincide con $\tan 30^\circ = \frac{\sqrt{3}}{3}$.
+  \item \ejM Calcula el valor exacto de $\sen 75^\circ$ descomponiendo $75^\circ = 45^\circ + 30^\circ$.
+  \item \ejM Calcula el valor exacto de $\cos 75^\circ$ usando $75^\circ = 45^\circ + 30^\circ$.
+  \item \ejM Calcula el valor exacto de $\sen 15^\circ$ usando $15^\circ = 45^\circ - 30^\circ$.
+  \item \ejM Calcula el valor exacto de $\cos 15^\circ$ usando $15^\circ = 60^\circ - 45^\circ$.
+  \item \ejM Calcula el valor exacto de $\cos 105^\circ$ usando $105^\circ = 60^\circ + 45^\circ$.
+  \item \ejM Calcula el valor exacto y racionalizado de $\tan 75^\circ$.
+  \item \ejM Calcula el valor exacto y racionalizado de $\tan 105^\circ$.
+  \item \ejM Calcula el valor exacto de $\sen 165^\circ$ usando ángulos notables adecuados (por ejemplo, $120^\circ + 45^\circ$).
+  \item \ejM Calcula el valor exacto de $\cos 195^\circ$ (sugerencia: $195^\circ = 150^\circ + 45^\circ$).
+  \item \ejM Calcula el valor exacto de $\sen 255^\circ$ y de $\cos 285^\circ$ (sugerencia: $255^\circ = 210^\circ + 45^\circ$ y $285^\circ = 240^\circ + 45^\circ$).
+  \item \ejM Calcula el valor exacto de $\sen\left(\dfrac{\pi}{12}\right)$ sabiendo que $\dfrac{\pi}{12} = \dfrac{\pi}{3} - \dfrac{\pi}{4}$.
+  \item \ejM Calcula el valor exacto de $\cos\left(\dfrac{5\pi}{12}\right)$ usando $\dfrac{5\pi}{12} = \dfrac{\pi}{4} + \dfrac{\pi}{6}$.
+  \item \ejD Calcula el valor exacto y racionalizado de $\tan\left(\dfrac{7\pi}{12}\right)$ usando $\dfrac{7\pi}{12} = \dfrac{\pi}{3} + \dfrac{\pi}{4}$.
+  \item \ejD Calcula el valor exacto de $\sen\left(\dfrac{11\pi}{12}\right)$ y de $\cos\left(\dfrac{13\pi}{12}\right)$.
+  \item \ejD Calcula el valor exacto y racionalizado de $\sec 15^\circ$.
+  \item \ejD Calcula el valor exacto y racionalizado de $\cot 75^\circ$.
+  \item \ejD \textbf{Lectura inversa:} simplifica y halla el valor exacto de $\sen 40^\circ \cos 20^\circ + \cos 40^\circ \sen 20^\circ$.
+  \item \ejD \textbf{Lectura inversa:} simplifica y halla el valor exacto de $\cos 70^\circ \cos 25^\circ + \sen 70^\circ \sen 25^\circ$.
+  \item \ejD \textbf{Lectura inversa:} simplifica y halla el valor exacto de $\sen 110^\circ \cos 50^\circ - \cos 110^\circ \sen 50^\circ$.
+  \item \ejD \textbf{Lectura inversa:} simplifica y halla el valor exacto de $\dfrac{\tan 20^\circ + \tan 25^\circ}{1 - \tan 20^\circ \tan 25^\circ}$.
+  \item \ejMD Si $\sen\alpha = \dfrac{3}{5}$ ($\alpha$ en el cuadrante I) y $\cos\beta = -\dfrac{5}{13}$ ($\beta$ en el cuadrante II), calcula $\sen(\alpha + \beta)$ y $\cos(\alpha - \beta)$.
+  \item \ejMD Si $\tan\alpha = \dfrac{1}{2}$ y $\tan\beta = \dfrac{1}{3}$ (ambos ángulos agudos), calcula $\tan(\alpha + \beta)$ y deduce cuánto mide $\alpha + \beta$.
+  \item \ejMD Si $\cos\alpha = -\dfrac{4}{5}$ ($\alpha$ en el cuadrante III) y $\sen\beta = -\dfrac{8}{17}$ ($\beta$ en el cuadrante IV), calcula $\tan(\alpha - \beta)$.
+  \item \ejMD \textbf{Detección de errores:} Un estudiante escribió $\sen(30^\circ + 45^\circ) = \sen 30^\circ + \sen 45^\circ = \frac{1+\sqrt{2}}{2}$, y en otro ejercicio simplificó $\frac{\sqrt{3}}{3} + \sqrt{3} = \frac{4}{3}$. Explica ambos errores y realiza el cálculo correcto de $\sen 75^\circ$ y de $\frac{\sqrt{3}}{3} + \sqrt{3}$.
+\end{enumerate}
+
+\newpage
+% ============================================================
+\section{Identidades con Ángulos Compuestos y Nivel Examen}
+% ============================================================
+
+\subsection{Estrategia para identidades con $\alpha \pm \beta$}
+
+\begin{cuadropasos}[nobreak=true]
+  \textbf{Cómo demostrar identidades con suma o diferencia de ángulos:}
+  \begin{enumerate}[leftmargin=*, nosep, topsep=3pt]
+    \item \textbf{Expande} $\sen(\alpha\pm\beta)$, $\cos(\alpha\pm\beta)$ o $\tan(\alpha\pm\beta)$ usando la fórmula correspondiente.
+    \item \textbf{Evalúa constantes} si uno de los ángulos es conocido ($\frac{\pi}{2}, \pi, \frac{\pi}{4}, 30^\circ, 60^\circ$): recuerda que $\frac{\pi}{2}\text{ rad} = 90^\circ$ ($\cos 90^\circ = 0$, $\sen 90^\circ = 1$).
+    \item \textbf{Separa fracciones o aplica conjugados:} si el denominador es un producto como $\cos\alpha\cos\beta$, separa cada término del numerador para hacer aparecer $\tan$ o $\cot$; si multiplicas suma por resta, aplica $(a+b)(a-b) = a^2 - b^2$.
+    \item \textbf{Caso particular $\alpha = \beta = x$:} sustituyendo ambos ángulos por $x$ obtienes directamente las identidades del \emph{ángulo doble} ($\sen 2x$, $\cos 2x$, $\tan 2x$).
+  \end{enumerate}
+\end{cuadropasos}
+
+\begin{cuadroadvertencia}[nobreak=true]
+  \textbf{Cuidado al transcribir la fórmula:} al expandir $\sen(\alpha + \beta)$ debes alternar siempre los ángulos: $\sen\alpha\cos\beta + \cos\alpha\sen\beta$. No repitas el mismo término $\sen\alpha\cos\beta$ dos veces ni intercambies los productos del coseno ($\cos\alpha\cos\beta \mp \sen\alpha\sen\beta$).
+\end{cuadroadvertencia}
+
+\subsection{Ejemplos resueltos}
+
+\noindent\textbf{Modelo R1 (Ejercicio 1a de Clase 3 — identidad de cofunción).} Demuestre que $\cos\left(\dfrac{\pi}{2} - x\right) = \sen x$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Aplicamos la fórmula de $\cos(\alpha - \beta)$ con $\alpha = \frac{\pi}{2}$ y $\beta = x$:
+  \[
+    \cos\left(\frac{\pi}{2} - x\right)
+    = \cos\left(\frac{\pi}{2}\right)\cos x + \sen\left(\frac{\pi}{2}\right)\sen x
+    = 0\cdot\cos x + 1\cdot\sen x
+    = \sen x.
+  \]
+\end{cuadrosolucion}
+
+\medskip
+\noindent\textbf{Modelo R2 (Ejercicio 2 de Clase 3).} Demuestre que $\dfrac{\sen(\alpha + \beta)}{\cos\alpha\cos\beta} = \tan\alpha + \tan\beta$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Expandimos $\sen(\alpha+\beta)$ y separamos en dos fracciones sobre $\cos\alpha\cos\beta$:
+  \[
+    \frac{\sen\alpha\cos\beta + \cos\alpha\sen\beta}{\cos\alpha\cos\beta}
+    = \frac{\sen\alpha\cancel{\cos\beta}}{\cos\alpha\cancel{\cos\beta}} + \frac{\cancel{\cos\alpha}\sen\beta}{\cancel{\cos\alpha}\cos\beta}
+    = \tan\alpha + \tan\beta.
+  \]
+\end{cuadrosolucion}
+
+\medskip
+\noindent\textbf{Modelo R3 (Ejercicio 3 de Clase 3).} Demuestre que $\sen(\alpha + \beta)\cdot\sen(\alpha - \beta) = \sen^2\alpha - \sen^2\beta$.
+
+\begin{cuadrosolucion}[nobreak=true]
+  \small
+  Expandimos ambos factores y aplicamos producto de binomios conjugados $(a+b)(a-b) = a^2 - b^2$:
+  \begin{align*}
+    \sen(\alpha+\beta)\sen(\alpha-\beta)
+    &= (\sen\alpha\cos\beta + \cos\alpha\sen\beta)(\sen\alpha\cos\beta - \cos\alpha\sen\beta) \\
+    &= \sen^2\alpha\cos^2\beta - \cos^2\alpha\sen^2\beta \\
+    &= \sen^2\alpha(1 - \sen^2\beta) - (1 - \sen^2\alpha)\sen^2\beta \\
+    &= \sen^2\alpha - \cancel{\sen^2\alpha\sen^2\beta} - \sen^2\beta + \cancel{\sen^2\alpha\sen^2\beta}
+     = \sen^2\alpha - \sen^2\beta.
+  \end{align*}
+\end{cuadrosolucion}
+
+\newpage
+\subsection{Ejercicios propuestos — Sección 4 (30 ejercicios)}
+
+\noindent Demuestre cada identidad expandiendo con las fórmulas de suma y diferencia de ángulos.
+
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=*, itemsep=3pt]
+  \item \ejF $\sen\left(\dfrac{\pi}{2} - x\right) = \cos x$
+  \item \ejF $\sen\left(\dfrac{\pi}{2} + x\right) = \cos x$
+  \item \ejF $\cos\left(\dfrac{\pi}{2} + x\right) = -\sen x$
+  \item \ejF $\sen(\pi - x) = \sen x$
+  \item \ejF $\cos(\pi - x) = -\cos x$
+  \item \ejF $\sen(\pi + x) = -\sen x$
+  \item \ejF $\cos(\pi + x) = -\cos x$
+  \item \ejF $\tan(\pi - x) = -\tan x$
+  \item \ejF $\tan(\pi + x) = \tan x$
+  \item \ejF $\cos(2\pi - x) = \cos x$ \ y \ $\sen(2\pi - x) = -\sen x$
+  \item \ejM $\sen\left(\dfrac{3\pi}{2} - x\right) = -\cos x$
+  \item \ejM $\cos\left(\dfrac{3\pi}{2} + x\right) = \sen x$
+\end{enumerate}
+\end{multicols}
+\vspace{-4pt}
+\begin{enumerate}[leftmargin=*, start=13, itemsep=2.5pt]
+  \item \ejM $\sen(x + 30^\circ) + \cos(x + 60^\circ) = \cos x$
+  \item \ejM $\cos(x - 60^\circ) - \cos(x + 60^\circ) = \sqrt{3}\,\sen x$
+  \item \ejM $\sen\left(x + \dfrac{\pi}{4}\right) + \sen\left(x - \dfrac{\pi}{4}\right) = \sqrt{2}\,\sen x$
+  \item \ejM $\cos\left(x - \dfrac{\pi}{4}\right) - \cos\left(x + \dfrac{\pi}{4}\right) = \sqrt{2}\,\sen x$
+  \item \ejM $\dfrac{\sen(\alpha - \beta)}{\cos\alpha\cos\beta} = \tan\alpha - \tan\beta$
+  \item \ejM $\dfrac{\sen(\alpha + \beta)}{\sen\alpha\sen\beta} = \cot\beta + \cot\alpha$
+  \item \ejM $\dfrac{\cos(\alpha + \beta)}{\cos\alpha\cos\beta} = 1 - \tan\alpha\tan\beta$
+  \item \ejM $\dfrac{\cos(\alpha - \beta)}{\sen\alpha\cos\beta} = \cot\alpha + \tan\beta$
+  \item \ejD $\cos(\alpha + \beta)\cdot\cos(\alpha - \beta) = \cos^2\alpha - \sen^2\beta$
+  \item \ejD $\sen(\alpha + \beta) + \sen(\alpha - \beta) = 2\sen\alpha\cos\beta$
+  \item \ejD $\cos(\alpha - \beta) - \cos(\alpha + \beta) = 2\sen\alpha\sen\beta$
+  \item \ejD $\tan\left(\dfrac{\pi}{4} + x\right) = \dfrac{1 + \tan x}{1 - \tan x}$
+  \item \ejD $\tan\left(\dfrac{\pi}{4} - x\right) = \dfrac{1 - \tan x}{1 + \tan x}$
+  \item \ejMD Deduce, haciendo $\alpha = \beta = x$ en las fórmulas de suma: $\sen(2x) = 2\sen x\cos x$, \quad $\cos(2x) = \cos^2 x - \sen^2 x = 1 - 2\sen^2 x$ \quad y \quad $\tan(2x) = \dfrac{2\tan x}{1 - \tan^2 x}$.
+  \item \ejMD $\dfrac{\sen(\alpha + \beta)}{\sen(\alpha - \beta)} = \dfrac{\tan\alpha + \tan\beta}{\tan\alpha - \tan\beta}$
+  \item \ejMD $\dfrac{\cos(\alpha - \beta)}{\cos(\alpha + \beta)} = \dfrac{1 + \tan\alpha\tan\beta}{1 - \tan\alpha\tan\beta}$
+  \item \ejMD $\tan(\alpha + \beta)\cdot\tan(\alpha - \beta) = \dfrac{\tan^2\alpha - \tan^2\beta}{1 - \tan^2\alpha\tan^2\beta}$
+  \item \ejMD $\dfrac{\sen(x + y)\cos y - \cos(x + y)\sen y}{\cos(x - y)\cos y - \sen(x - y)\sen y} = \tan x$
+\end{enumerate}
+
+% ============================================================
+\ifmwclaves
+\newpage
+\section*{Clave de Respuestas Comentada}
+% ============================================================
+
+\begin{cuadroinfo}
+  \small
+  \textbf{Cómo usar esta clave:} en demostraciones de identidades, revisa el \textbf{lado de partida} y la \textbf{sustitución clave}; puede haber otro camino válido siempre que trabajes un solo lado sin cruzar el signo $=$. En cálculos exactos, comprueba siempre la racionalización y el signo según el cuadrante.
+\end{cuadroinfo}
+
+\subsection*{Sección 1 — Identidades fundamentales (1–30)}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}]
+  \item $\frac{\sen x}{\cos x}\cdot\cos x = \sen x$.
+  \item $\frac{\cos x}{\sen x}\cdot\sen x = \cos x$.
+  \item $\frac{1}{\cos x}\cdot\cos x + \frac{1}{\sen x}\cdot\sen x = 1 + 1 = 2$.
+  \item $\frac{\sen x}{1/\sen x} = \sen^2 x$ (doble C).
+  \item $\frac{\cos x}{1/\cos x} = \cos^2 x$ (doble C).
+  \item $\frac{\sen x}{\cos x}\cdot\frac{\cos x}{\sen x} = 1$.
+  \item $\frac{1/\cos x}{\sen x/\cos x} = \frac{1}{\sen x} = \csc x$.
+  \item $\frac{1/\sen x}{\cos x/\sen x} = \frac{1}{\cos x} = \sec x$.
+  \item $\frac{\sen x/\cos x}{1/\cos x} = \sen x$.
+  \item $\frac{\cos x/\sen x}{1/\sen x} = \cos x$.
+  \item $\frac{1}{\cos x} - \cos x = \frac{1-\cos^2 x}{\cos x} = \frac{\sen^2 x}{\cos x} = \sen x\tan x$.
+  \item $\frac{1}{\sen x} - \sen x = \frac{1-\sen^2 x}{\sen x} = \frac{\cos^2 x}{\sen x} = \cos x\cot x$.
+  \item $\cos^2 x\cdot\sec^2 x = \cos^2 x\cdot\frac{1}{\cos^2 x} = 1$.
+  \item $\sen^2 x\cdot\csc^2 x = \sen^2 x\cdot\frac{1}{\sen^2 x} = 1$.
+  \item $\frac{1-\cos^2 x}{\sen x} = \frac{\sen^2 x}{\sen x} = \sen x$.
+  \item $\frac{1-\sen^2 x}{\cos^2 x} = \frac{\cos^2 x}{\cos^2 x} = 1$.
+  \item $\sec^2 x - \tan^2 x = 1 = \sen^2 x + \cos^2 x$ (ambos lados valen $1$).
+  \item $\csc^2 x - \cot^2 x = 1 = \sec^2 x - \tan^2 x$ (ambos lados valen $1$).
+  \item $\cos^2 x + \sen^2 x = 1$ (por recíprocas: $1/\sec x = \cos x$, $1/\csc x = \sen x$).
+  \item $\frac{\sen x}{\cos x} + \frac{\cos x}{\sen x} = \frac{\sen^2 x+\cos^2 x}{\cos x\sen x} = \frac{1}{\cos x\sen x} = \sec x\csc x$.
+  \item $\frac{\sen^2 x}{\cos^2 x}\cos^2 x + \frac{\cos^2 x}{\sen^2 x}\sen^2 x = \sen^2 x + \cos^2 x = 1$.
+  \item $(\sen x+\cos x)^2 = \sen^2 x + 2\sen x\cos x + \cos^2 x = 1 + 2\sen x\cos x$.
+  \item $(\sen^2 x - 2\sen x\cos x + \cos^2 x) + 2\sen x\cos x = \sen^2 x + \cos^2 x = 1$.
+  \item $\left(\frac{\sen x}{\cos x}+\frac{\cos x}{\sen x}\right)\sen x\cos x = \sen^2 x + \cos^2 x = 1$.
+  \item $\frac{1/\cos x}{1/\sen x} + \tan x = \frac{\sen x}{\cos x} + \tan x = \tan x + \tan x = 2\tan x$.
+  \item $\frac{1}{\cos^2 x} + \frac{1}{\sen^2 x} = \frac{\sen^2 x + \cos^2 x}{\cos^2 x\sen^2 x} = \frac{1}{\cos^2 x\sen^2 x} = \sec^2 x\csc^2 x$.
+  \item $\frac{\tan^2 x}{\sec^2 x} = \frac{\sen^2 x/\cos^2 x}{1/\cos^2 x} = \sen^2 x$.
+  \item $\frac{\cot^2 x}{\csc^2 x} = \frac{\cos^2 x/\sen^2 x}{1/\sen^2 x} = \cos^2 x$.
+  \item $(\sec x-\tan x)(\sec x+\tan x) = \sec^2 x - \tan^2 x = 1 = \sen^2 x + \cos^2 x$.
+  \item \textbf{Errores:} (1) Omitió el argumento $(x)$ en $\sec$ y (2) restó $\sec^2 x$ en ambos lados a la vez. \textbf{Correcto:} $\sec(x)\cos(x) = \frac{1}{\cos(x)}\cos(x)=1$; y $\tan^2 x + 1 = \frac{\sen^2 x}{\cos^2 x} + \frac{\cos^2 x}{\cos^2 x} = \frac{1}{\cos^2 x} = \sec^2 x$.
+\end{enumerate}
+
+\subsection*{Sección 2 — Técnicas algebraicas (1–30)}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}]
+  \item $(1-\cos x)(1+\cos x) = 1-\cos^2 x = \sen^2 x$.
+  \item $(1-\sen x)(1+\sen x) = 1-\sen^2 x = \cos^2 x$.
+  \item $(\csc x-1)(\csc x+1) = \csc^2 x - 1 = \cot^2 x$.
+  \item $(\sec x-1)(\sec x+1) = \sec^2 x - 1 = \tan^2 x$.
+  \item $\frac{(1-\cos x)(1+\cos x)}{1-\cos x} = 1+\cos x$.
+  \item $\frac{(1-\sen x)(1+\sen x)}{1+\sen x} = 1-\sen x$.
+  \item $\sen x\left(\frac{1}{\sen x}-\sen x\right) = 1-\sen^2 x = \cos^2 x$.
+  \item $\cos x\left(\frac{1}{\cos x}-\cos x\right) = 1-\cos^2 x = \sen^2 x$.
+  \item $\sen^2 x + \cos^2 x = 1$.
+  \item $\frac{1}{\frac{\sen x}{\cos x}+\frac{\cos x}{\sen x}} = \frac{1}{\frac{\sen^2 x+\cos^2 x}{\sen x\cos x}} = \sen x\cos x$ (doble C).
+  \item $\frac{\tan x}{\sec^2 x} = \frac{\sen x/\cos x}{1/\cos^2 x} = \sen x\cos x$.
+  \item $\frac{\cos^2 x + \sen x(1+\sen x)}{(1+\sen x)\cos x} = \frac{1+\sen x}{(1+\sen x)\cos x} = \sec x$.
+  \item $\frac{\sen^2 x + \cos x(1+\cos x)}{(1+\cos x)\sen x} = \frac{1+\cos x}{(1+\cos x)\sen x} = \csc x$.
+  \item $\frac{(1+\sen x)+(1-\sen x)}{1-\sen^2 x} = \frac{2}{\cos^2 x} = 2\sec^2 x$.
+  \item $\frac{(1+\cos x)+(1-\cos x)}{1-\cos^2 x} = \frac{2}{\sen^2 x} = 2\csc^2 x$.
+  \item $\frac{\frac{\sen x}{\cos x}-\frac{\cos x}{\sen x}}{\sen x\cos x} = \frac{\sen^2 x-\cos^2 x}{\sen^2 x\cos^2 x} = \frac{1}{\cos^2 x}-\frac{1}{\sen^2 x} = \sec^2 x - \csc^2 x$.
+  \item $\frac{\frac{1}{\cos x}-\cos x}{\sen x/\cos x} = \frac{\frac{1-\cos^2 x}{\cos x}}{\frac{\sen x}{\cos x}} = \frac{\sen^2 x}{\sen x} = \sen x$.
+  \item $\frac{\frac{1}{\sen x}-\sen x}{\cos x/\sen x} = \frac{\cos^2 x}{\cos x} = \cos x$.
+  \item $\frac{\sen x(1+\cos x)}{1-\cos^2 x} = \frac{\sen x(1+\cos x)}{\sen^2 x} = \frac{1+\cos x}{\sen x} = \csc x + \cot x$.
+  \item $\frac{\cos x(1+\sen x)}{1-\sen^2 x} = \frac{1+\sen x}{\cos x} = \sec x + \tan x$.
+  \item $\frac{1-\sen x}{\cos x}\cdot\frac{1+\sen x}{1+\sen x} = \frac{1-\sen^2 x}{\cos x(1+\sen x)} = \frac{\cos x}{1+\sen x}$.
+  \item $\frac{1+\cos x}{\sen x}\cdot\frac{1-\cos x}{1-\cos x} = \frac{1-\cos^2 x}{\sen x(1-\cos x)} = \frac{\sen x}{1-\cos x}$.
+  \item $\left(\frac{1-\sen x}{\cos x}\right)^2 = \frac{(1-\sen x)^2}{1-\sen^2 x} = \frac{(1-\sen x)^2}{(1-\sen x)(1+\sen x)} = \frac{1-\sen x}{1+\sen x}$.
+  \item $\left(\frac{1-\cos x}{\sen x}\right)^2 = \frac{(1-\cos x)^2}{1-\cos^2 x} = \frac{1-\cos x}{1+\cos x}$.
+  \item En el numerador sustituye $1 = \sec^2 x - \tan^2 x$: $(\tan x+\sec x)-(\sec x-\tan x)(\sec x+\tan x) = (\tan x+\sec x)(1-\sec x+\tan x)$; al cancelar con el denominador queda $\tan x + \sec x$.
+  \item $(\cos^2 x-\sen^2 x)(\cos^2 x+\sen^2 x) = (\cos^2 x-\sen^2 x)\cdot 1 = \cos^2 x - \sen^2 x$.
+  \item $(\sec^2 x-\tan^2 x)(\sec^2 x+\tan^2 x) = 1\cdot(1+\tan^2 x+\tan^2 x) = 1 + 2\tan^2 x$.
+  \item $(\sen^2 x+\cos^2 x)(\sen^4 x-\sen^2 x\cos^2 x+\cos^4 x) = 1\cdot\big[(\sen^2 x+\cos^2 x)^2 - 3\sen^2 x\cos^2 x\big] = 1 - 3\sen^2 x\cos^2 x$.
+  \item Pasa a $\sen$ y $\cos$: $\frac{\sen^2 x}{\cos x(\sen x-\cos x)} + \frac{\cos^2 x}{\sen x(\cos x-\sen x)} = \frac{\sen^3 x-\cos^3 x}{\sen x\cos x(\sen x-\cos x)} = \frac{\sen^2 x+\sen x\cos x+\cos^2 x}{\sen x\cos x} = \frac{1+\sen x\cos x}{\sen x\cos x} = \sec x\csc x + 1$.
+  \item Multiplica adentro por $\frac{1+\sen x}{1+\sen x}$: $\sqrt{\frac{(1+\sen x)^2}{1-\sen^2 x}} = \sqrt{\frac{(1+\sen x)^2}{\cos^2 x}} = \frac{1+\sen x}{\cos x} = \sec x + \tan x$ (porque $1+\sen x\ge 0$ y $\cos x>0$ en $(-\frac{\pi}{2},\frac{\pi}{2})$).
+\end{enumerate}
+
+\subsection*{Sección 3 — Suma y diferencia de ángulos (1–30)}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}]
+  \item $\frac{\sqrt{2}}{2}\cdot\frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}\cdot\frac{\sqrt{2}}{2} = \frac{1}{2}+\frac{1}{2} = 1 = \sen 90^\circ$.
+  \item $\frac{1}{2}\cdot\frac{\sqrt{3}}{2} + \frac{\sqrt{3}}{2}\cdot\frac{1}{2} = \frac{\sqrt{3}}{4}+\frac{\sqrt{3}}{4} = \frac{\sqrt{3}}{2} = \cos 30^\circ$.
+  \item $\frac{1+1}{1-1\cdot 1} = \frac{2}{0} \implies \text{Indefinido}$ (la división entre cero no existe, pues $\cos 90^\circ = 0$).
+  \item $\sen 90^\circ\cos 30^\circ - \cos 90^\circ\sen 30^\circ = 1\cdot\frac{\sqrt{3}}{2} - 0\cdot\frac{1}{2} = \frac{\sqrt{3}}{2} = \sen 60^\circ$.
+  \item $\cos 90^\circ\cos 30^\circ - \sen 90^\circ\sen 30^\circ = 0\cdot\frac{\sqrt{3}}{2} - 1\cdot\frac{1}{2} = -\frac{1}{2} = \cos 120^\circ$.
+  \item $\frac{\sqrt{3}-\frac{\sqrt{3}}{3}}{1+\sqrt{3}\cdot\frac{\sqrt{3}}{3}} = \frac{\frac{2\sqrt{3}}{3}}{2} = \frac{\sqrt{3}}{3} = \tan 30^\circ$.
+  \item $\sen(45^\circ+30^\circ) = \frac{\sqrt{2}}{2}\cdot\frac{\sqrt{3}}{2}+\frac{\sqrt{2}}{2}\cdot\frac{1}{2} = \dfrac{\sqrt{6}+\sqrt{2}}{4}$.
+  \item $\cos(45^\circ+30^\circ) = \frac{\sqrt{2}}{2}\cdot\frac{\sqrt{3}}{2}-\frac{\sqrt{2}}{2}\cdot\frac{1}{2} = \dfrac{\sqrt{6}-\sqrt{2}}{4}$.
+  \item $\sen(45^\circ-30^\circ) = \frac{\sqrt{2}}{2}\cdot\frac{\sqrt{3}}{2}-\frac{\sqrt{2}}{2}\cdot\frac{1}{2} = \dfrac{\sqrt{6}-\sqrt{2}}{4}$.
+  \item $\cos(60^\circ-45^\circ) = \frac{1}{2}\cdot\frac{\sqrt{2}}{2}+\frac{\sqrt{3}}{2}\cdot\frac{\sqrt{2}}{2} = \dfrac{\sqrt{6}+\sqrt{2}}{4}$.
+  \item $\cos(60^\circ+45^\circ) = \frac{1}{2}\cdot\frac{\sqrt{2}}{2}-\frac{\sqrt{3}}{2}\cdot\frac{\sqrt{2}}{2} = \dfrac{\sqrt{2}-\sqrt{6}}{4}$.
+  \item $\tan(45^\circ+30^\circ) = \frac{1+\frac{\sqrt{3}}{3}}{1-\frac{\sqrt{3}}{3}} = \frac{3+\sqrt{3}}{3-\sqrt{3}} = 2+\sqrt{3}$.
+  \item $\tan(60^\circ+45^\circ) = \frac{\sqrt{3}+1}{1-\sqrt{3}} = -\frac{\sqrt{3}+1}{\sqrt{3}-1} = -2-\sqrt{3}$.
+  \item $\sen(120^\circ+45^\circ) = \frac{\sqrt{3}}{2}\cdot\frac{\sqrt{2}}{2} + \left(-\frac{1}{2}\right)\frac{\sqrt{2}}{2} = \dfrac{\sqrt{6}-\sqrt{2}}{4}$.
+  \item $\cos(150^\circ+45^\circ) = \left(-\frac{\sqrt{3}}{2}\right)\frac{\sqrt{2}}{2} - \frac{1}{2}\cdot\frac{\sqrt{2}}{2} = -\dfrac{\sqrt{6}+\sqrt{2}}{4}$.
+  \item $\sen 255^\circ = \sen(210^\circ+45^\circ) = \left(-\frac{1}{2}\right)\frac{\sqrt{2}}{2}+\left(-\frac{\sqrt{3}}{2}\right)\frac{\sqrt{2}}{2} = -\dfrac{\sqrt{6}+\sqrt{2}}{4}$; \quad $\cos 285^\circ = \cos(240^\circ+45^\circ) = \left(-\frac{1}{2}\right)\frac{\sqrt{2}}{2}-\left(-\frac{\sqrt{3}}{2}\right)\frac{\sqrt{2}}{2} = \dfrac{\sqrt{6}-\sqrt{2}}{4}$.
+  \item $\sen\left(\frac{\pi}{3}-\frac{\pi}{4}\right) = \frac{\sqrt{3}}{2}\cdot\frac{\sqrt{2}}{2}-\frac{1}{2}\cdot\frac{\sqrt{2}}{2} = \dfrac{\sqrt{6}-\sqrt{2}}{4}$.
+  \item $\cos\left(\frac{\pi}{4}+\frac{\pi}{6}\right) = \frac{\sqrt{2}}{2}\cdot\frac{\sqrt{3}}{2}-\frac{\sqrt{2}}{2}\cdot\frac{1}{2} = \dfrac{\sqrt{6}-\sqrt{2}}{4}$.
+  \item $\tan\left(\frac{\pi}{3}+\frac{\pi}{4}\right) = \frac{\sqrt{3}+1}{1-\sqrt{3}} = -2-\sqrt{3}$.
+  \item $\sen\left(\frac{11\pi}{12}\right) = \sen\left(\frac{2\pi}{3}+\frac{\pi}{4}\right) = \dfrac{\sqrt{6}-\sqrt{2}}{4}$; \quad $\cos\left(\frac{13\pi}{12}\right) = \cos\left(\frac{3\pi}{4}+\frac{\pi}{3}\right) = -\dfrac{\sqrt{6}+\sqrt{2}}{4}$.
+  \item $\sec 15^\circ = \frac{1}{\cos 15^\circ} = \frac{4}{\sqrt{6}+\sqrt{2}}\cdot\frac{\sqrt{6}-\sqrt{2}}{\sqrt{6}-\sqrt{2}} = \sqrt{6}-\sqrt{2}$.
+  \item $\cot 75^\circ = \frac{1}{\tan 75^\circ} = \frac{1}{2+\sqrt{3}}\cdot\frac{2-\sqrt{3}}{2-\sqrt{3}} = 2-\sqrt{3}$.
+  \item $\sen(40^\circ+20^\circ) = \sen 60^\circ = \dfrac{\sqrt{3}}{2}$.
+  \item $\cos(70^\circ-25^\circ) = \cos 45^\circ = \dfrac{\sqrt{2}}{2}$.
+  \item $\sen(110^\circ-50^\circ) = \sen 60^\circ = \dfrac{\sqrt{3}}{2}$.
+  \item $\tan(20^\circ+25^\circ) = \tan 45^\circ = 1$.
+  \item $\cos\alpha = \frac{4}{5}$ (I) y $\sen\beta = \frac{12}{13}$ (II). Entonces $\sen(\alpha+\beta) = \frac{3}{5}\left(-\frac{5}{13}\right) + \frac{4}{5}\left(\frac{12}{13}\right) = \dfrac{33}{65}$, y $\cos(\alpha-\beta) = \frac{4}{5}\left(-\frac{5}{13}\right) + \frac{3}{5}\left(\frac{12}{13}\right) = \dfrac{16}{65}$.
+  \item $\tan(\alpha+\beta) = \frac{\frac{1}{2}+\frac{1}{3}}{1-\frac{1}{6}} = \frac{5/6}{5/6} = 1$. Como $\alpha,\beta$ son agudos positivos y $\tan(\alpha+\beta)=1$, se cumple $\alpha+\beta = 45^\circ$ (o $\frac{\pi}{4}$).
+  \item En III, $\sen\alpha = -\frac{3}{5} \Rightarrow \tan\alpha = \frac{3}{4}$. En IV, $\cos\beta = \frac{15}{17} \Rightarrow \tan\beta = -\frac{8}{15}$. Luego $\tan(\alpha-\beta) = \frac{\frac{3}{4}-\left(-\frac{8}{15}\right)}{1+\frac{3}{4}\left(-\frac{8}{15}\right)} = \frac{77/60}{36/60} = \dfrac{77}{36}$.
+  \item \textbf{Errores:} (1) Distribuyó $\sen$ sobre la suma; (2) omitió $\sqrt{3}$ al sumar fracciones. \textbf{Correcto:} $\sen 75^\circ = \frac{\sqrt{6}+\sqrt{2}}{4}$ y $\frac{\sqrt{3}}{3}+\sqrt{3} = \frac{\sqrt{3}+3\sqrt{3}}{3} = \frac{4\sqrt{3}}{3}$.
+\end{enumerate}
+
+\subsection*{Sección 4 — Identidades con ángulos compuestos (1–30)}
+\begin{enumerate}[leftmargin=*, label=\textbf{\arabic*.}]
+  \item $\sen\frac{\pi}{2}\cos x - \cos\frac{\pi}{2}\sen x = 1\cdot\cos x - 0\cdot\sen x = \cos x$.
+  \item $\sen\frac{\pi}{2}\cos x + \cos\frac{\pi}{2}\sen x = 1\cdot\cos x + 0\cdot\sen x = \cos x$.
+  \item $\cos\frac{\pi}{2}\cos x - \sen\frac{\pi}{2}\sen x = 0\cdot\cos x - 1\cdot\sen x = -\sen x$.
+  \item $\sen\pi\cos x - \cos\pi\sen x = 0\cdot\cos x - (-1)\sen x = \sen x$.
+  \item $\cos\pi\cos x + \sen\pi\sen x = (-1)\cos x + 0\cdot\sen x = -\cos x$.
+  \item $\sen\pi\cos x + \cos\pi\sen x = 0\cdot\cos x + (-1)\sen x = -\sen x$.
+  \item $\cos\pi\cos x - \sen\pi\sen x = (-1)\cos x - 0\cdot\sen x = -\cos x$.
+  \item $\frac{\tan\pi - \tan x}{1 + \tan\pi\tan x} = \frac{0-\tan x}{1+0} = -\tan x$.
+  \item $\frac{\tan\pi + \tan x}{1 - \tan\pi\tan x} = \frac{0+\tan x}{1-0} = \tan x$.
+  \item $\cos 2\pi\cos x + \sen 2\pi\sen x = 1\cdot\cos x + 0 = \cos x$; \quad $\sen 2\pi\cos x - \cos 2\pi\sen x = 0 - 1\cdot\sen x = -\sen x$.
+  \item $\sen\frac{3\pi}{2}\cos x - \cos\frac{3\pi}{2}\sen x = (-1)\cos x - 0 = -\cos x$.
+  \item $\cos\frac{3\pi}{2}\cos x - \sen\frac{3\pi}{2}\sen x = 0\cdot\cos x - (-1)\sen x = \sen x$.
+  \item $(\sen x\frac{\sqrt{3}}{2}+\cos x\frac{1}{2}) + (\cos x\frac{1}{2}-\sen x\frac{\sqrt{3}}{2}) = \cos x$.
+  \item $(\cos x\frac{1}{2}+\sen x\frac{\sqrt{3}}{2}) - (\cos x\frac{1}{2}-\sen x\frac{\sqrt{3}}{2}) = 2\cdot\frac{\sqrt{3}}{2}\sen x = \sqrt{3}\,\sen x$.
+  \item $(\sen x\frac{\sqrt{2}}{2}+\cos x\frac{\sqrt{2}}{2}) + (\sen x\frac{\sqrt{2}}{2}-\cos x\frac{\sqrt{2}}{2}) = \sqrt{2}\,\sen x$.
+  \item $(\cos x\frac{\sqrt{2}}{2}+\sen x\frac{\sqrt{2}}{2}) - (\cos x\frac{\sqrt{2}}{2}-\sen x\frac{\sqrt{2}}{2}) = \sqrt{2}\,\sen x$.
+  \item $\frac{\sen\alpha\cos\beta-\cos\alpha\sen\beta}{\cos\alpha\cos\beta} = \frac{\sen\alpha}{\cos\alpha} - \frac{\sen\beta}{\cos\beta} = \tan\alpha - \tan\beta$.
+  \item $\frac{\sen\alpha\cos\beta+\cos\alpha\sen\beta}{\sen\alpha\sen\beta} = \frac{\cos\beta}{\sen\beta} + \frac{\cos\alpha}{\sen\alpha} = \cot\beta + \cot\alpha$.
+  \item $\frac{\cos\alpha\cos\beta-\sen\alpha\sen\beta}{\cos\alpha\cos\beta} = 1 - \frac{\sen\alpha\sen\beta}{\cos\alpha\cos\beta} = 1 - \tan\alpha\tan\beta$.
+  \item $\frac{\cos\alpha\cos\beta+\sen\alpha\sen\beta}{\sen\alpha\cos\beta} = \frac{\cos\alpha}{\sen\alpha} + \frac{\sen\beta}{\cos\beta} = \cot\alpha + \tan\beta$.
+  \item $(\cos\alpha\cos\beta)^2 - (\sen\alpha\sen\beta)^2 = \cos^2\alpha(1-\sen^2\beta) - (1-\cos^2\alpha)\sen^2\beta = \cos^2\alpha - \sen^2\beta$.
+  \item $(\sen\alpha\cos\beta+\cos\alpha\sen\beta) + (\sen\alpha\cos\beta-\cos\alpha\sen\beta) = 2\sen\alpha\cos\beta$.
+  \item $(\cos\alpha\cos\beta+\sen\alpha\sen\beta) - (\cos\alpha\cos\beta-\sen\alpha\sen\beta) = 2\sen\alpha\sen\beta$.
+  \item $\frac{\tan\frac{\pi}{4}+\tan x}{1-\tan\frac{\pi}{4}\tan x} = \frac{1+\tan x}{1-\tan x}$ (pues $\tan\frac{\pi}{4}=1$).
+  \item $\frac{\tan\frac{\pi}{4}-\tan x}{1+\tan\frac{\pi}{4}\tan x} = \frac{1-\tan x}{1+\tan x}$.
+  \item Con $\alpha=\beta=x$: $\sen(x+x)=\sen x\cos x+\cos x\sen x=2\sen x\cos x$; \ $\cos(x+x)=\cos^2 x-\sen^2 x=(1-\sen^2 x)-\sen^2 x=1-2\sen^2 x$; \ $\tan(x+x)=\frac{\tan x+\tan x}{1-\tan x\tan x}=\frac{2\tan x}{1-\tan^2 x}$.
+  \item Divide numerador y denominador de $\frac{\sen\alpha\cos\beta+\cos\alpha\sen\beta}{\sen\alpha\cos\beta-\cos\alpha\sen\beta}$ entre $\cos\alpha\cos\beta$: resulta $\frac{\tan\alpha+\tan\beta}{\tan\alpha-\tan\beta}$.
+  \item Divide numerador y denominador de $\frac{\cos\alpha\cos\beta+\sen\alpha\sen\beta}{\cos\alpha\cos\beta-\sen\alpha\sen\beta}$ entre $\cos\alpha\cos\beta$: resulta $\frac{1+\tan\alpha\tan\beta}{1-\tan\alpha\tan\beta}$.
+  \item $\frac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}\cdot\frac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta} = \frac{\tan^2\alpha-\tan^2\beta}{1-\tan^2\alpha\tan^2\beta}$ (producto de binomios conjugados).
+  \item Reconoce las fórmulas inversas: el numerador es $\sen\big((x+y)-y\big) = \sen x$ y el denominador es $\cos\big((x-y)+y\big) = \cos x$; su cociente es $\frac{\sen x}{\cos x} = \tan x$.
+\end{enumerate}
+
+\vspace{6pt}
+\begin{cuadroextra}[nobreak=true]
+  \small
+  \textbf{Autoevaluación para el examen del 04/12/2026:} si lograste resolver sin ayuda al menos $24$ de los $30$ ejercicios de cada sección ($96$ de $120$ en total), dominas con holgura tanto la verificación de identidades como las fórmulas de suma y diferencia de ángulos. Antes de entrar al examen, repasa la tabla de ángulos notables y recuerda: \emph{trabaja un solo lado, cuida los signos del coseno y no sueltes los radicales}.
+\end{cuadroextra}
+
+\fi
+
+\end{document}

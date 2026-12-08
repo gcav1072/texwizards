@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T4L1 — Identidades Trigonométricas y Suma de Ángulos · Diapositivas · Mathwizards</title>
+<!-- Funciona offline dentro del repo (../assets/katex) y autocontenida vía CDN -->
+<link id="katexCss" rel="stylesheet" href="../assets/katex/katex.min.css">
+<script>
+document.getElementById("katexCss").addEventListener("error", function(){
+  this.href = "https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css";
+}, { once: true });
+</script>
+<style>
+/* ============================================================
+   Diapositivas T4L1 — Identidades y Suma/Diferencia de Ángulos
+   Estética mathwizards-beamer · Paleta mathwizards-palette
+   ============================================================ */
+:root{
+  --primario:#E2232D; --magenta:#E3229F; --rojonaranja:#E34122;
+  --violeta:#C922E3; --naranja:#E36322; --verde:#2E9E4F;
+  --azul:#2563EB;
+  --grisclaro:#F5F5F8; --gris:#666666; --grisoscuro:#333333;
+  --font-body:'Cabin','Segoe UI',system-ui,sans-serif;
+  --font-title:'Nexa Heavy','Cabin','Arial Black',sans-serif;
+}
+html,body{height:100%; margin:0; padding:0; box-sizing:border-box;}
+body{background:#26262b; font-family:var(--font-body); color:#111; overflow:hidden;}
+h1,h2,h3,p,ul,ol,figure,table,button{box-sizing:border-box;}
+h1,h2,h3,p{margin:0;}
+
+#stage{
+  position:absolute; left:50%; top:50%; width:1280px; height:720px;
+  margin:-360px 0 0 -640px; transform-origin:center center;
+  background:#fff; box-shadow:0 18px 60px rgba(0,0,0,.55);
+}
+.slide{position:absolute; inset:0; background:#fff; display:none; flex-direction:column;}
+.slide.active{display:flex;}
+
+/* ── Barras de título y pie ───────────────────────────────── */
+.ft{height:64px; background:var(--primario); color:#fff; flex:0 0 auto;
+    display:flex; align-items:center; padding-inline:40px; gap:16px;}
+.ft h2{font-family:var(--font-title); font-size:26px; font-weight:normal; letter-spacing:.2px;}
+.ft .ftsub{margin-inline-start:auto; font-size:15px; color:rgba(255,255,255,.9);}
+.fc{flex:1 1 auto; padding:18px 42px 10px; overflow:hidden; display:flex; flex-direction:column;}
+.ff{height:34px; background:var(--primario); color:#fff; flex:0 0 auto;
+    display:flex; align-items:center; font-size:11.5px; letter-spacing:.3px;}
+.ff span{flex:1; padding-inline:18px;}
+.ff span:nth-child(2){text-align:center;}
+.ff span:nth-child(3){text-align:right;}
+
+/* ── Logo de la marca ─────────────────────────────────────── */
+.portada-logo{width:104px; height:116px; color:#fff; margin-block-end:14px;}
+.ftlogo{width:23px; height:26px; color:#fff; flex:0 0 auto;}
+
+/* ── Portada y divisores ──────────────────────────────────── */
+.slide.portada{background:var(--primario);}
+.portada .band{position:absolute; left:0; right:0; bottom:0; height:176px; background:#bf1c25;}
+.portada .pcontent{position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; color:#fff; text-align:center; z-index:2; padding-inline:50px;}
+.portada h1{font-family:var(--font-title); font-size:47px; font-weight:normal; line-height:1.12;}
+.portada h3{font-family:var(--font-title); font-size:24px; font-weight:normal; margin-block-start:12px; color:rgba(255,255,255,.95);}
+.portada .lema{font-size:19px; font-style:italic; margin-block-start:14px; color:rgba(255,255,255,.92);}
+.portada .meta{margin-block-start:26px; font-size:16px; color:rgba(255,255,255,.95);}
+.portada .meta .small{font-size:13.5px; color:rgba(255,255,255,.86); margin-block-start:4px;}
+
+.slide.divisor{background:var(--primario);}
+.divisor .dcontent{flex:1; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; color:#fff; text-align:center; gap:12px; padding-inline:60px;}
+.divisor .dkicker{font-family:var(--font-title); font-size:15px; letter-spacing:2px;
+  text-transform:uppercase; padding:5px 16px; border-radius:99px;
+  background:rgba(255,255,255,.18); color:#fff;}
+.divisor h2{font-family:var(--font-title); font-size:50px; font-weight:normal; line-height:1.1;}
+.divisor p{font-size:22px; color:rgba(255,255,255,.92);}
+
+/* ── Cuadros ──────────────────────────────────────────────── */
+.cuadro{border-radius:8px; overflow:hidden; margin-block-end:11px; font-size:18px; line-height:1.4;}
+.cuadro .ct{padding:6px 16px; color:#fff; font-family:var(--font-title); font-size:18px; display:flex; align-items:center; gap:10px;}
+.cuadro .cb{padding:10px 16px; background:#fff;}
+.cuadro .cb p{margin-block-end:6px;}
+.cuadro .cb p:last-child{margin-block-end:0;}
+.cuadro .cb ul,.cuadro .cb ol{margin:3px 0 3px 1.25em; padding:0;}
+.cuadro .cb li{margin-block:3px;}
+.teoria .ct{background:var(--primario);} .teoria .cb{background:rgba(226,35,45,.07);}
+.solucion .ct{background:var(--magenta);} .solucion .cb{background:rgba(227,34,159,.07);}
+.pasos .ct{background:var(--naranja);} .pasos .cb{background:rgba(227,99,34,.08);}
+.advertencia .ct{background:var(--rojonaranja);} .advertencia .cb{background:rgba(227,65,34,.07);}
+.extra .ct{background:var(--violeta);} .extra .cb{background:rgba(201,34,227,.07);}
+.info .ct{background:var(--gris);} .info .cb{background:var(--grisclaro);}
+.verde .ct{background:var(--verde);} .verde .cb{background:rgba(46,158,79,.09);}
+
+/* ── Tablas ───────────────────────────────────────────────── */
+table.tabla{border-collapse:collapse; width:100%; font-size:17px;}
+table.tabla th{font-family:var(--font-title); font-weight:normal; padding:6px 8px;
+  border-bottom:1.8px solid var(--grisoscuro); text-align:center;}
+table.tabla td{padding:5px 8px; text-align:center; border-bottom:1px solid #e3e3e8;}
+table.tabla tr:last-child td{border-bottom:1.8px solid var(--grisoscuro);}
+table.tabla td:first-child,table.tabla th:first-child{text-align:left;}
+table.tabla.tight td,table.tabla.tight th{padding:4px 7px; font-size:15.5px;}
+table.tabla.center-all td,table.tabla.center-all th{text-align:center;}
+
+/* ── Utilidades ───────────────────────────────────────────── */
+.cols{display:flex; gap:18px; align-items:stretch;}
+.cols.top{align-items:flex-start;}
+.cols>.col{flex:1; min-inline-size:0;}
+.center{text-align:center;}
+.small{font-size:15.5px;}
+.pill{display:inline-block; border-radius:99px; padding:2px 11px; font-size:12.5px;
+  font-family:var(--font-title); color:#fff; background:var(--gris);}
+.pill.red{background:var(--primario);} .pill.orange{background:var(--naranja);}
+.pill.mag{background:var(--magenta);} .pill.vio{background:var(--violeta);}
+.pill.green{background:var(--verde);} .pill.blue{background:var(--azul);}
+
+/* ── Botones y accesibilidad de foco ──────────────────────── */
+.btn{font-family:var(--font-title); font-size:14px; color:var(--primario);
+  background:#fff; border:2px solid var(--primario); border-radius:8px;
+  padding:6px 13px; min-block-size:34px; cursor:pointer;
+  transition:background .15s, color .15s, transform .1s;}
+.btn:hover:not(:disabled){background:var(--primario); color:#fff;}
+.btn:active:not(:disabled){transform:translateY(1px);}
+.btn.solid{background:var(--primario); color:#fff;}
+.btn.solid:hover:not(:disabled){background:#bf1c25;}
+.btn.mag{color:var(--magenta); border-color:var(--magenta);}
+.btn.mag:hover:not(:disabled),.btn.mag.active{background:var(--magenta); color:#fff;}
+.btn.orange{color:var(--naranja); border-color:var(--naranja);}
+.btn.orange:hover:not(:disabled),.btn.orange.active{background:var(--naranja); color:#fff;}
+.btn.green{color:var(--verde); border-color:var(--verde);}
+.btn.green:hover:not(:disabled),.btn.green.active{background:var(--verde); color:#fff;}
+.btn.ghost{color:var(--grisoscuro); border-color:#cfd0d8;}
+.btn.ghost:hover:not(:disabled),.btn.ghost.active{background:var(--grisoscuro); color:#fff; border-color:var(--grisoscuro);}
+
+:where(button, input, a):focus-visible{
+  outline:3px solid var(--azul);
+  outline-offset:2px;
+}
+
+/* ── Pestañas accesibles (ARIA tablist + indicador inferior) ─ */
+.tablist{display:flex; gap:8px; overflow-x:auto; flex-wrap:nowrap; padding-block-end:4px; margin-block-end:10px;}
+.tab-btn{
+  position:relative; flex:none; font-family:var(--font-title); font-size:14px;
+  color:var(--grisoscuro); background:var(--grisclaro); border:2px solid #d5d6df;
+  border-radius:8px; padding:7px 14px 9px; min-block-size:36px; cursor:pointer;
+  transition:background .15s, color .15s, border-color .15s;
+}
+.tab-btn:hover:not([aria-selected="true"]){border-color:var(--primario); color:var(--primario);}
+.tab-btn[aria-selected="true"]{
+  background:#fff; color:var(--primario); border-color:var(--primario);
+}
+.tab-btn[aria-selected="true"]::after{
+  content:""; position:absolute; inset:auto 8px 2px;
+  border-block-end:3px solid var(--primario); border-radius:2px;
+}
+.tab-panel{margin:0;}
+.tab-panel[hidden]{display:none;}
+
+/* ── Pasos revelables ─────────────────────────────────────── */
+.step-panel{display:none; animation:fadeIn .2s ease;}
+.step-panel.show{display:block;}
+@keyframes fadeIn{from{opacity:0; transform:translateY(4px);}to{opacity:1; transform:none;}}
+.step-controls{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-block-end:10px;}
+.step-badge{margin-inline-start:auto; font-size:14px; color:var(--gris); font-family:var(--font-title);}
+
+/* ── Laboratorio 1: Taller de Identidades ─────────────────── */
+.idlab-stage{display:grid; grid-template-columns:1.1fr .9fr; gap:16px; flex:1; min-block-size:0;}
+.idlab-trail{background:var(--grisclaro); border:2px solid #e2e2ea; border-radius:10px;
+  padding:12px 16px; display:flex; flex-direction:column; gap:8px; overflow-y:auto;}
+.idlab-step{background:#fff; border-radius:8px; padding:8px 12px; border-inline-start:4px solid var(--magenta);
+  font-size:17.5px; box-shadow:0 2px 5px rgba(0,0,0,.04);}
+.idlab-step.start{border-inline-start-color:var(--primario);}
+.idlab-step.goal{border-inline-start-color:var(--verde); background:#edf9f0;}
+.idlab-choices{display:flex; flex-direction:column; gap:8px;}
+.idlab-opt{text-align:left; padding:10px 14px; border:2px solid #d9dae3; border-radius:9px;
+  background:#fff; font-family:var(--font-body); font-size:16.5px; line-height:1.35; cursor:pointer;
+  transition:border-color .15s, background .15s;}
+.idlab-opt:hover:not(:disabled){border-color:var(--primario); background:#fffafa;}
+.idlab-opt.bad{border-color:var(--primario); background:#fdeaea;}
+.idlab-opt.good{border-color:var(--verde); background:#e8f7ec;}
+.idlab-fb{padding:10px 14px; border-radius:8px; background:#fff; border-inline-start:5px solid var(--naranja);
+  font-size:15.5px; line-height:1.4; min-block-size:56px;}
+.idlab-fb.ok{border-inline-start-color:var(--verde); background:#edf9f0;}
+.idlab-fb.err{border-inline-start-color:var(--primario); background:#fff5f5;}
+
+/* ── Laboratorio 2: Explorador Geométrico α ± β ───────────── */
+.sumlab-layout{display:grid; grid-template-columns:360px 1fr; gap:18px; flex:1; min-block-size:0;}
+.sumlab-svg-wrap{background:var(--grisclaro); border:2px solid #e2e2ea; border-radius:12px;
+  padding:8px 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-block-size:0;}
+.sumlab-svg-wrap svg{width:260px; height:260px; display:block;}
+.readout{background:var(--grisclaro); border-radius:9px; padding:8px 12px;}
+.ro{display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:5px 0;
+  border-bottom:1px solid #e4e4ea; font-size:15.5px;}
+.ro:last-child{border-bottom:none;}
+.ro span:first-child{color:var(--gris); font-family:var(--font-title); font-size:12px;
+  text-transform:uppercase; letter-spacing:.3px;}
+.ro b{color:var(--grisoscuro); font-weight:700;}
+.ro b.hi{color:var(--primario);} .ro b.ok{color:var(--verde);} .ro b.mag{color:var(--magenta);}
+.ctrl{margin-block-end:8px;}
+.ctrl label{display:flex; justify-content:space-between; align-items:baseline;
+  font-family:var(--font-title); font-size:13px; color:var(--grisoscuro);
+  text-transform:uppercase; letter-spacing:.4px; margin-block-end:3px;}
+.ctrl label b{font-family:var(--font-body); font-size:17px; color:var(--primario); text-transform:none;}
+input[type=range]{width:100%; accent-color:var(--primario); cursor:pointer;}
+
+/* ── Laboratorio 3: Calculadora Exacta ────────────────────── */
+.excalc-grid{display:grid; grid-template-columns:1fr; gap:10px; flex:1; min-block-size:0;}
+.excalc-box{background:#fff; border:2px solid #e0e0ea; border-radius:10px; padding:12px 16px;
+  display:flex; flex-direction:column; gap:8px; font-size:18px; line-height:1.5;}
+
+/* ── Ejercicios revelables ────────────────────────────────── */
+ol.exlist{margin:4px 0 0 24px; padding:0;}
+ol.exlist li{font-size:18.5px; line-height:1.42; margin-block-end:12px;}
+.answers{display:none; margin-block-start:8px; padding:10px 14px; border-radius:9px;
+  background:var(--grisclaro); border-inline-start:5px solid var(--magenta); font-size:16px; line-height:1.5;}
+.answers.show{display:block;}
+.answers b{color:var(--magenta);}
+
+/* ── Quiz interactivo ─────────────────────────────────────── */
+.quiz-head{display:flex; align-items:center; gap:10px; margin-block-end:12px;}
+.quiz-score{margin-inline-start:auto; font-family:var(--font-title); font-size:16px;
+  padding:5px 14px; border-radius:99px; background:var(--grisclaro); color:var(--grisoscuro);}
+.qcard[hidden]{display:none;}
+.qtext{font-size:20.5px; line-height:1.42; margin-block-end:12px;}
+.opt{display:block; width:100%; text-align:left; padding:11px 16px; margin-block:7px;
+  border:2px solid #dddde4; border-radius:9px; background:#fff; font-family:var(--font-body);
+  font-size:18px; cursor:pointer; transition:border-color .15s, background .15s;}
+.opt:hover:not(:disabled){border-color:var(--primario); background:#fffafa;}
+.opt.correct{background:#e8f7ec; border-color:var(--verde);}
+.opt.wrong{background:#fdeaea; border-color:var(--primario);}
+.opt:disabled{cursor:default;}
+.fb{display:none; margin-block-start:10px; padding:11px 15px; border-radius:9px;
+  background:var(--grisclaro); border-inline-start:5px solid var(--magenta); font-size:17px; line-height:1.42;}
+.fb.show{display:block;}
+
+/* ── Detecta el error (botones nativos accesibles) ────────── */
+.err-btn{display:flex; width:100%; text-align:left; gap:12px; align-items:flex-start;
+  padding:8px 14px; margin-block-end:7px; border:2px solid #e0e0e6; border-radius:9px;
+  cursor:pointer; background:#fff; font-family:var(--font-body); color:#111;
+  transition:border-color .15s, background .15s;}
+.err-btn:hover:not(.open){border-color:var(--naranja);}
+.err-btn .st{flex:0 0 96px; font-family:var(--font-title); font-size:12.5px; color:#fff;
+  background:var(--gris); border-radius:6px; padding:5px 6px; text-align:center;}
+.err-btn .tx{flex:1; font-size:17.5px; line-height:1.36;}
+.err-btn .ex{display:none; margin-block-start:5px; font-size:15px; color:var(--grisoscuro);}
+.err-btn.open .ex{display:block;}
+.err-btn.good{border-color:var(--verde); background:#e8f7ec;}
+.err-btn.bad{border-color:var(--primario); background:#fdeaea;}
+.err-btn.good .st{background:var(--verde);} .err-btn.bad .st{background:var(--primario);}
+
+/* ── HUD e Índice rápido ──────────────────────────────────── */
+#hud{position:fixed; right:16px; bottom:12px; display:flex; gap:7px; align-items:center; z-index:50;}
+#hud button{font-family:var(--font-title); font-size:14px; min-inline-size:38px; height:34px;
+  border:none; border-radius:8px; background:rgba(255,255,255,.16); color:#fff; cursor:pointer; padding-inline:10px;}
+#hud button:hover{background:rgba(255,255,255,.32);}
+#hud .nav-n{color:#e2e2e8; font-size:13px; min-inline-size:58px; text-align:center;}
+#progress{position:fixed; left:0; top:0; height:4px; background:var(--magenta);
+  z-index:60; width:0; transition:width .25s ease;}
+.kbd-hint{position:fixed; left:16px; bottom:12px; color:#a2a2ac; font-size:12px; z-index:50;}
+
+#toc{position:fixed; right:16px; bottom:54px; width:350px; max-block-size:70vh; overflow-y:auto;
+  background:#1f1f24; color:#f2f2f6; border:1px solid rgba(255,255,255,.16);
+  border-radius:12px; padding:10px; z-index:70; box-shadow:0 14px 40px rgba(0,0,0,.6);}
+#toc[hidden]{display:none;}
+#toc .toc-title{font-family:var(--font-title); font-size:13px; color:#b6b6c2;
+  text-transform:uppercase; letter-spacing:.8px; padding:4px 8px 8px; border-bottom:1px solid rgba(255,255,255,.12);}
+#toc button{display:flex; width:100%; text-align:left; gap:8px; padding:7px 8px;
+  background:transparent; border:none; border-radius:6px; color:#e6e6ee; font-family:var(--font-body);
+  font-size:13.5px; cursor:pointer;}
+#toc button:hover{background:rgba(255,255,255,.12);}
+#toc button.cur{background:var(--primario); color:#fff; font-weight:700;}
+#toc button span.tn{opacity:.75; min-inline-size:24px;}
+
+@media (prefers-reduced-motion: reduce){
+  .step-panel{animation:none;}
+  #progress,.btn,.tab-btn,.idlab-opt,.opt,.err-btn{transition:none;}
+}
+
+@media print{
+  body{overflow:visible; background:#fff;}
+  #hud,.kbd-hint,#progress,#toc{display:none !important;}
+  #stage{position:static; margin:0; transform:none !important; width:1280px; height:auto;}
+  .slide{display:flex !important; position:relative; width:1280px; height:720px; page-break-after:always;}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="mwlogo" viewBox="0 0 71.073341 79.334137">
+    <g transform="translate(-110.09765,-11.845238)">
+      <path fill="currentColor" d="m 111.68947,73.045737 14.59223,-8.42653 -0.12183,16.93518 z m 23.02126,17.91433 -24.24534,-13.7674 c 0,0 -1.1465,6.82039 0.60918,10.17327 1.75568,3.35288 6.76189,3.71597 6.76189,3.71597 z m 21.84717,0.09747 24.24533,-13.76741 c 0,0 1.1465,6.8204 -0.60918,10.17327 -1.75568,3.35289 -6.76189,3.71598 -6.76189,3.71598 z m -13.19664,0.0725 -14.07204,-8.04112 0.24367,-17.11793 14.13296,8.163 z m 4.42446,-0.01158 14.07204,-8.04112 -0.24367,-17.11794 -14.13296,8.163 z m 0.48735,-28.0222 20.04199,-11.69624 11.08706,21.7477 -13.21919,7.55382 -0.18275,-21.86953 -17.84895,10.05146 z m 15.59873,-20.316383 2.43927,4.666437 -23.01402,13.362986 0.10605,8.16626 -11.8782,-7.10571 z m -16.3312,-8.451603 11.77216,6.999658 -45.28568,26.513858 4.24223,-8.48444 29.05919,-16.968864 z m -20.68214,8.875823 15.6962,-8.696546 0.10606,5.408829 -20.04448,11.66609 z m 20.44264,-14.066933 13.31439,7.62703 -3.59964,-7.03059 V 16.216244 c 0,0 2.24158,-0.148111 2.2779,-2.212279 0.0363,-2.064167 -2.12791,-2.137286 -2.12791,-2.137286 l -9.7051,0.04393 z m -3.86639,-0.02141 -13.31437,7.626992 3.59964,-7.030546 V 16.194804 c 0,0 -2.24158,-0.148111 -2.2779,-2.212279 -0.0363,-2.064167 2.12791,-2.137286 2.12791,-2.137286 l 9.70509,0.04393 z"/>
+    </g>
+  </symbol>
+</defs></svg>
+
+<div id="progress"></div>
+
+<main id="stage">
+
+<!-- ══════════════════════════════════════════════════════════
+     1 · PORTADA
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide portada active" data-title="Portada">
+  <div class="band"></div>
+  <div class="pcontent">
+    <svg class="portada-logo" role="img" aria-label="Logo Mathwizards"><use href="#mwlogo"/></svg>
+    <h1>T4L1 · Identidades y Suma de Ángulos</h1>
+    <h3>Verificación de identidades trigonométricas y fórmulas de $\alpha \pm \beta$</h3>
+    <div class="lema">«Trabajar un solo lado, cuidar los signos y no soltar los radicales»</div>
+    <div class="meta">
+      Ing. Gabriel Astudillo · Mathwizards Consultoría Educativa STEM
+      <div class="small">4to Año — Matemática · Maturín · Clases 24–26/11/2026 · Examen: 04/12/2026 (20 %)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     2 · PRESENTACIÓN Y ÁNGULOS NOTABLES
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide" data-title="Ruta de la clase y ángulos notables">
+  <header class="ft"><h2>Presentación — Ruta hacia el examen (04/12/2026)</h2><span class="ftsub">T4L1 · Trigonometría</span></header>
+  <div class="fc">
+    <div class="cols top">
+      <div class="col">
+        <div class="cuadro teoria">
+          <div class="ct">¿Qué vas a dominar hoy?</div>
+          <div class="cb">
+            <ul>
+              <li>Identidades <b>de cociente</b>, <b>recíprocas</b> y <b>pitagóricas</b> (con argumento explícito).</li>
+              <li>Métodos algebraicos: pasar a $\sen/\cos$, factorización, doble C y <b>conjugada</b>.</li>
+              <li>Fórmulas de <b>suma y diferencia</b> ($\alpha \pm \beta$) para $\sen$, $\cos$ y $\tan$.</li>
+              <li>Cálculo exacto de ángulos combinados ($15^\circ, 75^\circ, 105^\circ\dots$).</li>
+              <li>Demostración de identidades con ángulos compuestos y cofunciones.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="cuadro pasos">
+          <div class="ct">Laboratorios y actividades interactivas</div>
+          <div class="cb">
+            <ul>
+              <li><b>Inspector pitagórico</b> sobre el triángulo de la circunferencia unitaria.</li>
+              <li><b>Taller paso a paso de identidades</b> (eligiendo la transformación correcta).</li>
+              <li><b>Explorador geométrico $\alpha \pm \beta$</b> vs. la trampa $\sen(\alpha+\beta)\neq\sen\alpha+\sen\beta$.</li>
+              <li><b>Calculadora exacta</b> de ángulos notables combinados + <b>Quiz</b> + <b>Detecta el error</b>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cuadro info" style="margin-block-end:0;">
+      <div class="ct">Tabla de referencia rápida — Ángulos notables (sin calculadora)</div>
+      <div class="cb" style="padding:8px 14px;">
+        <table class="tabla tight center-all">
+          <tr>
+            <th>Ángulo</th>
+            <th>$0^\circ\ (0)$</th>
+            <th>$30^\circ\ (\tfrac{\pi}{6})$</th>
+            <th>$45^\circ\ (\tfrac{\pi}{4})$</th>
+            <th>$60^\circ\ (\tfrac{\pi}{3})$</th>
+            <th>$90^\circ\ (\tfrac{\pi}{2})$</th>
+          </tr>
+          <tr>
+            <td><b>$\sen\alpha$</b></td><td>$0$</td><td>$\tfrac{1}{2}$</td><td>$\tfrac{\sqrt{2}}{2}$</td><td>$\tfrac{\sqrt{3}}{2}$</td><td>$1$</td>
+          </tr>
+          <tr>
+            <td><b>$\cos\alpha$</b></td><td>$1$</td><td>$\tfrac{\sqrt{3}}{2}$</td><td>$\tfrac{\sqrt{2}}{2}$</td><td>$\tfrac{1}{2}$</td><td>$0$</td>
+          </tr>
+          <tr>
+            <td><b>$\tan\alpha$</b></td><td>$0$</td><td>$\tfrac{\sqrt{3}}{3}$</td><td>$1$</td><td>$\sqrt{3}$</td><td>Indefinido</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     3 · DIVISOR 1
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide divisor" data-title="Bloque 1 · Identidades Fundamentales">
+  <div class="dcontent">
+    <div class="dkicker">Bloque 1 · Clase 1</div>
+    <h2>Identidades Trigonométricas</h2>
+    <p>Cociente, recíprocas, pitagóricas y técnicas algebraicas de demostración</p>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     4 · FAMILIAS DE IDENTIDADES + INSPECTOR PITAGÓRICO
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide" data-title="Las 3 familias e Inspector Pitagórico">
+  <header class="ft"><h2>Identidades trigonométricas fundamentales</h2><span class="ftsub">24/11 · Referencias y origen unitario</span></header>
+  <div class="fc">
+    <div class="cols top">
+      <div class="col" style="flex:1.15;">
+        <div class="cuadro teoria">
+          <div class="ct">Cociente y Recíprocas (con argumento $(x)$)</div>
+          <div class="cb">
+            <p><b>Cociente:</b> &nbsp; $\tan(x) = \dfrac{\sen(x)}{\cos(x)}$ &nbsp; y &nbsp; $\cot(x) = \dfrac{\cos(x)}{\sen(x)}$</p>
+            <p><b>Recíprocas:</b> &nbsp; $\csc(x) = \dfrac{1}{\sen(x)}$, &nbsp; $\sec(x) = \dfrac{1}{\cos(x)}$, &nbsp; $\cot(x) = \dfrac{1}{\tan(x)}$</p>
+          </div>
+        </div>
+        <div class="cuadro pasos" style="margin-block-end:0;">
+          <div class="ct">Identidades pitagóricas y despejes clave</div>
+          <div class="cb">
+            <p><b>a)</b> $\sen^2(x) + \cos^2(x) = 1 \;\implies\; \cos^2(x) = 1 - \sen^2(x), \;\; \sen^2(x) = 1 - \cos^2(x)$</p>
+            <p><b>b)</b> $1 + \tan^2(x) = \sec^2(x) \;\implies\; \sec^2(x) - \tan^2(x) = 1$</p>
+            <p><b>c)</b> $1 + \cot^2(x) = \csc^2(x) \;\implies\; \csc^2(x) - \cot^2(x) = 1$</p>
+          </div>
+        </div>
+      </div>
+      <div class="col" style="flex:0.85;">
+        <div class="cuadro extra" style="margin-block-end:0;">
+          <div class="ct">Inspector — ¿De dónde salen las 3 pitagóricas?</div>
+          <div class="cb">
+            <div class="tablist" role="tablist" aria-label="Selector de identidad pitagórica" id="pitTabs">
+              <button type="button" class="tab-btn" role="tab" id="ptab-0" aria-selected="true">a) Fundamental</button>
+              <button type="button" class="tab-btn" role="tab" id="ptab-1" aria-selected="false">b) $\div\cos^2 x$</button>
+              <button type="button" class="tab-btn" role="tab" id="ptab-2" aria-selected="false">c) $\div\sen^2 x$</button>
+            </div>
+            <div class="center">
+              <svg viewBox="0 0 280 175" width="265" height="165" role="img" aria-label="Triángulo unitario pitagórico">
+                <line x1="26" y1="145" x2="256" y2="145" stroke="#999" stroke-width="1.5"/>
+                <line x1="40" y1="162" x2="40" y2="14" stroke="#999" stroke-width="1.5"/>
+                <path d="M 185 145 A 145 145 0 0 0 40 0" fill="none" stroke="#e0e0ea" stroke-width="2" transform="translate(0,0)"/>
+                <polygon points="40,145 162,145 162,48" fill="rgba(226,35,45,.08)"/>
+                <line x1="40" y1="145" x2="162" y2="145" stroke="#E36322" stroke-width="3.5"/>
+                <line x1="162" y1="145" x2="162" y2="48" stroke="#E3229F" stroke-width="3.5"/>
+                <line x1="40" y1="145" x2="162" y2="48" stroke="#E2232D" stroke-width="3.5"/>
+                <polyline points="150,145 150,133 162,133" fill="none" stroke="#333" stroke-width="1.5"/>
+                <circle cx="162" cy="48" r="4.5" fill="#E2232D"/>
+                <text x="102" y="164" font-size="14" fill="#E36322" font-weight="700" text-anchor="middle" id="pitBase">cos x</text>
+                <text x="172" y="100" font-size="14" fill="#E3229F" font-weight="700" id="pitAlt">sen x</text>
+                <text x="90" y="84" font-size="14" fill="#E2232D" font-weight="700" id="pitHip">r = 1</text>
+              </svg>
+            </div>
+            <div id="pitMsg" class="small" style="background:#fff; padding:8px 10px; border-radius:6px; border-inline-start:4px solid var(--violeta);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     5 · METODOLOGÍA Y EJEMPLOS DE CLASE PASO A PASO
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide" data-title="Metodología y ejemplos de clase">
+  <header class="ft"><h2>Metodología de clase y ejemplos resueltos</h2><span class="ftsub">24–25/11 · Ejemplos 1 y 2</span></header>
+  <div class="fc">
+    <div class="cols top">
+      <div class="col" style="flex:0.9;">
+        <div class="cuadro pasos">
+          <div class="ct">Los 4 pasos recomendados</div>
+          <div class="cb">
+            <ol>
+              <li><b>Trabaja un solo lado:</b> elige el más complejo.</li>
+              <li><b>Convierte a $\sen$ y $\cos$</b> cuando haya muchas razones mezcladas.</li>
+              <li><b>Aplica álgebra:</b> factoriza, saca común denominador, usa doble C o conjugada.</li>
+              <li><b>Mira el objetivo</b> del otro lado hasta igualar.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="cuadro advertencia" style="margin-block-end:0;">
+          <div class="ct">Regla de oro del examen</div>
+          <div class="cb">
+            <b>Nunca pases términos de un lado al otro</b> ni omitas el ángulo $(x)$. Escribe siempre $\csc(x)$ y $\sec(x)$ completos y cierra llegando a $A = A$.
+          </div>
+        </div>
+      </div>
+      <div class="col" style="flex:1.1;">
+        <div class="cuadro info" style="margin-block-end:8px;">
+          <div class="ct">Ejemplos de clase 1 y 2 — Avanza paso a paso</div>
+          <div class="cb">
+            <div class="step-controls" data-stepper="st-id12">
+              <button type="button" class="btn solid" data-action="next">Siguiente paso ›</button>
+              <button type="button" class="btn ghost" data-action="all">Mostrar todo</button>
+              <button type="button" class="btn ghost" data-action="reset">Reiniciar</button>
+              <span class="step-badge" id="st-id12-badge">Paso 0 / 3</span>
+            </div>
+            <div id="st-id12" style="display:flex; flex-direction:column; gap:8px;">
+              <div class="cuadro solucion step-panel" style="margin:0;">
+                <div class="ct">Ejemplo 1 (24/11) — Demostrar $\cot(x) = \dfrac{1}{\tan(x)}$</div>
+                <div class="cb">
+                  $$\frac{1}{\tan(x)} = \frac{\tfrac{1}{1}}{\tfrac{\sen(x)}{\cos(x)}} \stackrel{\text{doble C}}{=} \frac{\cos(x)}{\sen(x)} = \cot(x) \implies \cot(x)=\cot(x)$$
+                </div>
+              </div>
+              <div class="cuadro teoria step-panel" style="margin:0;">
+                <div class="ct">Ejemplo 2 (25/11) — Sustitución inicial en $(1-\sen^2 x)(1+\tan^2 x)=1$</div>
+                <div class="cb">
+                  $$\cos^2 x\left(1 + \frac{\sen^2 x}{\cos^2 x}\right) = \cos^2 x\left(\frac{\cos^2 x + \sen^2 x}{\cos^2 x}\right)$$
+                </div>
+              </div>
+              <div class="cuadro verde step-panel" style="margin:0;">
+                <div class="ct">Cierre completo del Ejemplo 2</div>
+                <div class="cb">
+                  $$\cancel{\cos^2 x}\left(\frac{\cos^2 x + \sen^2 x}{\cancel{\cos^2 x}}\right) = \cos^2 x + \sen^2 x = 1 \implies \mathbf{1 = 1}\;\checkmark$$
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     6 · LABORATORIO 1 — TALLER PASO A PASO DE IDENTIDADES
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide" data-sim="idlab" data-title="Laboratorio 1: Taller de identidades">
+  <header class="ft"><h2>Laboratorio 1 — Constructor paso a paso de identidades</h2><span class="ftsub">Elige la transformación algebraica válida en cada etapa</span></header>
+  <div class="fc">
+    <div class="tablist" role="tablist" aria-label="Identidades para demostrar" id="idlabTabs"></div>
+    <div style="display:flex; align-items:center; justify-content:space-between; background:var(--grisclaro); border:2px solid #e2e2ea; border-radius:10px; padding:10px 16px; margin-block-end:10px;">
+      <div id="idlabTarget" style="font-size:21px;"></div>
+      <button type="button" class="btn ghost" id="idlabReset">Reiniciar demostración</button>
+    </div>
+    <div class="idlab-stage">
+      <div class="idlab-trail" id="idlabTrail" aria-live="polite"></div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="font-family:var(--font-title); font-size:14px; color:var(--grisoscuro); text-transform:uppercase; letter-spacing:.4px;" id="idlabPrompt">¿Cuál es el siguiente paso válido?</div>
+        <div class="idlab-choices" id="idlabChoices"></div>
+        <div class="idlab-fb" id="idlabFb" aria-live="polite">Selecciona una opción para avanzar sin cruzar el signo $=$.</div>
+      </div>
+    </div>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     7 · TÉCNICAS ALGEBRAICAS CLAVE
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide" data-title="Técnicas algebraicas clave">
+  <header class="ft"><h2>Técnicas algebraicas: común denominador y conjugada</h2><span class="ftsub">Herramientas de nivel examen</span></header>
+  <div class="fc">
+    <div class="cols top">
+      <div class="col">
+        <div class="cuadro pasos">
+          <div class="ct">Técnica 1 — Común denominador y suma de fracciones</div>
+          <div class="cb">
+            <p><b>Demostrar:</b> $\dfrac{\cos x}{1+\sen x} + \tan x = \sec x$</p>
+            <ol>
+              <li>Pasa $\tan x$ a $\dfrac{\sen x}{\cos x}$.</li>
+              <li>Suma con denominador $(1+\sen x)\cos x$:
+                $$\frac{\cos^2 x + \sen x(1+\sen x)}{(1+\sen x)\cos x} = \frac{(\cos^2 x+\sen^2 x)+\sen x}{(1+\sen x)\cos x}$$
+              </li>
+              <li>Usa $\cos^2 x+\sen^2 x=1$ y simplifica:
+                $$\frac{\cancel{1+\sen x}}{(\cancel{1+\sen x})\cos x} = \frac{1}{\cos x} = \sec x\;\checkmark$$
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="cuadro solucion">
+          <div class="ct">Técnica 2 — Multiplicación por la conjugada</div>
+          <div class="cb">
+            <p><b>Demostrar:</b> $\dfrac{1-\cos x}{\sen x} = \dfrac{\sen x}{1+\cos x}$</p>
+            <ol>
+              <li>Multiplica arriba y abajo por $(1+\cos x)$:
+                $$\frac{1-\cos x}{\sen x}\cdot\frac{1+\cos x}{1+\cos x} = \frac{1-\cos^2 x}{\sen x(1+\cos x)}$$
+              </li>
+              <li>Sustituye $1-\cos^2 x = \sen^2 x$:
+                $$\frac{\sen^2 x}{\sen x(1+\cos x)} = \frac{\sen x}{1+\cos x}\;\checkmark$$
+              </li>
+            </ol>
+          </div>
+        </div>
+        <div class="cuadro extra" style="margin-block-end:0;">
+          <div class="ct">Diferencia de cuadrados rápida</div>
+          <div class="cb">
+            $\cos^4 x - \sen^4 x = (\cos^2 x-\sen^2 x)\underbrace{(\cos^2 x+\sen^2 x)}_{1} = \cos^2 x - \sen^2 x$.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     8 · DIVISOR 2
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide divisor" data-title="Bloque 2 · Suma y Diferencia de Ángulos">
+  <div class="dcontent">
+    <div class="dkicker">Bloque 2 · Clases 2 y 3</div>
+    <h2>Suma y Diferencia de Ángulos</h2>
+    <p>Fórmulas de $\alpha + \beta$ y $\alpha - \beta$ y cálculo exacto sin calculadora</p>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     9 · CONCEPTO Y CUADRO RESUMEN DE FÓRMULAS
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide" data-title="Fórmulas de suma y diferencia">
+  <header class="ft"><h2>Fórmulas de suma y diferencia de ángulos</h2><span class="ftsub">25–26/11 · Cuadro resumen de pizarra</span></header>
+  <div class="fc">
+    <div class="cuadro teoria">
+      <div class="ct">Idea clave (deducidas desde la circunferencia unitaria centrada en $(0,0)$)</div>
+      <div class="cb">
+        Permiten calcular las razones de un ángulo compuesto ($\alpha+\beta$ o $\alpha-\beta$) a partir de las razones conocidas de $\alpha$ y $\beta$.
+      </div>
+    </div>
+    <div style="margin-block:4px 12px;">
+      <table class="tabla">
+        <tr><th>Función</th><th>Suma ($\alpha + \beta$)</th><th>Diferencia ($\alpha - \beta$)</th></tr>
+        <tr>
+          <td><b>Seno</b></td>
+          <td>$\sen(\alpha+\beta)=\sen\alpha\cdot\cos\beta + \cos\alpha\cdot\sen\beta$</td>
+          <td>$\sen(\alpha-\beta)=\sen\alpha\cdot\cos\beta - \cos\alpha\cdot\sen\beta$</td>
+        </tr>
+        <tr>
+          <td><b>Coseno</b></td>
+          <td>$\cos(\alpha+\beta)=\cos\alpha\cdot\cos\beta - \sen\alpha\cdot\sen\beta$</td>
+          <td>$\cos(\alpha-\beta)=\cos\alpha\cdot\cos\beta + \sen\alpha\cdot\sen\beta$</td>
+        </tr>
+        <tr>
+          <td><b>Tangente</b></td>
+          <td>$\tan(\alpha+\beta)=\dfrac{\tan\alpha + \tan\beta}{1 - \tan\alpha\cdot\tan\beta}$</td>
+          <td>$\tan(\alpha-\beta)=\dfrac{\tan\alpha - \tan\beta}{1 + \tan\alpha\cdot\tan\beta}$</td>
+        </tr>
+      </table>
+    </div>
+    <div class="cuadro advertencia" style="margin-block-end:0;">
+      <div class="ct">¡Cuidado! Tres trampas clásicas de examen</div>
+      <div class="cb">
+        <ul>
+          <li><b>La función NO se distribuye:</b> $\sen(\alpha+\beta) \neq \sen\alpha + \sen\beta$ (ej. $\sen(30^\circ+60^\circ)=1$, pero $\frac{1}{2}+\frac{\sqrt{3}}{2}\approx 1{,}366$).</li>
+          <li><b>Signo invertido en el coseno:</b> en $\cos(\alpha+\beta)$ va signo <b>menos</b>; en $\cos(\alpha-\beta)$ va signo <b>más</b>.</li>
+          <li><b>Al sumar radicales, conserva el radical:</b> $\dfrac{\sqrt{3}}{3}+\sqrt{3}=\dfrac{\sqrt{3}+3\sqrt{3}}{3}=\dfrac{4\sqrt{3}}{3}$, nunca $\dfrac{4}{3}$.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     10 · LABORATORIO 2 — EXPLORADOR GEOMÉTRICO α ± β
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide" data-sim="sumlab" data-title="Laboratorio 2: Explorador α ± β">
+  <header class="ft"><h2>Laboratorio 2 — Explorador de $\alpha \pm \beta$ en el círculo unitario</h2><span class="ftsub">Compara el valor exacto real frente al error distributivo</span></header>
+  <div class="fc">
+    <div class="sumlab-layout">
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div class="cuadro info" style="margin:0;">
+          <div class="ct">Configura $\alpha$ y $\beta$</div>
+          <div class="cb">
+            <div class="ctrl">
+              <label for="slAlpha">Ángulo $\alpha$ <b><span id="slAlphaV">30</span>°</b></label>
+              <input id="slAlpha" type="range" min="0" max="6" step="1" value="1">
+            </div>
+            <div class="ctrl">
+              <label for="slBeta">Ángulo $\beta$ <b><span id="slBetaV">60</span>°</b></label>
+              <input id="slBeta" type="range" min="0" max="4" step="1" value="3">
+            </div>
+            <div style="display:flex; gap:8px; margin-block-start:6px;">
+              <button type="button" class="btn solid" id="opPlus" style="flex:1;">Suma ($\alpha + \beta$)</button>
+              <button type="button" class="btn ghost" id="opMinus" style="flex:1;">Resta ($\alpha - \beta$)</button>
+            </div>
+          </div>
+        </div>
+        <div class="sumlab-svg-wrap" style="flex:1;">
+          <svg id="sumSvg" viewBox="-145 -145 290 290" role="img" aria-label="Circunferencia unitaria mostrando los ángulos alfa, beta y alfa más o menos beta"></svg>
+          <div class="small center" style="color:var(--grisoscuro);">
+            <span style="color:var(--naranja); font-weight:700;">— $\alpha$</span> &nbsp;·&nbsp;
+            <span style="color:var(--magenta); font-weight:700;">— $\beta$</span> &nbsp;·&nbsp;
+            <span style="color:var(--primario); font-weight:700;">— $\alpha\pm\beta$</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div class="cuadro solucion" style="margin:0;">
+          <div class="ct" id="sumTitle">Evaluación exacta para $30^\circ + 60^\circ = 90^\circ$</div>
+          <div class="cb" id="sumFormulas" style="font-size:16.5px; line-height:1.58;"></div>
+        </div>
+        <div class="cuadro advertencia" style="margin:0; flex:1;">
+          <div class="ct">Verificación: ¿Por qué $\sen(\alpha\pm\beta) \neq \sen\alpha \pm \sen\beta$?</div>
+          <div class="cb" id="sumTrap" style="font-size:17px; line-height:1.45;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     11 · EJEMPLOS DE CLASE: 30°+60° Y SEN 105°
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide" data-title="Ejemplos de clase: 30°+60° y sen 105°">
+  <header class="ft"><h2>Ejemplos de clase — Cálculo con ángulos notables</h2><span class="ftsub">25–26/11 · Comprobación y Ejercicio 4</span></header>
+  <div class="fc">
+    <div class="cols top">
+      <div class="col">
+        <div class="cuadro solucion">
+          <div class="ct">Comprobación ($\alpha=30^\circ$, $\beta=60^\circ$)</div>
+          <div class="cb">
+            <p><b>Seno:</b> $\sen(30^\circ+60^\circ)=\tfrac{1}{2}\cdot\tfrac{1}{2}+\tfrac{\sqrt{3}}{2}\cdot\tfrac{\sqrt{3}}{2}=\tfrac{1}{4}+\tfrac{3}{4}=\mathbf{1}$</p>
+            <p><b>Coseno:</b> $\cos(30^\circ+60^\circ)=\tfrac{\sqrt{3}}{2}\cdot\tfrac{1}{2}-\tfrac{1}{2}\cdot\tfrac{\sqrt{3}}{2}=\tfrac{\sqrt{3}}{4}-\tfrac{\sqrt{3}}{4}=\mathbf{0}$</p>
+            <p><b>Tangente</b> <i>(corrigiendo suma de radicales)</i>:</p>
+            $$\tan(30^\circ+60^\circ)=\frac{\tfrac{\sqrt{3}}{3}+\sqrt{3}}{1-\tfrac{\sqrt{3}}{3}\cdot\sqrt{3}}=\frac{\tfrac{4\sqrt{3}}{3}}{1-1}=\frac{\tfrac{4\sqrt{3}}{3}}{0}\implies\textbf{Indefinido}$$
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="cuadro info" style="margin-block-end:0;">
+          <div class="ct">Ejercicio 4 de clase — Calcular $\sen 105^\circ$ paso a paso</div>
+          <div class="cb">
+            <div class="step-controls" data-stepper="st-105">
+              <button type="button" class="btn solid" data-action="next">Siguiente paso ›</button>
+              <button type="button" class="btn ghost" data-action="all">Mostrar todo</button>
+              <button type="button" class="btn ghost" data-action="reset">Reiniciar</button>
+              <span class="step-badge" id="st-105-badge">Paso 0 / 3</span>
+            </div>
+            <div id="st-105" style="display:flex; flex-direction:column; gap:8px;">
+              <div class="cuadro pasos step-panel" style="margin:0;">
+                <div class="ct">Paso 1 — Descomponer en ángulos notables</div>
+                <div class="cb">$105^\circ = 60^\circ + 45^\circ \implies \sen(60^\circ+45^\circ)=\sen 60^\circ\cos 45^\circ + \cos 60^\circ\sen 45^\circ$</div>
+              </div>
+              <div class="cuadro teoria step-panel" style="margin:0;">
+                <div class="ct">Paso 2 — Sustituir valores exactos</div>
+                <div class="cb">$\sen 105^\circ = \dfrac{\sqrt{3}}{2}\cdot\dfrac{\sqrt{2}}{2} + \dfrac{1}{2}\cdot\dfrac{\sqrt{2}}{2} = \dfrac{\sqrt{6}}{4} + \dfrac{\sqrt{2}}{4}$</div>
+              </div>
+              <div class="cuadro verde step-panel" style="margin:0;">
+                <div class="ct">Paso 3 — Sumar fracciones homogéneas</div>
+                <div class="cb">$\sen 105^\circ = \mathbf{\dfrac{\sqrt{6}+\sqrt{2}}{4}} \approx 0{,}9659\;\checkmark$</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     12 · LABORATORIO 3 — CALCULADORA EXACTA DE ÁNGULOS COMBINADOS
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide" data-sim="excalc" data-title="Laboratorio 3: Calculadora exacta">
+  <header class="ft"><h2>Laboratorio 3 — Calculadora exacta de ángulos combinados</h2><span class="ftsub">Elige un ángulo y la razón para ver su descomposición en radicales</span></header>
+  <div class="fc">
+    <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-block-end:10px;">
+      <div class="tablist" role="tablist" aria-label="Ángulos combinados" id="exAngTabs" style="margin:0; flex:1;"></div>
+      <div class="tablist" role="tablist" aria-label="Función trigonométrica" id="exFnTabs" style="margin:0;">
+        <button type="button" class="tab-btn" role="tab" data-fn="sen" aria-selected="true">sen</button>
+        <button type="button" class="tab-btn" role="tab" data-fn="cos" aria-selected="false">cos</button>
+        <button type="button" class="tab-btn" role="tab" data-fn="tan" aria-selected="false">tan</button>
+      </div>
+    </div>
+    <div class="excalc-grid">
+      <div class="cuadro info" style="margin:0;">
+        <div class="ct" id="exHead">Descomposición sugerida</div>
+        <div class="cb" id="exDecomp" style="font-size:19px;"></div>
+      </div>
+      <div class="cuadro solucion" style="margin:0; flex:1;">
+        <div class="ct">Desarrollo exacto paso a paso (sin calculadora)</div>
+        <div class="cb" id="exSteps" style="font-size:18px; line-height:1.65;"></div>
+      </div>
+      <div class="readout" style="display:flex; justify-content:space-between; align-items:center; padding:10px 18px;">
+        <span style="font-family:var(--font-title); color:var(--grisoscuro); text-transform:uppercase; font-size:14px;">Resultado exacto y comprobación decimal:</span>
+        <b id="exResult" style="font-size:21px; color:var(--verde);"></b>
+      </div>
+    </div>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     13 · DIVISOR 3
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide divisor" data-title="Bloque 3 · Identidades con Ángulos Compuestos">
+  <div class="dcontent">
+    <div class="dkicker">Bloque 3 · Clase 3</div>
+    <h2>Identidades con $\alpha \pm \beta$</h2>
+    <p>Cofunciones, cocientes, productos conjugados y fórmulas del ángulo doble</p>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     14 · EJERCICIOS RESUELTOS DE CLASE 3 (CON PESTAÑAS)
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide" data-title="Ejemplos de Clase 3 (26/11)">
+  <header class="ft"><h2>Identidades resueltas en clase (26/11/2026)</h2><span class="ftsub">Ejercicios 1a, 2 y 3</span></header>
+  <div class="fc">
+    <div class="tablist" role="tablist" aria-label="Ejercicios resueltos de la Clase 3" id="c3Tabs">
+      <button type="button" class="tab-btn" role="tab" id="c3t-0" aria-selected="true" data-panel="c3p-0">Ej. 1a · $\cos(\frac{\pi}{2}-x)=\sen x$</button>
+      <button type="button" class="tab-btn" role="tab" id="c3t-1" aria-selected="false" data-panel="c3p-1">Ej. 2 · Cociente con $\tan\alpha+\tan\beta$</button>
+      <button type="button" class="tab-btn" role="tab" id="c3t-2" aria-selected="false" data-panel="c3p-2">Ej. 3 · $\sen(\alpha+\beta)\sen(\alpha-\beta)$</button>
+    </div>
+
+    <div class="tab-panel" role="tabpanel" id="c3p-0" aria-labelledby="c3t-0" tabindex="0">
+      <div class="cuadro solucion">
+        <div class="ct">Ejercicio 1a — Demostrar $\cos\left(\dfrac{\pi}{2} - x\right) = \sen x$</div>
+        <div class="cb" style="font-size:19.5px; line-height:1.6;">
+          <p>Aplicamos $\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sen\alpha\sen\beta$ con $\alpha = \frac{\pi}{2}$ y $\beta = x$:</p>
+          $$\cos\left(\frac{\pi}{2}\right)\cos x + \sen\left(\frac{\pi}{2}\right)\sen x$$
+          <p>Como $\frac{\pi}{2}\text{ rad} = 90^\circ$, tenemos $\cos 90^\circ = 0$ y $\sen 90^\circ = 1$:</p>
+          $$0\cdot\cos x + 1\cdot\sen x = \sen x \implies \mathbf{\sen x = \sen x}\;\checkmark$$
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" role="tabpanel" id="c3p-1" aria-labelledby="c3t-1" hidden>
+      <div class="cuadro solucion">
+        <div class="ct">Ejercicio 2 — Demostrar $\dfrac{\sen(\alpha+\beta)}{\cos\alpha\cdot\cos\beta} = \tan\alpha + \tan\beta$</div>
+        <div class="cb" style="font-size:19.5px; line-height:1.6;">
+          <p><b>1) Expandimos el numerador</b> usando la fórmula de $\sen(\alpha+\beta)$:</p>
+          $$\frac{\sen\alpha\cos\beta + \cos\alpha\sen\beta}{\cos\alpha\cos\beta}$$
+          <p><b>2) Separamos en dos fracciones</b> y simplificamos factores iguales:</p>
+          $$\frac{\sen\alpha\cancel{\cos\beta}}{\cos\alpha\cancel{\cos\beta}} + \frac{\cancel{\cos\alpha}\sen\beta}{\cancel{\cos\alpha}\cos\beta} = \mathbf{\tan\alpha + \tan\beta}\;\checkmark$$
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" role="tabpanel" id="c3p-2" aria-labelledby="c3t-2" hidden>
+      <div class="cuadro solucion" style="margin-block-end:8px;">
+        <div class="ct">Ejercicio 3 — Demostrar $\sen(\alpha+\beta)\cdot\sen(\alpha-\beta) = \sen^2\alpha - \sen^2\beta$</div>
+        <div class="cb" style="font-size:18px; line-height:1.5;">
+          <p><b>1) Expandimos</b> ambos factores y aplicamos $(a+b)(a-b)=a^2-b^2$:</p>
+          $$(\sen\alpha\cos\beta + \cos\alpha\sen\beta)(\sen\alpha\cos\beta - \cos\alpha\sen\beta) = \sen^2\alpha\cos^2\beta - \cos^2\alpha\sen^2\beta$$
+          <p><b>2) Cambiamos $\cos^2$ por $1-\sen^2$</b> y cancelamos los términos cruzados:</p>
+          $$\sen^2\alpha(1-\sen^2\beta) - (1-\sen^2\alpha)\sen^2\beta = \sen^2\alpha - \cancel{\sen^2\alpha\sen^2\beta} - \sen^2\beta + \cancel{\sen^2\alpha\sen^2\beta} = \mathbf{\sen^2\alpha-\sen^2\beta}\;\checkmark$$
+        </div>
+      </div>
+      <div class="cuadro advertencia" style="margin-block-end:0;">
+        <div class="ct">Corrección de apuntes</div>
+        <div class="cb small">Al transcribir $\sen(\alpha+\beta)$, recuerda alternar los ángulos: $\sen\alpha\cos\beta + \cos\alpha\sen\beta$ (no repitas el primer producto dos veces).</div>
+      </div>
+    </div>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     15 · IDENTIDADES DERIVADAS (COFUNCIONES Y ÁNGULO DOBLE)
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide" data-title="Cofunciones y ángulo doble">
+  <header class="ft"><h2>Identidades derivadas de $\alpha \pm \beta$</h2><span class="ftsub">Atajos para el examen</span></header>
+  <div class="fc">
+    <div class="cols top">
+      <div class="col">
+        <div class="cuadro teoria">
+          <div class="ct">Cofunciones y traslaciones ($\frac{\pi}{2}\pm x$ y $\pi\pm x$)</div>
+          <div class="cb" style="font-size:17.5px; line-height:1.55;">
+            <p>Se demuestran directo sustituyendo $\cos\tfrac{\pi}{2}=0$, $\sen\tfrac{\pi}{2}=1$, $\cos\pi=-1$, $\sen\pi=0$:</p>
+            <ul>
+              <li>$\sen(\tfrac{\pi}{2}-x) = \cos x$ &nbsp;·&nbsp; $\cos(\tfrac{\pi}{2}-x) = \sen x$</li>
+              <li>$\sen(\pi-x) = \sen x$ &nbsp;·&nbsp; $\cos(\pi-x) = -\cos x$</li>
+              <li>$\tan(\tfrac{\pi}{4}+x) = \dfrac{1+\tan x}{1-\tan x}$</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="cuadro extra">
+          <div class="ct">Caso especial $\alpha = \beta = x$ (Ángulo doble)</div>
+          <div class="cb" style="font-size:17.5px; line-height:1.55;">
+            <p>Haciendo $\beta = \alpha = x$ en las tres fórmulas de suma:</p>
+            <ul>
+              <li>$\sen(2x) = \sen x\cos x + \cos x\sen x = \mathbf{2\sen x\cos x}$</li>
+              <li>$\cos(2x) = \mathbf{\cos^2 x - \sen^2 x} = 1 - 2\sen^2 x$</li>
+              <li>$\tan(2x) = \mathbf{\dfrac{2\tan x}{1 - \tan^2 x}}$</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cuadro pasos" style="margin-block-end:0;">
+      <div class="ct">Lectura inversa — reconocer el patrón desarrollado</div>
+      <div class="cb">
+        Si ves $\sen(x+y)\cos y - \cos(x+y)\sen y$, es la fórmula de resta $\sen(A-B)$ con $A=x+y$ y $B=y$: se colapsa en $\sen((x+y)-y) = \mathbf{\sen x}$ en un solo paso.
+      </div>
+    </div>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     16 · DIVISOR 4
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide divisor" data-title="Bloque 4 · Entrenamiento para el Examen">
+  <div class="dcontent">
+    <div class="dkicker">Bloque 4 · Repaso Final</div>
+    <h2>Entrenamiento para el Examen</h2>
+    <p>Práctica guiada, quiz interactivo y auditoría de errores (04/12/2026)</p>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     17 · PRÁCTICA GUIADA PARA LA PIZARRA (REVELABLE)
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide" data-title="Práctica guiada en pizarra">
+  <header class="ft"><h2>Práctica guiada — 4 ejercicios tipo examen</h2><span class="ftsub">Resuelve primero y luego comprueba</span></header>
+  <div class="fc">
+    <div class="cuadro info" style="margin-block-end:10px;">
+      <div class="ct">Reto de pizarra (uno por cada sección de la guía T4L1)</div>
+      <div class="cb">
+        <ol class="exlist">
+          <li><b>Fundamentales:</b> Demuestra que $\sec x - \cos x = \sen x\tan x$.</li>
+          <li><b>Técnica algebraica:</b> Demuestra que $\dfrac{1}{1-\sen x} + \dfrac{1}{1+\sen x} = 2\sec^2 x$.</li>
+          <li><b>Ángulo combinado:</b> Calcula el valor exacto de $\cos 75^\circ$ usando $45^\circ + 30^\circ$.</li>
+          <li><b>Ángulo compuesto:</b> Demuestra que $\cos(\alpha+\beta)\cdot\cos(\alpha-\beta) = \cos^2\alpha - \sen^2\beta$.</li>
+        </ol>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <button type="button" class="btn solid reveal" data-target="ans-prac" aria-expanded="false">Mostrar respuestas</button>
+      <span class="small" style="color:var(--gris); font-style:italic;">Trabaja cada demostración por un solo lado antes de revelar la clave.</span>
+    </div>
+    <div class="answers" id="ans-prac" aria-live="polite">
+      <p><b>1.</b> $\frac{1}{\cos x} - \cos x = \frac{1-\cos^2 x}{\cos x} = \frac{\sen^2 x}{\cos x} = \sen x\tan x$.</p>
+      <p><b>2.</b> Común denominador $(1-\sen x)(1+\sen x)=1-\sen^2 x=\cos^2 x$; arriba $(1+\sen x)+(1-\sen x)=2 \implies \frac{2}{\cos^2 x}=2\sec^2 x$.</p>
+      <p><b>3.</b> $\cos(45^\circ+30^\circ)=\frac{\sqrt{2}}{2}\cdot\frac{\sqrt{3}}{2}-\frac{\sqrt{2}}{2}\cdot\frac{1}{2} = \mathbf{\dfrac{\sqrt{6}-\sqrt{2}}{4}}$.</p>
+      <p><b>4.</b> $(\cos\alpha\cos\beta)^2 - (\sen\alpha\sen\beta)^2 = \cos^2\alpha(1-\sen^2\beta) - (1-\cos^2\alpha)\sen^2\beta = \mathbf{\cos^2\alpha-\sen^2\beta}$.</p>
+    </div>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     18 · QUIZ INTERACTIVO (5 PREGUNTAS)
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide" data-title="Quiz interactivo">
+  <header class="ft"><h2>Quiz rápido — Pon a prueba tu criterio</h2><span class="ftsub">Retroalimentación inmediata</span></header>
+  <div class="fc">
+    <div class="quiz-head">
+      <div class="tablist" role="tablist" aria-label="Preguntas del quiz" id="quizTabs" style="margin:0;">
+        <button type="button" class="tab-btn qtab" role="tab" id="qt-0" aria-selected="true" data-q="0">Pregunta 1</button>
+        <button type="button" class="tab-btn qtab" role="tab" id="qt-1" aria-selected="false" data-q="1">Pregunta 2</button>
+        <button type="button" class="tab-btn qtab" role="tab" id="qt-2" aria-selected="false" data-q="2">Pregunta 3</button>
+        <button type="button" class="tab-btn qtab" role="tab" id="qt-3" aria-selected="false" data-q="3">Pregunta 4</button>
+        <button type="button" class="tab-btn qtab" role="tab" id="qt-4" aria-selected="false" data-q="4">Pregunta 5</button>
+      </div>
+      <div class="quiz-score" aria-live="polite">Aciertos: <span id="qScore">0</span> / 5</div>
+    </div>
+
+    <div class="qcard" role="tabpanel" aria-labelledby="qt-0" data-qidx="0" data-exp="De la identidad pitagórica $1+\\tan^2(x)=\\sec^2(x)$ se despeja directamente $\\sec^2(x)-\\tan^2(x)=1$.">
+      <div class="qtext"><b>1.</b> ¿Cuál de las siguientes igualdades corresponde a una identidad pitagórica válida para todo $x$ donde esté definida?</div>
+      <button type="button" class="opt" data-ok="0">A) $\sen^2(x) - \cos^2(x) = 1$</button>
+      <button type="button" class="opt" data-ok="1">B) $\sec^2(x) - \tan^2(x) = 1$</button>
+      <button type="button" class="opt" data-ok="0">C) $1 + \sec^2(x) = \tan^2(x)$</button>
+      <button type="button" class="opt" data-ok="0">D) $\cot^2(x) + \csc^2(x) = 1$</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="qcard" role="tabpanel" aria-labelledby="qt-1" hidden data-qidx="1" data-exp="Multiplicando por la conjugada $(1+\cos x)$ obtenemos $\frac{\sen x(1+\cos x)}{1-\cos^2 x}=\frac{\sen x(1+\cos x)}{\sen^2 x}=\frac{1+\cos x}{\sen x}=\csc x+\cot x$.">
+      <div class="qtext"><b>2.</b> Al multiplicar $\dfrac{\sen x}{1 - \cos x}$ arriba y abajo por la conjugada $(1 + \cos x)$ y simplificar, se obtiene:</div>
+      <button type="button" class="opt" data-ok="0">A) $\sec x + \tan x$</button>
+      <button type="button" class="opt" data-ok="0">B) $1 - \cos x$</button>
+      <button type="button" class="opt" data-ok="1">C) $\csc x + \cot x$</button>
+      <button type="button" class="opt" data-ok="0">D) $\sen x \cos x$</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="qcard" role="tabpanel" aria-labelledby="qt-2" hidden data-qidx="2" data-exp="Recuerda que en $\cos(\alpha+\beta)$ el signo se invierte: $\cos 45^\circ\cos 30^\circ - \sen 45^\circ\sen 30^\circ = \frac{\sqrt{6}-\sqrt{2}}{4}$.">
+      <div class="qtext"><b>3.</b> ¿Cuál es el valor exacto de $\cos 75^\circ$ descomponiendo $75^\circ = 45^\circ + 30^\circ$?</div>
+      <button type="button" class="opt" data-ok="0">A) $\dfrac{\sqrt{6}+\sqrt{2}}{4}$</button>
+      <button type="button" class="opt" data-ok="1">B) $\dfrac{\sqrt{6}-\sqrt{2}}{4}$</button>
+      <button type="button" class="opt" data-ok="0">C) $\dfrac{\sqrt{2}+\sqrt{3}}{2}$</button>
+      <button type="button" class="opt" data-ok="0">D) $\dfrac{\sqrt{3}-1}{2}$</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="qcard" role="tabpanel" aria-labelledby="qt-3" hidden data-qidx="3" data-exp="$\cos 70^\circ\cos 25^\circ + \sen 70^\circ\sen 25^\circ$ coincide exactamente con $\cos(70^\circ - 25^\circ) = \cos 45^\circ = \frac{\sqrt{2}}{2}$.">
+      <div class="qtext"><b>4.</b> La expresión $\cos 70^\circ \cdot \cos 25^\circ + \sen 70^\circ \cdot \sen 25^\circ$ es exactamente igual a:</div>
+      <button type="button" class="opt" data-ok="0">A) $\cos 95^\circ$</button>
+      <button type="button" class="opt" data-ok="0">B) $\sen 45^\circ = \frac{1}{2}$</button>
+      <button type="button" class="opt" data-ok="1">C) $\cos 45^\circ = \dfrac{\sqrt{2}}{2}$</button>
+      <button type="button" class="opt" data-ok="0">D) $\sen 95^\circ$</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="qcard" role="tabpanel" aria-labelledby="qt-4" hidden data-qidx="4" data-exp="Al expandir $\frac{\sen\alpha\cos\beta+\cos\alpha\sen\beta}{\cos\alpha\cos\beta}$ y separar en dos fracciones se cancelan $\cos\beta$ y $\cos\alpha$, resultando $\tan\alpha+\tan\beta$.">
+      <div class="qtext"><b>5.</b> Según lo demostrado en clase, la fracción $\dfrac{\sen(\alpha+\beta)}{\cos\alpha\cdot\cos\beta}$ equivale a:</div>
+      <button type="button" class="opt" data-ok="0">A) $\tan\alpha \cdot \tan\beta$</button>
+      <button type="button" class="opt" data-ok="1">B) $\tan\alpha + \tan\beta$</button>
+      <button type="button" class="opt" data-ok="0">C) $\cot\alpha + \cot\beta$</button>
+      <button type="button" class="opt" data-ok="0">D) $1 - \tan\alpha\tan\beta$</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     19 · DETECTA EL ERROR (AUDITORÍA DE CLASE)
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide" data-title="Detecta el error">
+  <header class="ft"><h2>Detecta el error — Haz clic en cada afirmación</h2><span class="ftsub">Verdadero o trampa de examen</span></header>
+  <div class="fc" style="justify-content:center;">
+    <button type="button" class="err-btn" data-ok="0" data-exp="<b>Error.</b> El seno no es lineal: $\sen(30^\circ+60^\circ)=\sen 90^\circ=1$, mientras que $\frac{1}{2}+\frac{\sqrt{3}}{2}\approx 1{,}366$.">
+      <span class="st">FRASE 1</span>
+      <span class="tx">«Como el seno abre un paréntesis, $\sen(\alpha + \beta) = \sen\alpha + \sen\beta$.»<span class="ex"></span></span>
+    </button>
+    <button type="button" class="err-btn" data-ok="0" data-exp="<b>Error de radicales.</b> El denominador común da $\frac{\sqrt{3}+3\sqrt{3}}{3}=\frac{4\sqrt{3}}{3}$. Nunca omitas el $\sqrt{3}$.">
+      <span class="st">FRASE 2</span>
+      <span class="tx">«Al sumar $\dfrac{\sqrt{3}}{3} + \sqrt{3}$ se obtiene $\dfrac{4}{3}$.»<span class="ex"></span></span>
+    </button>
+    <button type="button" class="err-btn" data-ok="0" data-exp="<b>Error de signo.</b> En la suma del coseno el signo central es negativo: $\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sen\alpha\sen\beta$.">
+      <span class="st">FRASE 3</span>
+      <span class="tx">«La fórmula de suma del coseno es $\cos(\alpha+\beta) = \cos\alpha\cos\beta + \sen\alpha\sen\beta$.»<span class="ex"></span></span>
+    </button>
+    <button type="button" class="err-btn" data-ok="0" data-exp="<b>Error de método.</b> En una demostración solo se transforma un lado; pasar términos al otro miembro supone lo que se quiere probar.">
+      <span class="st">FRASE 4</span>
+      <span class="tx">«Para demostrar $\sec^2 x = 1+\tan^2 x$ basta pasar $\tan^2 x$ restando al otro lado.»<span class="ex"></span></span>
+    </button>
+    <button type="button" class="err-btn" data-ok="1" data-exp="<b>Correcto.</b> Usando $\cos(\frac{\pi}{2}-x)=\cos 90^\circ\cos x + \sen 90^\circ\sen x = 0 + 1\cdot\sen x = \sen x$.">
+      <span class="st">FRASE 5</span>
+      <span class="tx">«Usando la resta de ángulos, $\cos\left(\dfrac{\pi}{2} - x\right)$ es exactamente igual a $\sen x$.»<span class="ex"></span></span>
+    </button>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     20 · CIERRE Y CHECKLIST PARA EL EXAMEN
+     ══════════════════════════════════════════════════════════ -->
+<section class="slide" data-title="Cierre y checklist del examen">
+  <header class="ft"><h2>Cierre de la clase — Checklist para el Examen (04/12/2026)</h2><span class="ftsub">Prepárate para sacar 20/20</span></header>
+  <div class="fc">
+    <div class="cols top">
+      <div class="col">
+        <div class="cuadro teoria">
+          <div class="ct">Los 4 pilares que debes dominar</div>
+          <div class="cb">
+            <ol>
+              <li><b>Identidades fundamentales:</b> cociente, recíprocas y las 3 pitagóricas con su argumento $(x)$.</li>
+              <li><b>Álgebra trigonométrica:</b> pasar a $\sen/\cos$, factorizar, doble C y multiplicar por la conjugada.</li>
+              <li><b>Fórmulas $\alpha \pm \beta$:</b> signos del seno (igual) y del coseno (opuesto), más radicales exactos.</li>
+              <li><b>Identidades compuestas:</b> expandir, sustituir $\frac{\pi}{2}$ o $\pi$, separar denominadores y usar conjugados.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="cuadro advertencia" style="margin-block-end:0;">
+          <div class="ct">Checklist antes de entregar tu examen</div>
+          <div class="cb">
+            <ul>
+              <li>¿Trabajé un solo lado en cada identidad sin cruzar el signo $=$?</li>
+              <li>¿Puse el signo <b>menos</b> en $\cos(\alpha+\beta)$ y <b>más</b> en $\cos(\alpha-\beta)$?</li>
+              <li>¿Escribí $\sqrt{3}$, $\sqrt{2}$ y $\sqrt{6}$ completos y racionalicé la tangente?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="cuadro extra">
+          <div class="ct">Práctica en la Guía Temática T4L1 (120 ejercicios)</div>
+          <div class="cb">
+            <p>La guía <code>guia_t4l1_identidades_trigonometricas.pdf</code> tiene <b>30 ejercicios por cada una de las 4 secciones</b>:</p>
+            <ul>
+              <li><b>Sección 1 (1–30):</b> Identidades fundamentales (cociente, recíprocas, pitagóricas).</li>
+              <li><b>Sección 2 (1–30):</b> Factorización, común denominador y conjugada.</li>
+              <li><b>Sección 3 (1–30):</b> Valores exactos con $\alpha\pm\beta$, lectura inversa y cuadrantes.</li>
+              <li><b>Sección 4 (1–30):</b> Identidades compuestas, cofunciones y simulacro de examen.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cuadro info" style="margin-block-end:8px;">
+          <div class="ct">Consejo de estudio</div>
+          <div class="cb">Usa los <b>3 laboratorios interactivos</b> de estas diapositivas y compara tus pasos con la <b>Clave Comentada</b> de la guía.</div>
+        </div>
+        <p class="center" style="font-family:var(--font-title); font-size:24px; color:var(--primario);">¡Éxito en el examen del 04/12! · Mathwizards</p>
+      </div>
+    </div>
+  </div>
+  <footer class="ff"><span>Mathwizards</span><span>T4L1 — Identidades y Suma de Ángulos</span><span class="pn"></span></footer>
+</section>
+
+</main><!-- /#stage -->
+
+<!-- Índice rápido -->
+<nav id="toc" aria-label="Índice de diapositivas" hidden>
+  <div class="toc-title">Índice de diapositivas</div>
+  <div id="tocList"></div>
+</nav>
+
+<!-- HUD -->
+<div id="hud">
+  <button type="button" id="tocBtn" aria-expanded="false" aria-controls="toc" aria-label="Abrir índice de diapositivas (tecla M)">☰ Índice</button>
+  <button type="button" id="prev" aria-label="Diapositiva anterior (Flecha izquierda)">‹</button>
+  <span class="nav-n" id="navN" aria-live="polite">1 / 20</span>
+  <button type="button" id="next" aria-label="Siguiente diapositiva (Flecha derecha)">›</button>
+  <button type="button" id="fs" aria-label="Alternar pantalla completa (tecla F)">Pantalla completa</button>
+</div>
+<div class="kbd-hint">← → navegar · M índice · F pantalla completa</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   0 · Carga de KaTeX (local offline con respaldo CDN)
+   ============================================================ */
+var MACROS = {"\\sen": "\\operatorname{sen}"};
+var KATEX_OPTS = {
+  delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],
+  macros: MACROS,
+  throwOnError:false
+};
+function typeset(el){
+  if (window.renderMathInElement) renderMathInElement(el || document.body, KATEX_OPTS);
+}
+function loadScript(src, fallback, onload){
+  var s = document.createElement("script");
+  s.src = src;
+  s.onload = onload;
+  s.onerror = function(){
+    if (!fallback) return;
+    var f = document.createElement("script");
+    f.src = fallback;
+    f.onload = onload;
+    document.body.appendChild(f);
+  };
+  document.body.appendChild(s);
+}
+loadScript(
+  "../assets/katex/katex.min.js",
+  "https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js",
+  function(){
+    loadScript(
+      "../assets/katex/auto-render.min.js",
+      "https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js",
+      function(){
+        typeset(document.body);
+        renderIdLab();
+        renderSumLab();
+        renderExCalc();
+      }
+    );
+  }
+);
+
+/* ============================================================
+   1 · Utilidades y Navegación del Deck
+   ============================================================ */
+function $(id){ return document.getElementById(id); }
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+function dec(v,n){
+  var d = n === undefined ? 4 : n;
+  var r = Math.abs(v) < 1e-9 ? 0 : v;
+  return r.toFixed(d).replace(".", ",");
+}
+
+var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+var cur = 0;
+
+slides.forEach(function(s, i){
+  var pn = s.querySelector(".pn");
+  if (pn) pn.textContent = (i + 1) + " / " + slides.length;
+  var ft = s.querySelector(".ft");
+  if (ft){
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "ftlogo");
+    svg.setAttribute("aria-hidden", "true");
+    var use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttribute("href", "#mwlogo");
+    svg.appendChild(use);
+    ft.insertBefore(svg, ft.firstChild);
+  }
+});
+
+var toc = $("toc");
+var tocBtn = $("tocBtn");
+var tocList = $("tocList");
+slides.forEach(function(s, i){
+  var b = document.createElement("button");
+  b.type = "button";
+  b.innerHTML = '<span class="tn">' + (i + 1) + '.</span><span>' + (s.dataset.title || ("Diapositiva " + (i + 1))) + '</span>';
+  b.addEventListener("click", function(){
+    show(i);
+    closeToc(true);
+  });
+  tocList.appendChild(b);
+});
+
+function openToc(){
+  toc.hidden = false;
+  tocBtn.setAttribute("aria-expanded", "true");
+  var curBtn = tocList.children[cur];
+  if (curBtn) curBtn.focus();
+}
+function closeToc(returnFocus){
+  toc.hidden = true;
+  tocBtn.setAttribute("aria-expanded", "false");
+  if (returnFocus) tocBtn.focus();
+}
+function updateToc(){
+  Array.prototype.forEach.call(tocList.children, function(btn, idx){
+    btn.classList.toggle("cur", idx === cur);
+  });
+}
+
+function show(n){
+  n = clamp(n, 0, slides.length - 1);
+  if (n === cur) return;
+  slides[cur].classList.remove("active");
+  cur = n;
+  slides[cur].classList.add("active");
+  $("navN").textContent = (cur + 1) + " / " + slides.length;
+  $("progress").style.width = ((cur + 1) / slides.length * 100) + "%";
+  updateToc();
+  var sim = slides[cur].dataset.sim;
+  if (sim === "idlab") renderIdLab();
+  if (sim === "sumlab") renderSumLab();
+  if (sim === "excalc") renderExCalc();
+}
+
+$("next").addEventListener("click", function(){ show(cur + 1); });
+$("prev").addEventListener("click", function(){ show(cur - 1); });
+tocBtn.addEventListener("click", function(e){
+  e.stopPropagation();
+  if (toc.hidden) openToc(); else closeToc(false);
+});
+document.addEventListener("click", function(e){
+  if (!toc.hidden && !toc.contains(e.target) && e.target !== tocBtn){
+    closeToc(false);
+  }
+});
+$("fs").addEventListener("click", function(){
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+});
+
+document.addEventListener("keydown", function(e){
+  var t = e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
+  if (e.key === "Escape" && !toc.hidden){
+    e.preventDefault();
+    closeToc(true);
+    return;
+  }
+  if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " "){
+    e.preventDefault(); show(cur + 1);
+  } else if (e.key === "ArrowLeft" || e.key === "PageUp"){
+    e.preventDefault(); show(cur - 1);
+  } else if (e.key === "Home"){
+    e.preventDefault(); show(0);
+  } else if (e.key === "End"){
+    e.preventDefault(); show(slides.length - 1);
+  } else if (e.key === "m" || e.key === "M"){
+    e.preventDefault();
+    if (toc.hidden) openToc(); else closeToc(true);
+  } else if (e.key === "f" || e.key === "F"){
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  }
+});
+
+function fit(){
+  var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+  $("stage").style.transform = "scale(" + s + ")";
+}
+window.addEventListener("resize", fit);
+fit();
+$("progress").style.width = (1 / slides.length * 100) + "%";
+$("navN").textContent = "1 / " + slides.length;
+updateToc();
+
+/* ============================================================
+   2 · Helper accesible para grupos de pestañas (ARIA Tablist)
+   ============================================================ */
+function wireTablist(container, onSelect){
+  if (!container) return;
+  var tabs = function(){ return Array.prototype.slice.call(container.querySelectorAll('[role="tab"]')); };
+  container.addEventListener("click", function(e){
+    var btn = e.target.closest('[role="tab"]');
+    if (!btn) return;
+    activate(btn);
+  });
+  container.addEventListener("keydown", function(e){
+    var list = tabs();
+    var idx = list.indexOf(document.activeElement);
+    if (idx < 0) return;
+    var nextIdx = -1;
+    if (e.key === "ArrowRight") nextIdx = (idx + 1) % list.length;
+    else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + list.length) % list.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = list.length - 1;
+    if (nextIdx >= 0){
+      e.preventDefault();
+      e.stopPropagation();
+      list[nextIdx].focus();
+      activate(list[nextIdx]);
+    }
+  });
+  function activate(btn){
+    var list = tabs();
+    list.forEach(function(t){
+      var sel = (t === btn);
+      t.setAttribute("aria-selected", sel ? "true" : "false");
+      var pid = t.dataset.panel;
+      if (pid && $(pid)){
+        $(pid).hidden = !sel;
+        if (sel) $(pid).setAttribute("tabindex", "0");
+        else $(pid).removeAttribute("tabindex");
+      }
+    });
+    if (onSelect) onSelect(btn, list.indexOf(btn));
+  }
+}
+
+/* ============================================================
+   3 · Inspector Pitagórico (Slide 4)
+   ============================================================ */
+var PIT_DATA = [
+  {
+    base: "cos x", alt: "sen x", hip: "r = 1",
+    msg: "Por el teorema de Pitágoras en el triángulo unitario: $(\\cos x)^2 + (\\sen x)^2 = 1^2 \\implies \\mathbf{\\sen^2(x)+\\cos^2(x)=1}$."
+  },
+  {
+    base: "1", alt: "tan x", hip: "sec x",
+    msg: "Dividiendo toda la identidad $\\sen^2 x + \\cos^2 x = 1$ entre $\\cos^2 x$: $\\frac{\\sen^2 x}{\\cos^2 x}+1=\\frac{1}{\\cos^2 x} \\implies \\mathbf{\\tan^2(x)+1=\\sec^2(x)}$."
+  },
+  {
+    base: "cot x", alt: "1", hip: "csc x",
+    msg: "Dividiendo toda la identidad $\\sen^2 x + \\cos^2 x = 1$ entre $\\sen^2 x$: $1+\\frac{\\cos^2 x}{\\sen^2 x}=\\frac{1}{\\sen^2 x} \\implies \\mathbf{1+\\cot^2(x)=\\csc^2(x)}$."
+  }
+];
+function setPit(idx){
+  var d = PIT_DATA[idx];
+  $("pitBase").textContent = d.base;
+  $("pitAlt").textContent = d.alt;
+  $("pitHip").textContent = d.hip;
+  $("pitMsg").innerHTML = d.msg;
+  typeset($("pitMsg"));
+}
+wireTablist($("pitTabs"), function(_, idx){ setPit(idx); });
+setPit(0);
+
+/* ============================================================
+   4 · Steppers revelables (Slides 5 y 11)
+   ============================================================ */
+Array.prototype.forEach.call(document.querySelectorAll(".step-controls"), function(ctrl){
+  var id = ctrl.dataset.stepper;
+  var wrap = $(id);
+  var panels = Array.prototype.slice.call(wrap.querySelectorAll(".step-panel"));
+  var badge = $(id + "-badge");
+  var step = 0;
+  function sync(){
+    panels.forEach(function(p, idx){ p.classList.toggle("show", idx < step); });
+    if (badge) badge.textContent = "Paso " + step + " / " + panels.length;
+  }
+  ctrl.querySelector('[data-action="next"]').addEventListener("click", function(){
+    if (step < panels.length) step++;
+    sync();
+  });
+  ctrl.querySelector('[data-action="all"]').addEventListener("click", function(){
+    step = panels.length; sync();
+  });
+  ctrl.querySelector('[data-action="reset"]').addEventListener("click", function(){
+    step = 0; sync();
+  });
+  sync();
+});
+
+/* ============================================================
+   5 · Laboratorio 1: Constructor de Identidades (Slide 6)
+   ============================================================ */
+var ID_LAB = [
+  {
+    tab: "Ej. 2 · (1−sen²)(1+tan²)",
+    goal: "$$(1 - \\sen^2 x)(1 + \\tan^2 x) = 1$$",
+    start: "$$(1 - \\sen^2 x)(1 + \\tan^2 x)$$",
+    steps: [
+      {
+        opts: [
+          {txt:"Sustituir $1-\\sen^2 x=\\cos^2 x$ y $\\tan^2 x=\\frac{\\sen^2 x}{\\cos^2 x}$", ok:true, fb:"¡Exacto! Convertimos todo a seno y coseno manteniendo solo el lado izquierdo."},
+          {txt:"Pasar $(1+\\tan^2 x)$ dividiendo al lado derecho", ok:false, fb:"¡Cuidado! No puedes pasar factores al otro lado: eso asume la igualdad en lugar de demostrarla."},
+          {txt:"Reemplazar $1-\\sen^2 x$ por $\\sec^2 x$", ok:false, fb:"Revisa las pitagóricas: $1-\\sen^2 x = \\cos^2 x$, no $\\sec^2 x$."}
+        ],
+        expr: "$$= \\cos^2 x\\left(1 + \\frac{\\sen^2 x}{\\cos^2 x}\\right)$$"
+      },
+      {
+        opts: [
+          {txt:"Sumar fracciones dentro del paréntesis con denominador común $\\cos^2 x$", ok:true, fb:"¡Bien! Así aparece $\\cos^2 x + \\sen^2 x$ en el numerador."},
+          {txt:"Cancelar directamente $\\cos^2 x$ con el $1$ del paréntesis", ok:false, fb:"No se cancela un factor solo con un sumando; primero hay que sacar denominador común."}
+        ],
+        expr: "$$= \\cos^2 x\\left(\\frac{\\cos^2 x + \\sen^2 x}{\\cos^2 x}\\right)$$"
+      },
+      {
+        opts: [
+          {txt:"Simplificar $\\cos^2 x$ y aplicar $\\cos^2 x + \\sen^2 x = 1$", ok:true, fb:"¡Identidad demostrada! Llegamos limpiamente a $1 = 1$."},
+          {txt:"Escribir $\\cos^2 x + \\sen^2 x = 0$", ok:false, fb:"La identidad pitagórica fundamental suma $1$, no $0$."}
+        ],
+        expr: "$$= \\cos^2 x + \\sen^2 x = 1 \\quad\\checkmark$$"
+      }
+    ]
+  },
+  {
+    tab: "tan x + cot x",
+    goal: "$$\\tan x + \\cot x = \\sec x \\csc x$$",
+    start: "$$\\tan x + \\cot x$$",
+    steps: [
+      {
+        opts: [
+          {txt:"Expresar en seno y coseno: $\\dfrac{\\sen x}{\\cos x} + \\dfrac{\\cos x}{\\sen x}$", ok:true, fb:"¡Correcto! Cuando se mezclan razones distintas, pasar a $\\sen$ y $\\cos$ es el mejor camino."},
+          {txt:"Reemplazar $\\tan x + \\cot x$ por $1$", ok:false, fb:"El producto $\\tan x\\cdot\\cot x$ vale $1$, pero la suma no vale $1$."}
+        ],
+        expr: "$$= \\frac{\\sen x}{\\cos x} + \\frac{\\cos x}{\\sen x}$$"
+      },
+      {
+        opts: [
+          {txt:"Sumar las fracciones con denominador común $\\cos x \\sen x$", ok:true, fb:"¡Muy bien! Queda $\\sen^2 x + \\cos^2 x$ arriba."},
+          {txt:"Sumar numeradores y denominadores por separado", ok:false, fb:"Error algebraico: $\\frac{a}{b}+\\frac{c}{d} \\neq \\frac{a+c}{b+d}$."}
+        ],
+        expr: "$$= \\frac{\\sen^2 x + \\cos^2 x}{\\cos x\\sen x}$$"
+      },
+      {
+        opts: [
+          {txt:"Sustituir $\\sen^2 x + \\cos^2 x = 1$ y aplicar recíprocas", ok:true, fb:"¡Demostrada! $\\frac{1}{\\cos x}\\cdot\\frac{1}{\\sen x} = \\sec x\\csc x$."},
+          {txt:"Dejar $\\frac{\\sen^2 x}{\\cos x}$ y cancelar $\\cos^2 x$", ok:false, fb:"No puedes cancelar sumandos del numerador con factores del denominador."}
+        ],
+        expr: "$$= \\frac{1}{\\cos x}\\cdot\\frac{1}{\\sen x} = \\sec x\\csc x \\quad\\checkmark$$"
+      }
+    ]
+  },
+  {
+    tab: "Común denom.",
+    goal: "$$\\frac{\\cos x}{1+\\sen x} + \\tan x = \\sec x$$",
+    start: "$$\\frac{\\cos x}{1+\\sen x} + \\tan x$$",
+    steps: [
+      {
+        opts: [
+          {txt:"Convertir $\\tan x = \\dfrac{\\sen x}{\\cos x}$ y sumar con denominador $(1+\\sen x)\\cos x$", ok:true, fb:"¡Excelente! Preparamos el terreno para usar $\\cos^2 x + \\sen^2 x = 1$."},
+          {txt:"Multiplicar ambos lados de la igualdad por $(1+\\sen x)$", ok:false, fb:"Recuerda: no operes sobre ambos lados a la vez."}
+        ],
+        expr: "$$= \\frac{\\cos^2 x + \\sen x(1+\\sen x)}{(1+\\sen x)\\cos x}$$"
+      },
+      {
+        opts: [
+          {txt:"Distribuir $\\sen x$ y agrupar $(\\cos^2 x + \\sen^2 x) = 1$", ok:true, fb:"¡Genial! El numerador se convierte en $1 + \\sen x$."},
+          {txt:"Cancelar $\\cos^2 x$ con $\\cos x$ del denominador", ok:false, fb:"$\\cos^2 x$ es un sumando, no un factor común de todo el numerador."}
+        ],
+        expr: "$$= \\frac{1 + \\sen x}{(1+\\sen x)\\cos x}$$"
+      },
+      {
+        opts: [
+          {txt:"Simplificar el factor $(1+\\sen x)$ y usar $\\frac{1}{\\cos x}=\\sec x$", ok:true, fb:"¡Listo! Llegamos a $\\sec x$."},
+          {txt:"Convertir $\\frac{1}{\\cos x}$ en $\\csc x$", ok:false, fb:"Cuidado: la recíproca de $\\cos x$ es $\\sec x$, no $\\csc x$."}
+        ],
+        expr: "$$= \\frac{1}{\\cos x} = \\sec x \\quad\\checkmark$$"
+      }
+    ]
+  },
+  {
+    tab: "Conjugada",
+    goal: "$$\\frac{1-\\cos x}{\\sen x} = \\frac{\\sen x}{1+\\cos x}$$",
+    start: "$$\\frac{1-\\cos x}{\\sen x}$$",
+    steps: [
+      {
+        opts: [
+          {txt:"Multiplicar numerador y denominador por la conjugada $(1+\\cos x)$", ok:true, fb:"¡Muy bien! Así buscamos $(1+\\cos x)$ en el denominador objetivo."},
+          {txt:"Elevar al cuadrado toda la fracción", ok:false, fb:"Elevar al cuadrado cambia el valor de la expresión."}
+        ],
+        expr: "$$= \\frac{(1-\\cos x)(1+\\cos x)}{\\sen x(1+\\cos x)}$$"
+      },
+      {
+        opts: [
+          {txt:"Aplicar diferencia de cuadrados: $(1-\\cos x)(1+\\cos x)=1-\\cos^2 x=\\sen^2 x$", ok:true, fb:"¡Exacto! Aparece $\\sen^2 x$ arriba."},
+          {txt:"Expandir $(1-\\cos x)(1+\\cos x)=1-\\cos x$", ok:false, fb:"Recuerda: $(a-b)(a+b)=a^2-b^2$, falta elevar $\\cos x$ al cuadrado."}
+        ],
+        expr: "$$= \\frac{\\sen^2 x}{\\sen x(1+\\cos x)}$$"
+      },
+      {
+        opts: [
+          {txt:"Simplificar un factor $\\sen x$ arriba y abajo", ok:true, fb:"¡Demostrada! Queda $\\frac{\\sen x}{1+\\cos x}$."},
+          {txt:"Cambiar $\\sen^2 x$ por $1+\\cos^2 x$", ok:false, fb:"El despeje correcto es $1-\\cos^2 x$, no $1+\\cos^2 x$."}
+        ],
+        expr: "$$= \\frac{\\sen x}{1+\\cos x} \\quad\\checkmark$$"
+      }
+    ]
+  },
+  {
+    tab: "Reto examen",
+    goal: "$$\\frac{\\tan x + \\sec x - 1}{\\tan x - \\sec x + 1} = \\tan x + \\sec x$$",
+    start: "$$\\frac{\\tan x + \\sec x - 1}{\\tan x - \\sec x + 1}$$",
+    steps: [
+      {
+        opts: [
+          {txt:"En el numerador sustituir $1$ por $\\sec^2 x - \\tan^2 x$", ok:true, fb:"¡Jugada maestra! Permite factorizar una diferencia de cuadrados."},
+          {txt:"Tachar $\\tan x$ arriba y abajo directamente", ok:false, fb:"Son sumandos, nunca se tachan en una suma."}
+        ],
+        expr: "$$= \\frac{(\\tan x + \\sec x) - (\\sec^2 x - \\tan^2 x)}{\\tan x - \\sec x + 1}$$"
+      },
+      {
+        opts: [
+          {txt:"Factorizar $\\sec^2 x-\\tan^2 x=(\\sec x-\\tan x)(\\sec x+\\tan x)$ y sacar factor común $(\\tan x+\\sec x)$", ok:true, fb:"¡Brillante! El segundo factor coincide exactamente con el denominador."},
+          {txt:"Cambiar $\\sec^2 x - \\tan^2 x$ de nuevo por $1$", ok:false, fb:"Eso nos devolvería al principio."}
+        ],
+        expr: "$$= \\frac{(\\tan x + \\sec x)(1 - \\sec x + \\tan x)}{\\tan x - \\sec x + 1}$$"
+      },
+      {
+        opts: [
+          {txt:"Cancelar el factor común $(\\tan x - \\sec x + 1)$", ok:true, fb:"¡Demostrada! Resultado exacto: $\\tan x + \\sec x$."},
+          {txt:"Multiplicar por $0$ el denominador", ok:false, fb:"Nunca se multiplica un denominador por cero."}
+        ],
+        expr: "$$= \\tan x + \\sec x \\quad\\checkmark$$"
+      }
+    ]
+  }
+];
+var idlabIdx = 0, idlabStep = 0;
+
+function initIdLabTabs(){
+  var wrap = $("idlabTabs");
+  wrap.innerHTML = "";
+  ID_LAB.forEach(function(item, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab-btn";
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", i === idlabIdx ? "true" : "false");
+    b.textContent = (i + 1) + ". " + item.tab;
+    b.dataset.idx = i;
+    wrap.appendChild(b);
+  });
+}
+wireTablist($("idlabTabs"), function(_, idx){
+  idlabIdx = idx;
+  idlabStep = 0;
+  renderIdLab();
+});
+
+function renderIdLab(){
+  var item = ID_LAB[idlabIdx];
+  $("idlabTarget").innerHTML = "<b>Meta:</b> " + item.goal;
+  var trail = $("idlabTrail");
+  trail.innerHTML = '<div class="idlab-step start"><b>Inicio (lado elegido):</b> ' + item.start + '</div>';
+  for (var s = 0; s < idlabStep; s++){
+    var isLast = (s === item.steps.length - 1);
+    trail.innerHTML += '<div class="idlab-step ' + (isLast ? "goal" : "") + '"><b>Paso ' + (s + 1) + ':</b> ' + item.steps[s].expr + '</div>';
+  }
+  var choices = $("idlabChoices");
+  var fb = $("idlabFb");
+  choices.innerHTML = "";
+  if (idlabStep >= item.steps.length){
+    $("idlabPrompt").textContent = "¡Demostración completada!";
+    fb.className = "idlab-fb ok";
+    fb.innerHTML = "<b>¡Excelente!</b> Has verificado la identidad operando únicamente sobre un lado.";
+  } else {
+    $("idlabPrompt").textContent = "Paso " + (idlabStep + 1) + " de " + item.steps.length + " — Elige la transformación correcta:";
+    var st = item.steps[idlabStep];
+    st.opts.forEach(function(op){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "idlab-opt";
+      btn.innerHTML = op.txt;
+      btn.addEventListener("click", function(){
+        if (op.ok){
+          btn.classList.add("good");
+          fb.className = "idlab-fb ok";
+          fb.innerHTML = op.fb;
+          idlabStep++;
+          setTimeout(renderIdLab, 260);
+        } else {
+          btn.classList.add("bad");
+          btn.disabled = true;
+          fb.className = "idlab-fb err";
+          fb.innerHTML = op.fb;
+          typeset(fb);
+        }
+      });
+      choices.appendChild(btn);
+    });
+  }
+  typeset(trail);
+  typeset($("idlabTarget"));
+  typeset(choices);
+  typeset(fb);
+}
+$("idlabReset").addEventListener("click", function(){
+  idlabStep = 0;
+  $("idlabFb").className = "idlab-fb";
+  $("idlabFb").textContent = "Selecciona una opción para avanzar sin cruzar el signo =.";
+  renderIdLab();
+});
+initIdLabTabs();
+
+/* ============================================================
+   6 · Laboratorio 2: Explorador Geométrico α ± β (Slide 10)
+   ============================================================ */
+var ALPHAS = [0, 30, 45, 60, 90, 120, 135, 150];
+var BETAS  = [0, 30, 45, 60, 90];
+var sumOp = 1; // +1 suma, -1 resta
+
+var EXACT_NOTABLE = {
+  0:   {s:"0", c:"1", t:"0", v:0},
+  30:  {s:"\\tfrac{1}{2}", c:"\\tfrac{\\sqrt{3}}{2}", t:"\\tfrac{\\sqrt{3}}{3}"},
+  45:  {s:"\\tfrac{\\sqrt{2}}{2}", c:"\\tfrac{\\sqrt{2}}{2}", t:"1"},
+  60:  {s:"\\tfrac{\\sqrt{3}}{2}", c:"\\tfrac{1}{2}", t:"\\sqrt{3}"},
+  90:  {s:"1", c:"0", t:null},
+  120: {s:"\\tfrac{\\sqrt{3}}{2}", c:"-\\tfrac{1}{2}", t:"-\\sqrt{3}"},
+  135: {s:"\\tfrac{\\sqrt{2}}{2}", c:"-\\tfrac{\\sqrt{2}}{2}", t:"-1"},
+  150: {s:"\\tfrac{1}{2}", c:"-\\tfrac{\\sqrt{3}}{2}", t:"-\\tfrac{\\sqrt{3}}{3}"}
+};
+
+function renderSumLab(){
+  var a = ALPHAS[+$("slAlpha").value];
+  var b = BETAS[+$("slBeta").value];
+  var res = a + sumOp * b;
+  $("slAlphaV").textContent = a;
+  $("slBetaV").textContent = b;
+
+  var opSym = sumOp > 0 ? "+" : "-";
+  $("sumTitle").innerHTML = "Evaluación para $" + a + "^\\circ " + opSym + " " + b + "^\\circ = " + res + "^\\circ$";
+
+  var ra = a * Math.PI / 180, rb = b * Math.PI / 180, rr = res * Math.PI / 180;
+  var sa = Math.sin(ra), ca = Math.cos(ra);
+  var sb = Math.sin(rb), cb = Math.cos(rb);
+  var sr = Math.sin(rr), cr = Math.cos(rr);
+  var tanUndef = Math.abs(cr) < 1e-9;
+  var tr = tanUndef ? NaN : sr / cr;
+
+  var ea = EXACT_NOTABLE[a], eb = EXACT_NOTABLE[b];
+  var sSign = sumOp > 0 ? "+" : "-";
+  var cSign = sumOp > 0 ? "-" : "+";
+  var tDenSign = sumOp > 0 ? "-" : "+";
+
+  var tanLine = "";
+  if (ea.t === null || eb.t === null){
+    tanLine = "<p><b>Tangente:</b> $\\tan " + a + "^\\circ$ o $\\tan " + b + "^\\circ$ es indefinida ($\\cos = 0$); usando $\\frac{\\sen}{\\cos}$: " + (tanUndef ? "<b>Indefinido</b>" : "$\\approx " + dec(tr) + "$") + "</p>";
+  } else if (tanUndef){
+    tanLine = "<p><b>Tangente:</b> $\\tan(" + a + "^\\circ " + opSym + " " + b + "^\\circ) = \\dfrac{" + ea.t + " " + opSym + " " + eb.t + "}{1 " + tDenSign + " (" + ea.t + ")(" + eb.t + ")} = \\dfrac{\\text{num}}{0} \\implies$ <b>Indefinido</b></p>";
+  } else {
+    tanLine = "<p><b>Tangente:</b> $\\tan(" + a + "^\\circ " + opSym + " " + b + "^\\circ) = \\dfrac{" + ea.t + " " + opSym + " (" + eb.t + ")}{1 " + tDenSign + " (" + ea.t + ")(" + eb.t + ")} \\approx \\mathbf{" + dec(tr) + "}$</p>";
+  }
+
+  $("sumFormulas").innerHTML =
+    "<p><b>Seno:</b> $\\sen(" + a + "^\\circ " + opSym + " " + b + "^\\circ) = (" + ea.s + ")(" + eb.c + ") " + sSign + " (" + ea.c + ")(" + eb.s + ") \\approx \\mathbf{" + dec(sr) + "}$</p>" +
+    "<p><b>Coseno:</b> $\\cos(" + a + "^\\circ " + opSym + " " + b + "^\\circ) = (" + ea.c + ")(" + eb.c + ") " + cSign + " (" + ea.s + ")(" + eb.s + ") \\approx \\mathbf{" + dec(cr) + "}$</p>" +
+    tanLine;
+
+  var fakeSin = sa + sumOp * sb;
+  var diff = Math.abs(sr - fakeSin);
+  $("sumTrap").innerHTML =
+    "<p><b>Fórmula correcta:</b> $\\sen(" + a + "^\\circ " + opSym + " " + b + "^\\circ) = \\mathbf{" + dec(sr) + "}$</p>" +
+    "<p><b>Error típico (distribuir):</b> $\\sen " + a + "^\\circ " + opSym + " \\sen " + b + "^\\circ = " + dec(sa) + " " + opSym + " " + dec(sb) + " = \\mathbf{" + dec(fakeSin) + "}$</p>" +
+    "<p style='color:" + (diff < 1e-6 ? "var(--gris)" : "var(--primario)") + ";'><b>Diferencia:</b> " + (diff < 1e-6 ? "Coinciden solo porque uno de los ángulos es $0^\\circ$ o simétrico; ¡en general nunca son iguales!" : "Falla por $" + dec(diff) + "$ (hasta supera $1$ si ambos suman $>1$).") + "</p>";
+
+  // Dibujar SVG del círculo unitario
+  var R = 105;
+  var ax = R * ca, ay = -R * sa;
+  var bx = R * cb, by = -R * sb;
+  var rx = R * cr, ry = -R * sr;
+  var svg = '<circle cx="0" cy="0" r="' + R + '" fill="none" stroke="#cfd0da" stroke-width="2"/>' +
+    '<line x1="-130" y1="0" x2="130" y2="0" stroke="#9a9aa2" stroke-width="1.5"/>' +
+    '<line x1="0" y1="-130" x2="0" y2="130" stroke="#9a9aa2" stroke-width="1.5"/>' +
+    '<line x1="0" y1="0" x2="' + ax.toFixed(1) + '" y2="' + ay.toFixed(1) + '" stroke="#E36322" stroke-width="3"/>' +
+    '<line x1="0" y1="0" x2="' + bx.toFixed(1) + '" y2="' + by.toFixed(1) + '" stroke="#E3229F" stroke-width="2.5" stroke-dasharray="4 3"/>' +
+    '<line x1="0" y1="0" x2="' + rx.toFixed(1) + '" y2="' + ry.toFixed(1) + '" stroke="#E2232D" stroke-width="3.5"/>' +
+    '<line x1="' + rx.toFixed(1) + '" y1="' + ry.toFixed(1) + '" x2="' + rx.toFixed(1) + '" y2="0" stroke="#E2232D" stroke-width="1.5" stroke-dasharray="3 3"/>' +
+    '<circle cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="4.5" fill="#E36322"/>' +
+    '<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="4.5" fill="#E3229F"/>' +
+    '<circle cx="' + rx.toFixed(1) + '" cy="' + ry.toFixed(1) + '" r="5.5" fill="#E2232D" stroke="#fff" stroke-width="1.5"/>' +
+    '<text x="' + (rx * 1.18).toFixed(1) + '" y="' + (ry * 1.18 + 4).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#E2232D">' + res + '°</text>';
+  $("sumSvg").innerHTML = svg;
+  typeset($("sumTitle"));
+  typeset($("sumFormulas"));
+  typeset($("sumTrap"));
+}
+$("slAlpha").addEventListener("input", renderSumLab);
+$("slBeta").addEventListener("input", renderSumLab);
+$("opPlus").addEventListener("click", function(){
+  sumOp = 1;
+  $("opPlus").className = "btn solid";
+  $("opMinus").className = "btn ghost";
+  renderSumLab();
+});
+$("opMinus").addEventListener("click", function(){
+  sumOp = -1;
+  $("opMinus").className = "btn solid";
+  $("opPlus").className = "btn ghost";
+  renderSumLab();
+});
+
+/* ============================================================
+   7 · Laboratorio 3: Calculadora Exacta (Slide 12)
+   ============================================================ */
+var EX_ANGLES = [
+  {
+    lbl:"15°", deg:15, decomp:"$15^\\circ = 45^\\circ - 30^\\circ$ &nbsp;(también $60^\\circ - 45^\\circ$)",
+    sen:{
+      steps:"$\\sen(45^\\circ-30^\\circ)=\\sen 45^\\circ\\cos 30^\\circ - \\cos 45^\\circ\\sen 30^\\circ = \\dfrac{\\sqrt{2}}{2}\\cdot\\dfrac{\\sqrt{3}}{2} - \\dfrac{\\sqrt{2}}{2}\\cdot\\dfrac{1}{2} = \\dfrac{\\sqrt{6}-\\sqrt{2}}{4}$",
+      res:"$\\dfrac{\\sqrt{6}-\\sqrt{2}}{4} \\approx 0{,}2588$"
+    },
+    cos:{
+      steps:"$\\cos(45^\\circ-30^\\circ)=\\cos 45^\\circ\\cos 30^\\circ + \\sen 45^\\circ\\sen 30^\\circ = \\dfrac{\\sqrt{2}}{2}\\cdot\\dfrac{\\sqrt{3}}{2} + \\dfrac{\\sqrt{2}}{2}\\cdot\\dfrac{1}{2} = \\dfrac{\\sqrt{6}+\\sqrt{2}}{4}$",
+      res:"$\\dfrac{\\sqrt{6}+\\sqrt{2}}{4} \\approx 0{,}9659$"
+    },
+    tan:{
+      steps:"$\\tan(45^\\circ-30^\\circ)=\\dfrac{1-\\frac{\\sqrt{3}}{3}}{1+\\frac{\\sqrt{3}}{3}}=\\dfrac{3-\\sqrt{3}}{3+\\sqrt{3}}\\cdot\\dfrac{3-\\sqrt{3}}{3-\\sqrt{3}}=\\dfrac{12-6\\sqrt{3}}{6}=2-\\sqrt{3}$",
+      res:"$2 - \\sqrt{3} \\approx 0{,}2679$"
+    }
+  },
+  {
+    lbl:"75°", deg:75, decomp:"$75^\\circ = 45^\\circ + 30^\\circ$ &nbsp;($= \\tfrac{5\\pi}{12}\\text{ rad}$)",
+    sen:{
+      steps:"$\\sen(45^\\circ+30^\\circ)=\\sen 45^\\circ\\cos 30^\\circ + \\cos 45^\\circ\\sen 30^\\circ = \\dfrac{\\sqrt{2}}{2}\\cdot\\dfrac{\\sqrt{3}}{2} + \\dfrac{\\sqrt{2}}{2}\\cdot\\dfrac{1}{2} = \\dfrac{\\sqrt{6}+\\sqrt{2}}{4}$",
+      res:"$\\dfrac{\\sqrt{6}+\\sqrt{2}}{4} \\approx 0{,}9659$"
+    },
+    cos:{
+      steps:"$\\cos(45^\\circ+30^\\circ)=\\cos 45^\\circ\\cos 30^\\circ - \\sen 45^\\circ\\sen 30^\\circ = \\dfrac{\\sqrt{2}}{2}\\cdot\\dfrac{\\sqrt{3}}{2} - \\dfrac{\\sqrt{2}}{2}\\cdot\\dfrac{1}{2} = \\dfrac{\\sqrt{6}-\\sqrt{2}}{4}$",
+      res:"$\\dfrac{\\sqrt{6}-\\sqrt{2}}{4} \\approx 0{,}2588$"
+    },
+    tan:{
+      steps:"$\\tan(45^\\circ+30^\\circ)=\\dfrac{1+\\frac{\\sqrt{3}}{3}}{1-\\frac{\\sqrt{3}}{3}}=\\dfrac{3+\\sqrt{3}}{3-\\sqrt{3}}\\cdot\\dfrac{3+\\sqrt{3}}{3+\\sqrt{3}}=\\dfrac{12+6\\sqrt{3}}{6}=2+\\sqrt{3}$",
+      res:"$2 + \\sqrt{3} \\approx 3{,}7321$"
+    }
+  },
+  {
+    lbl:"105° (clase)", deg:105, decomp:"$105^\\circ = 60^\\circ + 45^\\circ$ &nbsp;($= \\tfrac{7\\pi}{12}\\text{ rad}$)",
+    sen:{
+      steps:"$\\sen(60^\\circ+45^\\circ)=\\sen 60^\\circ\\cos 45^\\circ + \\cos 60^\\circ\\sen 45^\\circ = \\dfrac{\\sqrt{3}}{2}\\cdot\\dfrac{\\sqrt{2}}{2} + \\dfrac{1}{2}\\cdot\\dfrac{\\sqrt{2}}{2} = \\dfrac{\\sqrt{6}+\\sqrt{2}}{4}$",
+      res:"$\\dfrac{\\sqrt{6}+\\sqrt{2}}{4} \\approx 0{,}9659$"
+    },
+    cos:{
+      steps:"$\\cos(60^\\circ+45^\\circ)=\\cos 60^\\circ\\cos 45^\\circ - \\sen 60^\\circ\\sen 45^\\circ = \\dfrac{1}{2}\\cdot\\dfrac{\\sqrt{2}}{2} - \\dfrac{\\sqrt{3}}{2}\\cdot\\dfrac{\\sqrt{2}}{2} = \\dfrac{\\sqrt{2}-\\sqrt{6}}{4}$",
+      res:"$\\dfrac{\\sqrt{2}-\\sqrt{6}}{4} \\approx -0{,}2588$"
+    },
+    tan:{
+      steps:"$\\tan(60^\\circ+45^\\circ)=\\dfrac{\\sqrt{3}+1}{1-\\sqrt{3}}=-\\dfrac{\\sqrt{3}+1}{\\sqrt{3}-1}\\cdot\\dfrac{\\sqrt{3}+1}{\\sqrt{3}+1}=-\\dfrac{4+2\\sqrt{3}}{2}=-(2+\\sqrt{3})$",
+      res:"$-2 - \\sqrt{3} \\approx -3{,}7321$"
+    }
+  },
+  {
+    lbl:"165°", deg:165, decomp:"$165^\\circ = 120^\\circ + 45^\\circ$ &nbsp;(cuadrante II)",
+    sen:{
+      steps:"$\\sen(120^\\circ+45^\\circ)=\\dfrac{\\sqrt{3}}{2}\\cdot\\dfrac{\\sqrt{2}}{2} + \\left(-\\dfrac{1}{2}\\right)\\dfrac{\\sqrt{2}}{2} = \\dfrac{\\sqrt{6}-\\sqrt{2}}{4}$",
+      res:"$\\dfrac{\\sqrt{6}-\\sqrt{2}}{4} \\approx 0{,}2588$"
+    },
+    cos:{
+      steps:"$\\cos(120^\\circ+45^\\circ)=\\left(-\\dfrac{1}{2}\\right)\\dfrac{\\sqrt{2}}{2} - \\dfrac{\\sqrt{3}}{2}\\cdot\\dfrac{\\sqrt{2}}{2} = -\\dfrac{\\sqrt{6}+\\sqrt{2}}{4}$",
+      res:"$-\\dfrac{\\sqrt{6}+\\sqrt{2}}{4} \\approx -0{,}9659$"
+    },
+    tan:{
+      steps:"$\\tan(120^\\circ+45^\\circ)=\\dfrac{-\\sqrt{3}+1}{1-(-\\sqrt{3})(1)}=\\dfrac{1-\\sqrt{3}}{1+\\sqrt{3}}=\\dfrac{(1-\\sqrt{3})^2}{1-3}=\\dfrac{4-2\\sqrt{3}}{-2}=-2+\\sqrt{3}$",
+      res:"$-2 + \\sqrt{3} \\approx -0{,}2679$"
+    }
+  },
+  {
+    lbl:"195°", deg:195, decomp:"$195^\\circ = 150^\\circ + 45^\\circ$ &nbsp;(cuadrante III)",
+    sen:{
+      steps:"$\\sen(150^\\circ+45^\\circ)=\\dfrac{1}{2}\\cdot\\dfrac{\\sqrt{2}}{2}+\\left(-\\dfrac{\\sqrt{3}}{2}\\right)\\dfrac{\\sqrt{2}}{2}=\\dfrac{\\sqrt{2}-\\sqrt{6}}{4}=-\\dfrac{\\sqrt{6}-\\sqrt{2}}{4}$",
+      res:"$-\\dfrac{\\sqrt{6}-\\sqrt{2}}{4} \\approx -0{,}2588$"
+    },
+    cos:{
+      steps:"$\\cos(150^\\circ+45^\\circ)=\\left(-\\dfrac{\\sqrt{3}}{2}\\right)\\dfrac{\\sqrt{2}}{2}-\\dfrac{1}{2}\\cdot\\dfrac{\\sqrt{2}}{2}=-\\dfrac{\\sqrt{6}+\\sqrt{2}}{4}$",
+      res:"$-\\dfrac{\\sqrt{6}+\\sqrt{2}}{4} \\approx -0{,}9659$"
+    },
+    tan:{
+      steps:"$\\tan(150^\\circ+45^\\circ)=\\dfrac{-\\frac{\\sqrt{3}}{3}+1}{1-\\left(-\\frac{\\sqrt{3}}{3}\\right)(1)}=\\dfrac{3-\\sqrt{3}}{3+\\sqrt{3}}=\\dfrac{(3-\\sqrt{3})^2}{9-3}=2-\\sqrt{3}$",
+      res:"$2 - \\sqrt{3} \\approx 0{,}2679$"
+    }
+  },
+  {
+    lbl:"285°", deg:285, decomp:"$285^\\circ = 240^\\circ + 45^\\circ$ &nbsp;(cuadrante IV)",
+    sen:{
+      steps:"$\\sen(240^\\circ+45^\\circ)=\\left(-\\dfrac{\\sqrt{3}}{2}\\right)\\dfrac{\\sqrt{2}}{2}+\\left(-\\dfrac{1}{2}\\right)\\dfrac{\\sqrt{2}}{2}=-\\dfrac{\\sqrt{6}+\\sqrt{2}}{4}$",
+      res:"$-\\dfrac{\\sqrt{6}+\\sqrt{2}}{4} \\approx -0{,}9659$"
+    },
+    cos:{
+      steps:"$\\cos(240^\\circ+45^\\circ)=\\left(-\\dfrac{1}{2}\\right)\\dfrac{\\sqrt{2}}{2}-\\left(-\\dfrac{\\sqrt{3}}{2}\\right)\\dfrac{\\sqrt{2}}{2}=\\dfrac{\\sqrt{6}-\\sqrt{2}}{4}$",
+      res:"$\\dfrac{\\sqrt{6}-\\sqrt{2}}{4} \\approx 0{,}2588$"
+    },
+    tan:{
+      steps:"$\\tan(240^\\circ+45^\\circ)=\\dfrac{\\sqrt{3}+1}{1-\\sqrt{3}}=-\\dfrac{\\sqrt{3}+1}{\\sqrt{3}-1}\\cdot\\dfrac{\\sqrt{3}+1}{\\sqrt{3}+1}=-\\dfrac{4+2\\sqrt{3}}{2}=-2-\\sqrt{3}$",
+      res:"$-2 - \\sqrt{3} \\approx -3{,}7321$"
+    }
+  }
+];
+var exIdx = 2, exFn = "sen";
+
+function initExTabs(){
+  var wrap = $("exAngTabs");
+  wrap.innerHTML = "";
+  EX_ANGLES.forEach(function(a, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab-btn";
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", i === exIdx ? "true" : "false");
+    b.textContent = a.lbl;
+    wrap.appendChild(b);
+  });
+}
+wireTablist($("exAngTabs"), function(_, idx){ exIdx = idx; renderExCalc(); });
+wireTablist($("exFnTabs"), function(btn){ exFn = btn.dataset.fn; renderExCalc(); });
+
+function renderExCalc(){
+  var a = EX_ANGLES[exIdx];
+  var d = a[exFn];
+  $("exHead").textContent = "Descomposición de " + a.deg + "° para " + exFn;
+  $("exDecomp").innerHTML = a.decomp;
+  $("exSteps").innerHTML = d.steps;
+  $("exResult").innerHTML = d.res;
+  typeset($("exDecomp"));
+  typeset($("exSteps"));
+  typeset($("exResult"));
+}
+initExTabs();
+renderIdLab();
+renderSumLab();
+renderExCalc();
+
+/* ============================================================
+   8 · Pestañas de Clase 3 (Slide 14) y Quiz (Slide 18)
+   ============================================================ */
+wireTablist($("c3Tabs"));
+
+var qScore = 0;
+var qCards = Array.prototype.slice.call(document.querySelectorAll(".qcard"));
+wireTablist($("quizTabs"), function(_, idx){
+  qCards.forEach(function(c, i){ c.hidden = (i !== idx); });
+});
+
+qCards.forEach(function(card){
+  var opts = Array.prototype.slice.call(card.querySelectorAll(".opt"));
+  var fb = card.querySelector(".fb");
+  opts.forEach(function(b){
+    b.addEventListener("click", function(){
+      var ok = b.dataset.ok === "1";
+      if (ok) qScore++;
+      $("qScore").textContent = qScore;
+      opts.forEach(function(o){
+        o.disabled = true;
+        if (o.dataset.ok === "1") o.classList.add("correct");
+      });
+      if (!ok){ b.classList.add("wrong"); b.classList.remove("correct"); }
+      fb.innerHTML = (ok ? "<b>¡Correcto!</b> " : "<b>Revisa:</b> ") + card.dataset.exp;
+      fb.classList.add("show");
+      typeset(fb);
+    });
+  });
+});
+
+/* ============================================================
+   9 · Detecta el error (Slide 19) y Botones revelables (Slide 17)
+   ============================================================ */
+Array.prototype.forEach.call(document.querySelectorAll(".err-btn"), function(card){
+  card.addEventListener("click", function(){
+    if (card.classList.contains("open")) return;
+    card.classList.add("open");
+    var ok = card.dataset.ok === "1";
+    card.classList.add(ok ? "good" : "bad");
+    card.querySelector(".st").textContent = ok ? "✓ CORRECTO" : "✗ ERROR";
+    var ex = card.querySelector(".ex");
+    ex.innerHTML = card.dataset.exp;
+    typeset(ex);
+  });
+});
+
+Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function(b){
+  b.addEventListener("click", function(){
+    var el = $(b.dataset.target); if (!el) return;
+    var open = el.classList.toggle("show");
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    b.textContent = open ? "Ocultar respuestas" : "Mostrar respuestas";
+    if (open) typeset(el);
+  });
+});
+
+})();
+</script>
+</body>
+</html>
